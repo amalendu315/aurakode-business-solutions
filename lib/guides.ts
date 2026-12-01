@@ -27,19 +27,19 @@ const originalGuides: Guide[] = [
     metaTitle:
       "Website Design Cost in Siliguri & West Bengal (2026 Guide) | AuraKode",
     description:
-      "A transparent breakdown of website design pricing, custom Next.js development costs, e-commerce stores, and ongoing maintenance for businesses in Siliguri and India.",
+      "Illustrative website budgets and an explanation of what shapes quotes for business websites, e-commerce stores, and custom apps in Siliguri.",
     eyebrow: "PRICING & BUDGET GUIDE",
     readTime: "6 min read",
     date: "1 December 2026",
     summary:
-      "Understand what business websites, e-commerce stores, and custom web apps actually cost in Siliguri, what factors influence pricing, and how to avoid hidden agency fees.",
+      "Compare example budgets for business websites, e-commerce stores, and custom web apps in Siliguri, and see what factors shape an individual quote.",
     intro:
-      "When business owners in Siliguri, Darjeeling, or Kolkata ask us, 'How much does a website cost?', the honest answer is: it depends on whether you are buying a generic template that requires constant plugin patching or investing in a custom Next.js platform built to generate leads. Here is a realistic breakdown of pricing, deliverables, and what to watch out for.",
+      "The rupee ranges in this guide are illustrative examples for budget planning only. AuraKode quotes each project individually after clarifying the scope, including the pages, content, features, and integrations you need.",
     sections: [
       {
-        heading: "1. The Three Tiers of Web Development Pricing",
+        heading: "1. Illustrative Budgets for Three Types of Websites",
         content:
-          "Generally, web design projects fall into three categories: Freelance WordPress templates (₹15,000 to ₹35,000) which often suffer from slow mobile speeds and security bloat; Custom Business Websites & Landing Pages (₹35,000 to ₹90,000) built with high-performance Next.js code tailored to your brand; and Custom E-Commerce & B2B Web Apps (₹90,000+) featuring product catalogs, database integrations, UPI/Razorpay checkout, and admin dashboards.",
+          "For planning purposes, here are three examples: a template-based WordPress site at ₹15,000 to ₹35,000, a custom business website or landing pages at ₹35,000 to ₹90,000, and a custom e-commerce or B2B app at ₹90,000 or more. These figures illustrate how budgets can change with scope. A custom app, for example, may include a product catalog, database integrations, UPI or Razorpay checkout, and an admin dashboard.",
       },
       {
         heading: "2. What Factors Actually Influence the Quote?",
@@ -59,7 +59,7 @@ const originalGuides: Guide[] = [
     ],
     ctaTitle: "Ready for a clear, fixed-scope quote for your business?",
     ctaDescription:
-      "Tell us what you want to build or improve. We review your requirements and share transparent deliverables and milestone pricing before work begins.",
+      "Tell us what you want to build or improve. We’ll clarify the scope and share a written quote and timeline before you decide.",
     ctaHref: "/contact",
     ctaLabel: "Request a project quote",
   },

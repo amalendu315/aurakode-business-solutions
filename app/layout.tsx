@@ -5,6 +5,7 @@ import { SiteGuide } from "@/components/site-guide";
 import { SiteFooter, SiteHeader, SiteSideDock } from "@/components/site-shell";
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { servicePages } from "@/lib/service-pages";
+import { socialLinks } from "@/lib/social-links";
 import "./globals.css";
 import "./site-shell.css";
 import "./info.css";
@@ -150,11 +151,7 @@ const jsonLd = {
           },
         ],
       },
-      sameAs: [
-        // Add your verified Instagram, Facebook, LinkedIn, GitHub URLs here
-        "https://www.instagram.com/aurakode.in?cnvx=MXhrbWY0cmV1OTBjYg==",
-        "https://www.facebook.com/share/1FVuve2fFR/",
-      ],
+      sameAs: socialLinks.map(({ href }) => href),
     },
     {
       "@type": "WebSite",

@@ -221,7 +221,7 @@ export function AgencyHomeCompact() {
               ))}
             </div>
 
-            <div className="ak-all-services">
+            <div className="ak-index-link">
               <Link className="ak-primary" href="/services">
                 View all services
               </Link>
@@ -411,6 +411,11 @@ export function AgencyHomeCompact() {
               ))}
             </div>
             <p className="ak-swipe-hint">Swipe to explore the projects</p>
+            <div className="ak-index-link">
+              <Link className="ak-primary" href="/projects">
+                View all projects
+              </Link>
+            </div>
           </div>
         </section>
 

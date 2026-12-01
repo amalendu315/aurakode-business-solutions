@@ -207,3 +207,18 @@
     border-radius: 18px;
   }
 }
+
+@media (max-width: 480px) {
+  .hero .heading {
+    margin-block: 18px;
+    font-size: clamp(1.95rem, 8vw, 2.35rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  .hero .description {
+    line-height: 1.7;
+  }
+  .actions a {
+    width: 100%;
+  }
+}

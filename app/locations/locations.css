@@ -785,3 +785,22 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 480px) {
+  .loc-hero h1 {
+    font-size: clamp(1.95rem, 8vw, 2.35rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  .loc-hero-center > p,
+  .loc-hero-copy > p {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .loc-quick-regions a {
+    min-height: 44px;
+  }
+  .loc-hero-actions > a {
+    width: 100%;
+  }
+}

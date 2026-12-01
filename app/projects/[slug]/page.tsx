@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return buildMetadata({
     title: `${project.name} — ${project.category} Case Study`,
-    description: `${project.summary} Built by AuraKode in Siliguri (${project.role}). Explore the architecture, key features, and live website.`,
+    description: `${project.summary} Project credit: ${project.role}.`,
     path: `/projects/${slug}`,
     ogImage: project.image,
   });
@@ -71,8 +71,8 @@ export default async function ProjectPage({ params }: Props) {
           {
             "@type": "ListItem",
             position: 2,
-            name: "Selected work",
-            item: `${SITE_URL}/#real-work`,
+            name: "Projects",
+            item: `${SITE_URL}/projects`,
           },
           {
             "@type": "ListItem",
@@ -100,7 +100,7 @@ export default async function ProjectPage({ params }: Props) {
       >
         <PageHero
           currentPage={project.name}
-          parent={{ href: "/#real-work", label: "Selected work" }}
+          parent={{ href: "/projects", label: "Projects" }}
           eyebrow={`CASE STUDY · ${project.category}`}
           title={<em>{project.name}.</em>}
           description={project.summary}
@@ -110,7 +110,7 @@ export default async function ProjectPage({ params }: Props) {
               label: "Explore live website",
               newTab: true,
             },
-            { href: "/#real-work", label: "All projects" },
+            { href: "/projects", label: "All projects" },
           ]}
           image={{
             src: project.image,
@@ -122,13 +122,18 @@ export default async function ProjectPage({ params }: Props) {
         <section className="project-story">
           <div className="site-shell project-story-grid">
             <div className="project-story-label">
-              <span className="project-kicker">THE PROJECT</span>
-              <h2>Project scope &amp; build.</h2>
+              <h2>Project scope and role</h2>
               <p className="project-role">{project.role}</p>
             </div>
             <div className="project-story-content">
-              <p>{project.intro}</p>
-              <strong>{project.focus}</strong>
+              <div>
+                <h3>The challenge</h3>
+                <p>{project.challenge}</p>
+              </div>
+              <div>
+                <h3>The approach</h3>
+                <p>{project.approach}</p>
+              </div>
             </div>
           </div>
         </section>
@@ -136,8 +141,7 @@ export default async function ProjectPage({ params }: Props) {
         <section className="project-details">
           <div className="site-shell">
             <div className="project-section-heading">
-              <span className="project-kicker">THE ARCHITECTURE</span>
-              <h2>Key features &amp; UX.</h2>
+              <h2>What shipped</h2>
             </div>
             <div className="project-detail-grid">
               {project.details.map((detail) => (

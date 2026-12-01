@@ -5,10 +5,11 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { socialLinks } from "@/lib/social-links";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 const navigation = [
-  { label: "Work", href: "/#real-work" },
+  { label: "Work", href: "/projects" },
   { label: "Services", href: "/services" },
   { label: "Locations", href: "/locations" },
   { label: "Guides", href: "/guides" },
@@ -125,7 +126,7 @@ export function SiteSideDock({ children }: { children: ReactNode }) {
   return (
     <aside className="site-side-dock" aria-label="Quick actions">
       {children}
-      <a href="tel:+916378281761" aria-label="Call AuraKode">
+      <a className="site-dock-secondary" href="tel:+916378281761" aria-label="Call AuraKode">
         <Phone size={17} aria-hidden="true" />
         <span>Call</span>
       </a>
@@ -138,11 +139,11 @@ export function SiteSideDock({ children }: { children: ReactNode }) {
         <MessageCircle size={17} aria-hidden="true" />
         <span>WhatsApp</span>
       </a>
-      <a href="mailto:admin@aurakode.in" aria-label="Email AuraKode">
+      <a className="site-dock-secondary" href="mailto:admin@aurakode.in" aria-label="Email AuraKode">
         <Mail size={17} aria-hidden="true" />
         <span>Email</span>
       </a>
-      <Link href="/locations" aria-label="Service areas">
+      <Link className="site-dock-secondary" href="/locations" aria-label="Service areas">
         <MapPin size={17} aria-hidden="true" />
         <span>Map</span>
       </Link>
@@ -167,6 +168,28 @@ export function SiteFooter() {
             Siliguri-based web design, custom software, branding and organic SEO
             studio serving North Bengal, West Bengal, India and global clients.
           </p>
+          <nav className="site-footer-socials" aria-label="AuraKode social profiles">
+            {socialLinks.map(({ label, href, icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`AuraKode on ${label}`}
+                title={label}
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d={icon} fillRule="evenodd" />
+                </svg>
+              </a>
+            ))}
+          </nav>
         </div>
 
         <div>
@@ -208,7 +231,7 @@ export function SiteFooter() {
         <div>
           <strong>Company</strong>
           <Link href="/tools">Free planning tools</Link>
-          <Link href="/#real-work">Selected work</Link>
+          <Link href="/projects">All projects</Link>
           <Link href="/about">About us</Link>
           <Link href="/contact">Contact us</Link>
           <Link href="/privacy-policy">Privacy policy</Link>

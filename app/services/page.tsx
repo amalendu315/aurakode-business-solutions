@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
+import { CatalogGrid } from "@/components/catalog-grid";
 import { PageHero } from "@/components/page-hero";
+import styles from "@/components/catalog.module.css";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 import { servicePages } from "@/lib/service-pages";
-import styles from "./services.module.css";
 
 const description =
   "Explore website design, e-commerce, custom business software, branding, local SEO, and hospitality websites from AuraKode in Siliguri.";
@@ -75,31 +75,11 @@ export default function ServicesPage() {
         aria-labelledby="service-catalog"
       >
         <h2 id="service-catalog">Explore all services</h2>
-        <ul className={styles.grid}>
-          {servicePages.map((service) => (
-            <li key={service.slug}>
-              <Link
-                className={styles.card}
-                href={`/services/${service.slug}`}
-                aria-labelledby={`service-${service.slug}`}
-              >
-                <div className={styles.image}>
-                  <Image
-                    src={service.image}
-                    alt=""
-                    fill
-                    sizes="(max-width: 640px) 94vw, (max-width: 1000px) 46vw, (max-width: 1420px) 32vw, 430px"
-                  />
-                </div>
-                <div className={styles.cardCopy}>
-                  <h3 id={`service-${service.slug}`}>{service.name}</h3>
-                  <p>{service.summary}</p>
-                  <span>View service details</span>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <CatalogGrid
+          items={servicePages}
+          basePath="/services"
+          linkLabel="View service details"
+        />
 
         <div className={styles.contact}>
           <h2>Need help choosing a service?</h2>

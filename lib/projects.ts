@@ -3,12 +3,12 @@ export type Project = {
   name: string;
   category: string;
   summary: string;
-  intro: string;
+  challenge: string;
+  approach: string;
   role: string;
   liveUrl: string;
   image: string;
   imageAlt: string;
-  focus: string;
   details: { number: string; title: string; copy: string }[];
 };
 
@@ -19,15 +19,15 @@ export const projects: Project[] = [
     category: "B2B Parts Catalog & Web App",
     summary:
       "Searchable earthmoving spare parts catalog and B2B enquiry system with a custom admin panel.",
-    intro:
-      "ConEquiparts connects industrial buyers with construction and earthmoving equipment spare parts across India. Built as a fast, search-friendly B2B web platform, it combines structured catalog discovery, part-level pages, a direct enquiry flow, and a custom backend admin panel.",
+    challenge:
+      "Procurement teams looking for construction and earthmoving spares needed a way to find the right part in a large catalog, check its specifications, and ask about that part directly.",
+    approach:
+      "The Next.js build organized the inventory into searchable categories and dedicated part pages. The enquiry flow carried the selected part into the request, and a custom admin panel supported sales follow-up.",
     role: "Freelance full-stack build at Techno Imagine",
     liveUrl: "https://conequiparts.com/",
     image: "/client-work/conequiparts-hero.webp",
     imageAlt:
       "ConEquiparts B2B earthmoving spare parts catalog website built with Next.js",
-    focus:
-      "A fast B2B product catalog engineered to turn part searches into qualified sales enquiries.",
     details: [
       {
         number: "01",
@@ -52,15 +52,15 @@ export const projects: Project[] = [
     category: "Spare Parts Search & Portal",
     summary:
       "Fast JCB spare-part discovery portal connecting part numbers and machine models to instant enquiries.",
-    intro:
-      "Online Parts serves contractors and fleet owners searching for genuine, OEM, and aftermarket JCB spare parts. The platform streamlines part-number search, machine-model browsing, and prefilled quote requests so buyers move from search to enquiry in seconds.",
+    challenge:
+      "Contractors and fleet owners look for JCB spares using different identifiers. Some have a part number, while others know the machine model or only the component name. They also need to distinguish between genuine, OEM, and aftermarket options.",
+    approach:
+      "The portal organized product discovery around those search terms and part categories. Once a buyer selected a part, its details carried through to the quote request.",
     role: "Freelance web development at Techno Imagine",
     liveUrl: "https://onlineparts.shop/",
     image: "/client-work/online-parts-hero.webp",
     imageAlt:
       "Online Parts JCB backhoe loader spare parts discovery and enquiry website",
-    focus:
-      "Matching real buyer search habits—part numbers, machine models, and OEM grades—to frictionless quote requests.",
     details: [
       {
         number: "01",
@@ -85,15 +85,15 @@ export const projects: Project[] = [
     category: "Custom E-Commerce Storefront",
     summary:
       "Custom home & lifestyle e-commerce storefront with guest checkout, order tracking, and merchant workspace.",
-    intro:
-      "Shift.Store is a custom-engineered e-commerce storefront for home and lifestyle products. Designed and developed by AuraKode, it pairs a clean editorial shopping experience with fast product filtering, frictionless guest checkout, private order tracking, and a dedicated merchant admin panel.",
+    challenge:
+      "A home and lifestyle storefront needed to make product collections easy to explore and orders easy to place and track. The store owner also needed a workspace for managing inventory, pricing, and fulfilment.",
+    approach:
+      "AuraKode designed and developed a storefront with searchable collections, filters, and product galleries. Guest checkout and private order tracking covered the customer journey, while a dedicated merchant workspace handled store operations.",
     role: "End-to-end AuraKode project",
     liveUrl: "https://shiftstore.in/",
     image: "/client-work/shiftstore-interior.webp",
     imageAlt:
       "Shift.Store custom home and lifestyle e-commerce website designed by AuraKode",
-    focus:
-      "An editorial online store backed by practical e-commerce architecture from product discovery to post-order tracking.",
     details: [
       {
         number: "01",
@@ -103,7 +103,7 @@ export const projects: Project[] = [
       {
         number: "02",
         title: "Frictionless guest checkout",
-        copy: "Shoppers can complete purchases without forced account creation, reducing cart abandonment while syncing orders cleanly to the backend.",
+        copy: "Shoppers can complete their purchase as guests, and the order appears in the merchant workspace for fulfilment.",
       },
       {
         number: "03",

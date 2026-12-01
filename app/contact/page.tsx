@@ -71,7 +71,7 @@ export default function ContactPage() {
           title={
             <>Start your website, brand or SEO <em>project with us.</em></>
           }
-          description="Based in Siliguri and working with businesses across North Bengal, India, and worldwide. Tell us what you want to build or rank—a few sentences on WhatsApp or email are enough to begin."
+          description="Tell us what you’re looking to build. We’ll clarify the scope, then share a written quote and timeline before you decide."
           actions={[
             { href: whatsappUrl(), label: "Chat on WhatsApp", newTab: true },
             { href: "mailto:admin@aurakode.in", label: "Email your brief" },
@@ -171,9 +171,8 @@ export default function ContactPage() {
               <article>
                 <h3>02. Scope, timeline &amp; quote</h3>
                 <p>
-                  We review your goals, audit your current site or search
-                  visibility, and share fixed deliverables, milestones, and
-                  transparent pricing.
+                  We review your goals and any existing site, then put the
+                  deliverables, milestones, and project costs in writing.
                 </p>
               </article>
               <article>

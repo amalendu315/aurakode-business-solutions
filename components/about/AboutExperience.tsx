@@ -689,7 +689,7 @@ export function AboutExperience() {
                   Live websites &amp; <em>e-commerce builds.</em>
                 </h2>
               </div>
-              <Link className="ab-quiet-dark" href="/#real-work">
+              <Link className="ab-quiet-dark" href="/projects">
                 See all projects <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
             </div>

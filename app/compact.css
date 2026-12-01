@@ -580,7 +580,7 @@
   margin-top: 3px;
   color: #157798;
 }
-.ak-all-services {
+.ak-index-link {
   margin-top: 28px;
   text-align: center;
 }
@@ -1590,7 +1590,7 @@
 @media (max-width: 1100px) {
   .ak-hero-layout,
   .ak-infra-top {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .ak-hero-layout {
     padding-top: 102px;
@@ -1618,7 +1618,7 @@
   .ak-faq-layout,
   .ak-engine-body,
   .ak-studio-links {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .ak-section-head {
     gap: 14px;
@@ -1686,11 +1686,60 @@
   .ak-engine-tabs {
     width: 100%;
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ak-engine-tabs button {
+    min-height: 44px;
+    white-space: normal;
   }
   .ak-project-grid {
     margin-right: -18px;
     grid-template-columns: repeat(3, minmax(80vw, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .ak-hero-layout {
+    gap: 32px;
+    padding-top: 104px;
+  }
+  .ak-hero h1 {
+    margin-block: 18px;
+    font-size: clamp(2.05rem, 8.5vw, 2.5rem);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  .ak-hero-copy > p {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .ak-hero-actions {
+    gap: 10px;
+  }
+  .ak-hero-actions > a {
+    width: 100%;
+    justify-content: center;
+  }
+  .ak-section-head h2,
+  .ak-infra-copy h2,
+  .ak-faq h2,
+  .ak-finish h2 {
+    font-size: clamp(1.8rem, 7.6vw, 2.15rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  .ak-engine-console {
+    padding: 16px;
+  }
+  .ak-pipeline-track,
+  .ak-rings-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ak-pipe-step {
+    gap: 6px;
+  }
+  .ak-engine-terminal {
+    overflow-wrap: anywhere;
   }
 }
 

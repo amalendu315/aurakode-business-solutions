@@ -74,7 +74,20 @@
   line-height: 1.6;
 }
 
-.cardCopy span {
+.category {
+  margin-bottom: 8px;
+  color: #126486;
+  font-size: 0.8rem;
+  font-weight: 750;
+}
+
+.credit {
+  margin-bottom: 16px;
+  color: #3f5d70;
+  font-size: 0.85rem;
+}
+
+.cardLink {
   margin-top: auto;
   color: #126486;
   font-size: 0.9rem;
