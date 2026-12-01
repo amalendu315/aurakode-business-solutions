@@ -1,8 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import {
+  ArrowUpRight,
+  Calendar,
+  ChevronRight,
+  Clock,
+  ExternalLink,
+  List,
+  MessageCircle,
+} from "lucide-react";
 import { getGuide, guides } from "@/lib/guides";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
+import { whatsappUrl } from "@/lib/whatsapp";
+import "../guides.css";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -29,6 +40,7 @@ export default async function GuideDetailPage({ params }: Props) {
   const guide = getGuide(slug);
   if (!guide) notFound();
 
+  const moreGuides = guides.filter((g) => g.slug !== slug).slice(0, 3);
   const pageUrl = `${SITE_URL}/guides/${slug}`;
 
   const guideJsonLd = {
@@ -77,106 +89,189 @@ export default async function GuideDetailPage({ params }: Props) {
         }}
       />
 
-      <main className="info-page" id="main-content">
-        <section className="info-hero info-document-hero">
+      <main className="ak-guides" id="main-content">
+        {/* 1. LIGHT FROSTED ARTICLE HERO */}
+        <section className="gd-hero">
           <div className="site-shell">
-            <nav
-              className="info-breadcrumb"
-              aria-label="Breadcrumb"
-              style={{ marginBottom: "24px" }}
-            >
+            <nav className="gd-breadcrumb" aria-label="Breadcrumb">
               <Link href="/">Home</Link>
-              <span>/</span>
+              <ChevronRight size={13} aria-hidden="true" />
               <Link href="/guides">Guides</Link>
-              <span>/</span>
+              <ChevronRight size={13} aria-hidden="true" />
               <span aria-current="page">{guide.eyebrow}</span>
             </nav>
-            <span className="info-eyebrow">
-              {guide.eyebrow} · {guide.date} · {guide.readTime}
-            </span>
-            <h1
-              style={{
-                fontSize: "clamp(32px, 4.5vw, 56px)",
-                lineHeight: "1.1",
-              }}
-            >
-              {guide.title}
-            </h1>
-            <p style={{ maxWidth: "700px", marginTop: "1rem" }}>
-              {guide.summary}
-            </p>
+
+            <div className="gd-article-hero-inner">
+              <span className="gd-pill">
+                <span className="gd-pulse" aria-hidden="true" />
+                {guide.eyebrow}
+              </span>
+              <h1>{guide.title}</h1>
+              <p>{guide.summary}</p>
+
+              <div className="gd-article-meta">
+                <span>
+                  <Calendar size={14} aria-hidden="true" /> {guide.date}
+                </span>
+                <span>
+                  <Clock size={14} aria-hidden="true" /> {guide.readTime}
+                </span>
+                <span>By AuraKode Business Solutions · Siliguri</span>
+              </div>
+            </div>
           </div>
         </section>
 
-        <article
-          className="site-shell info-document info-guide-document"
-          style={{ marginTop: "3rem", marginBottom: "3rem" }}
-        >
-          <p
-            style={{
-              fontSize: "1.15rem",
-              lineHeight: "1.7",
-              fontWeight: 500,
-              marginBottom: "2.5rem",
-            }}
-          >
-            {guide.intro}
-          </p>
+        {/* 2. TWO-COLUMN READING LAYOUT + STICKY TOC */}
+        <section className="gd-section gd-section-tint">
+          <div className="site-shell">
+            <div className="gd-article-layout">
+              <article className="gd-article-main">
+                <div className="gd-intro-box">{guide.intro}</div>
 
-          <nav className="info-guide-toc" aria-label="On this page">
-            <strong>On this page</strong>
-            <ol>{guide.sections.map((section, index) => <li key={section.heading}><a href={`#section-${index + 1}`}>{section.heading.replace(/^\d+\.\s*/, "")}</a></li>)}</ol>
-          </nav>
+                {guide.sections.map((section, idx) => (
+                  <section
+                    className="gd-section-block"
+                    key={section.heading}
+                    id={`section-${idx + 1}`}
+                  >
+                    <h2>{section.heading}</h2>
+                    <p>{section.content}</p>
+                  </section>
+                ))}
 
-          {guide.sections.map((section, idx) => (
-            <section
-              key={section.heading}
-              id={`section-${idx + 1}`}
-              style={{ marginBottom: "2.5rem" }}
-            >
-              <h2>{section.heading}</h2>
-              <p style={{ fontSize: "1.02rem", lineHeight: "1.75" }}>
-                {section.content}
-              </p>
-            </section>
-          ))}
+                {(guide.sources || guide.related) && (
+                  <div className="gd-resources-grid">
+                    {guide.sources && (
+                      <section className="gd-resource-card">
+                        <h2>Further reading</h2>
+                        <ul>
+                          {guide.sources.map((source) => (
+                            <li key={source.href}>
+                              <a
+                                href={source.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                <span>{source.label}</span>
+                                <ExternalLink size={13} aria-hidden="true" />
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    )}
 
-          {guide.sources && <section className="info-guide-resources"><h2>Further reading</h2><ul>{guide.sources.map((source) => <li key={source.href}><a href={source.href}>{source.label}</a></li>)}</ul></section>}
-          {guide.related && <nav className="info-guide-resources" aria-label="Related services and projects"><h2>Put this into practice</h2><ul>{guide.related.map((item) => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul></nav>}
+                    {guide.related && (
+                      <nav
+                        className="gd-resource-card"
+                        aria-label="Related services and projects"
+                      >
+                        <h2>Put this into practice</h2>
+                        <ul>
+                          {guide.related.map((item) => (
+                            <li key={item.href}>
+                              <Link href={item.href}>
+                                <span>{item.label}</span>
+                                <ArrowUpRight size={14} aria-hidden="true" />
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </nav>
+                    )}
+                  </div>
+                )}
 
-          {/* In-Article Conversion Callout Box */}
-          <div
-            style={{
-              padding: "2rem",
-              borderRadius: "16px",
-              border:
-                "1px solid color-mix(in srgb, currentColor 20%, transparent)",
-              background: "color-mix(in srgb, currentColor 4%, transparent)",
-              marginTop: "3rem",
-            }}
-          >
-            <span className="info-eyebrow" style={{ marginBottom: "0.5rem" }}>
-              WORK WITH AURAKODE
-            </span>
-            <h3 style={{ fontSize: "1.35rem", margin: "0 0 0.75rem" }}>
-              {guide.ctaTitle}
-            </h3>
-            <p style={{ margin: "0 0 1.25rem", opacity: 0.85 }}>
-              {guide.ctaDescription}
-            </p>
-            <Link className="info-button" href={guide.ctaHref}>
-              {guide.ctaLabel}
-            </Link>
+                {/* In-Article Obsidian Conversion Callout */}
+                <div className="gd-cta-card">
+                  <div className="gd-cta-copy">
+                    <span className="gd-eyebrow gd-eyebrow-light">
+                      WORK WITH AURAKODE
+                    </span>
+                    <h3>{guide.ctaTitle}</h3>
+                    <p>{guide.ctaDescription}</p>
+                  </div>
+                  <div className="gd-cta-actions">
+                    <Link className="gd-aqua-btn" href={guide.ctaHref}>
+                      {guide.ctaLabel}{" "}
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+
+              {/* Sticky Desktop Table of Contents + Quick Help */}
+              <aside className="gd-sidebar" aria-label="Article navigation">
+                <nav className="gd-toc-card" aria-label="On this page">
+                  <strong>
+                    <List size={14} aria-hidden="true" /> On this page
+                  </strong>
+                  <ol>
+                    {guide.sections.map((section, index) => (
+                      <li key={section.heading}>
+                        <a href={`#section-${index + 1}`}>
+                          <span>{String(index + 1).padStart(2, "0")}</span>
+                          {section.heading.replace(/^\d+\.\s*/, "")}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+
+                <div className="gd-side-cta">
+                  <span className="gd-eyebrow gd-eyebrow-light">
+                    NEED A QUICK ESTIMATE?
+                  </span>
+                  <strong>Talk directly with our Siliguri engineers.</strong>
+                  <p>
+                    Share your business goal on WhatsApp and get a clear scope
+                    without sales fluff.
+                  </p>
+                  <a
+                    className="gd-aqua-btn"
+                    href={whatsappUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <MessageCircle size={16} aria-hidden="true" /> Chat on
+                    WhatsApp
+                  </a>
+                </div>
+              </aside>
+            </div>
+
+            {/* More Guides Strip */}
+            {moreGuides.length > 0 && (
+              <div className="gd-more-wrap">
+                <span className="gd-eyebrow">KEEP READING</span>
+                <h2>More web design &amp; SEO guides.</h2>
+                <div className="gd-grid">
+                  {moreGuides.map((item) => (
+                    <article className="gd-card" key={item.slug}>
+                      <div className="gd-card-top">
+                        <span className="gd-card-badge">{item.eyebrow}</span>
+                        <span className="gd-card-time">{item.readTime}</span>
+                      </div>
+                      <h3>{item.title}</h3>
+                      <p>{item.summary}</p>
+                      <div className="gd-card-footer">
+                        <span className="gd-card-date">{item.date}</span>
+                        <Link
+                          className="gd-card-link"
+                          href={`/guides/${item.slug}`}
+                        >
+                          Read guide{" "}
+                          <ArrowUpRight size={15} aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
-
-          <div className="info-doc-footer" style={{ marginTop: "3rem" }}>
-            <span>Explore further:</span>
-            <Link href="/guides">All Guides</Link>
-            <Link href="/services/website-design-siliguri">Website Design</Link>
-            <Link href="/services/seo-siliguri">SEO Services</Link>
-            <Link href="/contact">Contact Us</Link>
-          </div>
-        </article>
+        </section>
       </main>
     </>
   );

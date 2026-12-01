@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronRight,
+  MapPin,
+  MessageCircle,
+  Navigation,
+} from "lucide-react";
 import { getLocationPage, locationPages } from "@/lib/locations";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 import { whatsappUrl } from "@/lib/whatsapp";
+import "../locations.css";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,6 +39,7 @@ export default async function LocationDetailPage({ params }: Props) {
   const location = getLocationPage(slug);
   if (!location) notFound();
 
+  const otherLocations = locationPages.filter((loc) => loc.slug !== slug);
   const pageUrl = `${SITE_URL}/locations/${slug}`;
 
   const locationJsonLd = {
@@ -88,71 +98,139 @@ export default async function LocationDetailPage({ params }: Props) {
         }}
       />
 
-      <main className="info-page" id="main-content">
-        <section className="info-hero info-document-hero">
+      <main className="ak-loc" id="main-content">
+        {/* 1. SPLIT LIGHT-FROSTED HERO + OBSIDIAN COVERAGE CARD */}
+        <section className="loc-hero">
           <div className="site-shell">
-            <nav className="info-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/locations">Locations</Link><span>/</span><span aria-current="page">{location.region}</span></nav>
-            <span className="info-eyebrow">{location.eyebrow}</span>
-            <h1>{location.headline}</h1>
-            <p>{location.intro}</p>
-            <div
-              className="info-hero-actions"
-              style={{
-                marginTop: "1.75rem",
-                display: "flex",
-                gap: "1rem",
-                flexWrap: "wrap",
-                alignItems: "center",
-              }}
-            >
-              <a
-                className="info-button"
-                href={whatsappUrl(location.whatsapp)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Chat on WhatsApp
-              </a>
-              <Link
-                href="/locations"
-                style={{
-                  textDecoration: "underline",
-                  textUnderlineOffset: "4px",
-                }}
-              >
-                All service areas
-              </Link>
-            </div>
-          </div>
-        </section>
+            <nav className="loc-breadcrumb" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <ChevronRight size={13} aria-hidden="true" />
+              <Link href="/locations">Locations</Link>
+              <ChevronRight size={13} aria-hidden="true" />
+              <span aria-current="page">{location.region}</span>
+            </nav>
 
-        <section className="info-section">
-          <div className="site-shell info-two-col">
-            <div>
-              <span className="info-eyebrow">LOCAL CONTEXT</span>
-              <h2>{location.localContextTitle}</h2>
-              <div
-                className="info-area-pills"
+            <div className="loc-hero-split">
+              <div className="loc-hero-copy">
+                <span className="loc-pill">
+                  <span className="loc-pulse" aria-hidden="true" />
+                  {location.eyebrow}
+                </span>
+                <h1>{location.headline}</h1>
+                <p>{location.intro}</p>
+
+                <div className="loc-hero-actions">
+                  <a
+                    className="loc-dark-btn"
+                    href={whatsappUrl(location.whatsapp)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <MessageCircle size={17} aria-hidden="true" /> Chat on
+                    WhatsApp
+                  </a>
+                  <Link className="loc-secondary-btn" href="/locations">
+                    All service areas
+                  </Link>
+                </div>
+              </div>
+
+              <aside
+                className="loc-coverage-card"
                 aria-label={`Areas served in ${location.region}`}
               >
-                {location.localAreas.map((area) => (
-                  <span key={area}>{area}</span>
-                ))}
-              </div>
-            </div>
-            <div className="info-prose">
-              <p>{location.localContextCopy}</p>
+                <div className="loc-coverage-head">
+                  <span>
+                    <Navigation size={13} aria-hidden="true" /> REGIONAL
+                    COVERAGE
+                  </span>
+                  <em>ACTIVE</em>
+                </div>
+
+                <h2 className="loc-coverage-title">
+                  Serving {location.region}
+                </h2>
+
+                <div className="loc-area-pills">
+                  {location.localAreas.map((area) => (
+                    <span key={area}>
+                      <MapPin size={11} aria-hidden="true" />
+                      {area}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="loc-coverage-meta">
+                  <div>
+                    <span>Engineering HQ</span>
+                    <strong>Siliguri, West Bengal</strong>
+                  </div>
+                  <div>
+                    <span>Delivery Mode</span>
+                    <strong>Local + Remote Sync</strong>
+                  </div>
+                </div>
+              </aside>
             </div>
           </div>
         </section>
 
-        <section className="info-section info-soft">
+        {/* 2. LOCAL CONTEXT */}
+        <section className="loc-section loc-section-light">
+          <div className="site-shell loc-context-grid">
+            <div>
+              <span className="loc-eyebrow">LOCAL CONTEXT</span>
+              <h2>{location.localContextTitle}</h2>
+            </div>
+
+            <div className="loc-context-card">
+              <p>{location.localContextCopy}</p>
+              <ul className="loc-context-checks">
+                <li>
+                  <CheckCircle2 size={16} aria-hidden="true" />
+                  <span>Fast Next.js SSR on mobile 4G</span>
+                </li>
+                <li>
+                  <CheckCircle2 size={16} aria-hidden="true" />
+                  <span>Structured local JSON-LD schema</span>
+                </li>
+                <li>
+                  <CheckCircle2 size={16} aria-hidden="true" />
+                  <span>Direct WhatsApp &amp; call funnels</span>
+                </li>
+                <li>
+                  <CheckCircle2 size={16} aria-hidden="true" />
+                  <span>100% custom code ownership</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. KEY INDUSTRIES (DARK OBSIDIAN GLASS BAND) */}
+        <section className="loc-section loc-section-dark">
           <div className="site-shell">
-            <span className="info-eyebrow">WHO WE WORK WITH</span>
-            <h2>Key industries in {location.region}.</h2>
-            <div className="info-card-grid">
-              {location.industries.map((item) => (
-                <article key={item.title}>
+            <div className="loc-head-row">
+              <div>
+                <span className="loc-eyebrow loc-eyebrow-light">
+                  WHO WE WORK WITH
+                </span>
+                <h2>
+                  Key industries in <em>{location.region}.</em>
+                </h2>
+              </div>
+              <p>
+                Custom digital systems shaped around how local customers
+                actually search, compare, and enquire in your market.
+              </p>
+            </div>
+
+            <div className="loc-dark-grid">
+              {location.industries.map((item, idx) => (
+                <article className="loc-dark-card" key={item.title}>
+                  <span className="loc-dark-num">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
                   <h3>{item.title}</h3>
                   <p>{item.copy}</p>
                 </article>
@@ -161,64 +239,96 @@ export default async function LocationDetailPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="info-section">
+        {/* 4. RECOMMENDED SERVICES + OTHER REGIONS CROSS-LINKS */}
+        <section className="loc-section loc-section-light">
           <div className="site-shell">
-            <span className="info-eyebrow">RECOMMENDED SERVICES</span>
-            <h2>Popular services for {location.region} businesses.</h2>
-            <div className="info-card-grid">
+            <div className="loc-head-row">
+              <div>
+                <span className="loc-eyebrow">RECOMMENDED SERVICES</span>
+                <h2>
+                  Popular services for <em>{location.region}</em> businesses.
+                </h2>
+              </div>
+              <Link className="loc-card-link" href="/#services">
+                Explore all services{" "}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="loc-three-grid">
               {location.recommendedServices.map((svc) => (
-                <article key={svc.href}>
+                <article className="loc-glass-card" key={svc.href}>
                   <h3>{svc.label}</h3>
                   <p>{svc.note}</p>
-                  <Link href={svc.href}>Explore service</Link>
+                  <Link className="loc-card-link" href={svc.href}>
+                    Explore service{" "}
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </Link>
                 </article>
               ))}
             </div>
+
+            {otherLocations.length > 0 && (
+              <div className="loc-other-strip">
+                <strong>Also serving across the region</strong>
+                <div className="loc-other-pills">
+                  {otherLocations.map((loc) => (
+                    <Link key={loc.slug} href={`/locations/${loc.slug}`}>
+                      <MapPin size={13} aria-hidden="true" />
+                      <span>{loc.region}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
-        <section className="info-section info-soft">
-          <div className="site-shell info-two-col">
-            <div>
-              <span className="info-eyebrow">REGIONAL FAQS</span>
-              <h2>Questions from {location.region} clients.</h2>
-            </div>
-            <div className="info-prose">
-              {location.faqs.map((faq) => (
-                <details
-                  key={faq.question}
-                  style={{
-                    padding: "1rem 0",
-                    borderBottom:
-                      "1px solid color-mix(in srgb, currentColor 14%, transparent)",
-                  }}
-                >
-                  <summary style={{ cursor: "pointer", fontWeight: 600 }}>
-                    {faq.question}
-                  </summary>
-                  <p style={{ marginTop: "0.75rem" }}>{faq.answer}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="info-cta">
+        {/* 5. REGIONAL FAQS + DARK GLASS CONVERSION CTA */}
+        <section className="loc-section loc-section-tint">
           <div className="site-shell">
-            <span className="info-eyebrow">START YOUR PROJECT</span>
-            <h2>Ready to grow your {location.region} business online?</h2>
-            <p>
-              Share your current website or rough requirement on WhatsApp. We’ll
-              review your market and suggest the clearest first step.
-            </p>
-            <a
-              className="info-button"
-              href={whatsappUrl(location.whatsapp)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Start a WhatsApp chat
-            </a>
+            <div className="loc-faq-layout">
+              <div>
+                <span className="loc-eyebrow">REGIONAL FAQS</span>
+                <h2>Questions from {location.region} clients.</h2>
+              </div>
+
+              <div className="loc-faq-list">
+                {location.faqs.map((faq) => (
+                  <details key={faq.question}>
+                    <summary>{faq.question}</summary>
+                    <p>{faq.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+
+            <div className="loc-cta-card">
+              <div className="loc-cta-copy">
+                <span className="loc-eyebrow loc-eyebrow-light">
+                  START YOUR PROJECT
+                </span>
+                <h2>Ready to grow your {location.region} business online?</h2>
+                <p>
+                  Share your current website or rough requirement on WhatsApp.
+                  We’ll review your market and suggest the clearest first step.
+                </p>
+              </div>
+              <div className="loc-cta-actions">
+                <a
+                  className="loc-aqua-btn"
+                  href={whatsappUrl(location.whatsapp)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle size={17} aria-hidden="true" /> Start a
+                  WhatsApp chat
+                </a>
+                <Link className="loc-outline-btn" href="/contact">
+                  Contact AuraKode <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
       </main>

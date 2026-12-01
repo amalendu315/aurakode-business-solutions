@@ -1,7 +1,18 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  BookOpen,
+  ChevronRight,
+  MapPin,
+  MessageCircle,
+  SearchCheck,
+  Zap,
+} from "lucide-react";
 import { buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { guides } from "@/lib/guides";
+import { whatsappUrl } from "@/lib/whatsapp";
+import { GuidesExplorer } from "@/components/guides/GuidesExplorer";
+import "./guides.css";
 
 export const metadata = buildMetadata({
   title: "Siliguri Web Design & SEO Guides | AuraKode",
@@ -38,6 +49,17 @@ const guidesHubJsonLd = {
 };
 
 export default function GuidesHubPage() {
+  const guideCards = guides.map(
+    ({ slug, eyebrow, title, summary, date, readTime }) => ({
+      slug,
+      eyebrow,
+      title,
+      summary,
+      date,
+      readTime,
+    }),
+  );
+
   return (
     <>
       <script
@@ -47,112 +69,105 @@ export default function GuidesHubPage() {
         }}
       />
 
-      <main className="info-page" id="main-content">
-        <section className="info-hero info-document-hero">
+      <main className="ak-guides" id="main-content">
+        {/* 1. LIGHT FROSTED HERO */}
+        <section className="gd-hero">
           <div className="site-shell">
-            <span className="info-eyebrow">EXPERT INSIGHTS &amp; GUIDES</span>
-            <h1>
-              Practical guides on web design, <em>SEO &amp; digital growth.</em>
-            </h1>
-            <p>
-              Straightforward, in-depth breakdowns on website pricing, organic
-              Google rankings, Next.js performance, and digital systems for
-              businesses in Siliguri and across India.
-            </p>
-          </div>
-        </section>
+            <nav className="gd-breadcrumb" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <ChevronRight size={13} aria-hidden="true" />
+              <span aria-current="page">Guides</span>
+            </nav>
 
-        <section className="info-section">
-          <div className="site-shell">
-            <span className="info-eyebrow">ALL GUIDES ({guides.length})</span>
-            <h2>Everything you need to know before your next project.</h2>
-            <div className="info-card-grid info-guide-grid">
-              {guides.map((guide) => (
-                <article
-                  key={guide.slug}
-                  style={{ display: "flex", flexDirection: "column" }}
-                >
-                  <div
-                    className="info-guide-meta"
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      marginBottom: "0.75rem",
-                    }}
-                  >
-                    <span
-                      style={{
-                        fontFamily: "var(--font-mono)",
-                        fontSize: "0.75rem",
-                        opacity: 0.65,
-                      }}
-                    >
-                      {guide.date} · {guide.readTime}
-                    </span>
-                    <span
-                      style={{
-                        padding: "0.2rem 0.5rem",
-                        borderRadius: "999px",
-                        border:
-                          "1px solid color-mix(in srgb, currentColor 15%, transparent)",
-                        fontSize: "0.7rem",
-                        fontFamily: "var(--font-mono)",
-                      }}
-                    >
-                      {guide.eyebrow}
-                    </span>
-                  </div>
-                  <h3
-                    style={{
-                      fontSize: "1.2rem",
-                      lineHeight: "1.3",
-                      margin: "0 0 0.75rem",
-                    }}
-                  >
-                    {guide.title}
-                  </h3>
-                  <p
-                    style={{
-                      margin: "0 0 1.5rem",
-                      fontSize: "0.92rem",
-                      lineHeight: "1.6",
-                      opacity: 0.85,
-                      flex: 1,
-                    }}
-                  >
-                    {guide.summary}
-                  </p>
-                  <Link
-                    href={`/guides/${guide.slug}`}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "6px",
-                      fontWeight: 700,
-                      fontSize: "0.9rem",
-                    }}
-                  >
-                    Read full guide{" "}
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                  </Link>
-                </article>
-              ))}
+            <div className="gd-hero-center">
+              <span className="gd-pill">
+                <span className="gd-pulse" aria-hidden="true" />
+                EXPERT INSIGHTS &amp; BUYER GUIDES · SILIGURI &amp; INDIA
+              </span>
+              <h1>
+                Practical guides on web design,{" "}
+                <em>SEO &amp; digital growth.</em>
+              </h1>
+              <p>
+                Straightforward, in-depth breakdowns on website pricing, organic
+                Google rankings, Next.js performance, and digital systems for
+                businesses in Siliguri and across India.
+              </p>
+            </div>
+
+            <div className="gd-kpi-grid">
+              <div className="gd-kpi-card">
+                <div className="gd-kpi-icon">
+                  <BookOpen size={18} aria-hidden="true" />
+                </div>
+                <strong>{String(guides.length).padStart(2, "0")}</strong>
+                <span>In-Depth Buyer Guides</span>
+              </div>
+              <div className="gd-kpi-card">
+                <div className="gd-kpi-icon">
+                  <SearchCheck size={18} aria-hidden="true" />
+                </div>
+                <strong>Organic</strong>
+                <span>Zero-Ad SEO Playbooks</span>
+              </div>
+              <div className="gd-kpi-card">
+                <div className="gd-kpi-icon">
+                  <Zap size={18} aria-hidden="true" />
+                </div>
+                <strong>Next.js</strong>
+                <span>Speed &amp; Architecture</span>
+              </div>
+              <div className="gd-kpi-card">
+                <div className="gd-kpi-icon">
+                  <MapPin size={18} aria-hidden="true" />
+                </div>
+                <strong>Local</strong>
+                <span>Siliguri &amp; North Bengal</span>
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="info-cta">
+        {/* 2. FILTERABLE GUIDES EXPLORER + DARK GLASS CTA */}
+        <section className="gd-section gd-section-light">
           <div className="site-shell">
-            <span className="info-eyebrow">START A CONVERSATION</span>
-            <h2>Have a specific question about your project?</h2>
-            <p>
-              Skip the reading and tell us what you want to build or improve.
-              We&apos;ll give you a clear, honest assessment.
-            </p>
-            <Link className="info-button" href="/contact">
-              Contact AuraKode
-            </Link>
+            <div className="gd-head-row">
+              <div>
+                <span className="gd-eyebrow">ALL GUIDES ({guides.length})</span>
+                <h2>
+                  Everything you need to know <em>before your next project.</em>
+                </h2>
+              </div>
+            </div>
+
+            <GuidesExplorer guides={guideCards} />
+
+            <div className="gd-cta-card">
+              <div className="gd-cta-copy">
+                <span className="gd-eyebrow gd-eyebrow-light">
+                  START A CONVERSATION
+                </span>
+                <h2>Have a specific question about your project?</h2>
+                <p>
+                  Skip the reading and tell us what you want to build or
+                  improve. We&apos;ll give you a clear, honest assessment.
+                </p>
+              </div>
+              <div className="gd-cta-actions">
+                <a
+                  className="gd-aqua-btn"
+                  href={whatsappUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle size={17} aria-hidden="true" /> Chat on
+                  WhatsApp
+                </a>
+                <Link className="gd-outline-btn" href="/contact">
+                  Contact AuraKode <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
       </main>

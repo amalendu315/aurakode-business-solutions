@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { Mail, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 const navigation = [
   { label: "Work", href: "/#real-work" },
@@ -116,6 +117,34 @@ export function SiteHeader() {
         </nav>
       )}
     </header>
+  );
+}
+
+export function SiteSideDock() {
+  return (
+    <aside className="site-side-dock" aria-label="Quick contact actions">
+      <a href="tel:+916378281761" aria-label="Call AuraKode">
+        <Phone size={17} aria-hidden="true" />
+        <span>Call</span>
+      </a>
+      <a
+        href={whatsappUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+      >
+        <MessageCircle size={17} aria-hidden="true" />
+        <span>Chat</span>
+      </a>
+      <a href="mailto:admin@aurakode.in" aria-label="Email AuraKode">
+        <Mail size={17} aria-hidden="true" />
+        <span>Email</span>
+      </a>
+      <Link href="/locations" aria-label="Service areas">
+        <MapPin size={17} aria-hidden="true" />
+        <span>Map</span>
+      </Link>
+    </aside>
   );
 }
 
