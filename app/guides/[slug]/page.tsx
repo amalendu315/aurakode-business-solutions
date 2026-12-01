@@ -4,12 +4,12 @@ import { notFound } from "next/navigation";
 import {
   ArrowUpRight,
   Calendar,
-  ChevronRight,
   Clock,
   ExternalLink,
   List,
   MessageCircle,
 } from "lucide-react";
+import { PageHero } from "@/components/page-hero";
 import { getGuide, guides } from "@/lib/guides";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -90,37 +90,24 @@ export default async function GuideDetailPage({ params }: Props) {
       />
 
       <main className="ak-guides" id="main-content">
-        {/* 1. LIGHT FROSTED ARTICLE HERO */}
-        <section className="gd-hero">
-          <div className="site-shell">
-            <nav className="gd-breadcrumb" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <ChevronRight size={13} aria-hidden="true" />
-              <Link href="/guides">Guides</Link>
-              <ChevronRight size={13} aria-hidden="true" />
-              <span aria-current="page">{guide.eyebrow}</span>
-            </nav>
-
-            <div className="gd-article-hero-inner">
-              <span className="gd-pill">
-                <span className="gd-pulse" aria-hidden="true" />
-                {guide.eyebrow}
+        <PageHero
+          currentPage={guide.eyebrow}
+          parent={{ href: "/guides", label: "Guides" }}
+          eyebrow={guide.eyebrow}
+          title={guide.title}
+          description={guide.summary}
+          details={
+            <>
+              <span>
+                <Calendar size={14} aria-hidden="true" /> {guide.date}
               </span>
-              <h1>{guide.title}</h1>
-              <p>{guide.summary}</p>
-
-              <div className="gd-article-meta">
-                <span>
-                  <Calendar size={14} aria-hidden="true" /> {guide.date}
-                </span>
-                <span>
-                  <Clock size={14} aria-hidden="true" /> {guide.readTime}
-                </span>
-                <span>By AuraKode Business Solutions · Siliguri</span>
-              </div>
-            </div>
-          </div>
-        </section>
+              <span>
+                <Clock size={14} aria-hidden="true" /> {guide.readTime}
+              </span>
+              <span>By AuraKode Business Solutions · Siliguri</span>
+            </>
+          }
+        />
 
         {/* 2. TWO-COLUMN READING LAYOUT + STICKY TOC */}
         <section className="gd-section gd-section-tint">

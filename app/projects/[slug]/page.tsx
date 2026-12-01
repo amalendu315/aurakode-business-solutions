@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
+import { PageHero } from "@/components/page-hero";
 import { getProject, projects } from "@/lib/projects";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 import "./project.css";
@@ -98,56 +98,26 @@ export default async function ProjectPage({ params }: Props) {
         className={`project-detail project-detail--${slug}`}
         id="main-content"
       >
-        <section className="project-hero">
-          <div className="site-shell">
-            <nav className="project-breadcrumb" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span>/</span>
-              <Link href="/#real-work">Selected work</Link>
-              <span>/</span>
-              <span aria-current="page">{project.name}</span>
-            </nav>
-            <div className="project-hero-grid">
-              <div className="project-hero-copy">
-                <span className="project-kicker">
-                  CASE STUDY / {project.category}
-                </span>
-                <h1>
-                  {project.name}
-                  <span className="project-title-dot">.</span>
-                </h1>
-                <p className="project-lead">{project.summary}</p>
-                <div className="project-actions">
-                  <a
-                    className="project-live"
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Explore live website{" "}
-                    <ArrowUpRight size={18} aria-hidden="true" />
-                  </a>
-                  <Link className="project-back" href="/#real-work">
-                    <ArrowLeft size={17} aria-hidden="true" /> All projects
-                  </Link>
-                </div>
-              </div>
-              <div className="project-visual">
-                <Image
-                  src={project.image}
-                  alt={project.imageAlt}
-                  fill
-                  priority
-                  sizes="(max-width: 850px) 100vw, 48vw"
-                />
-                <div className="project-visual-caption">
-                  <span>LIVE CASE STUDY</span>
-                  <span>{project.name.toUpperCase()}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          currentPage={project.name}
+          parent={{ href: "/#real-work", label: "Selected work" }}
+          eyebrow={`CASE STUDY · ${project.category}`}
+          title={<em>{project.name}.</em>}
+          description={project.summary}
+          actions={[
+            {
+              href: project.liveUrl,
+              label: "Explore live website",
+              newTab: true,
+            },
+            { href: "/#real-work", label: "All projects" },
+          ]}
+          image={{
+            src: project.image,
+            alt: project.imageAlt,
+            caption: ["LIVE CASE STUDY", project.name.toUpperCase()],
+          }}
+        />
 
         <section className="project-story">
           <div className="site-shell project-story-grid">

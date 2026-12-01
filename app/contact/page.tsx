@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { PageHero } from "@/components/page-hero";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
@@ -64,21 +65,18 @@ export default function ContactPage() {
       />
 
       <main className="info-page" id="main-content">
-        <section className="info-hero info-contact-hero">
-          <div className="site-shell">
-            <span className="info-eyebrow">
-              CONTACT AURAKODE · SILIGURI, WEST BENGAL
-            </span>
-            <h1>
-              Start your website, brand or SEO <em>project with us.</em>
-            </h1>
-            <p>
-              Based in Siliguri and working with businesses across North Bengal,
-              India, and worldwide. Tell us what you want to build or rank—a few
-              sentences on WhatsApp or email are enough to begin.
-            </p>
-          </div>
-        </section>
+        <PageHero
+          currentPage="Contact"
+          eyebrow="CONTACT AURAKODE · SILIGURI, WEST BENGAL"
+          title={
+            <>Start your website, brand or SEO <em>project with us.</em></>
+          }
+          description="Based in Siliguri and working with businesses across North Bengal, India, and worldwide. Tell us what you want to build or rank—a few sentences on WhatsApp or email are enough to begin."
+          actions={[
+            { href: whatsappUrl(), label: "Chat on WhatsApp", newTab: true },
+            { href: "mailto:admin@aurakode.in", label: "Email your brief" },
+          ]}
+        />
 
         <section className="info-section">
           <div className="site-shell info-contact-grid">

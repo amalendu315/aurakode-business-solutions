@@ -6,6 +6,7 @@ import {
   FileText,
   ArrowRight,
 } from "lucide-react";
+import { PageHero } from "@/components/page-hero";
 import { planningTools } from "@/lib/tools";
 import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
@@ -18,26 +19,13 @@ const icons = [ScanLine, ListChecks, FileText];
 export default function ToolsPage() {
   return (
     <main className="tools-page" id="main-content">
-      <section className="tools-intro">
-        <div className="site-shell">
-          <span className="tools-kicker">THE AURAKODE WORKBENCH</span>
-          <h1>
-            A little clarity.
-            <br />
-            <em>A better next step.</em>
-          </h1>
-          <div className="tools-intro-bottom">
-            <p>
-              Useful tools for the decisions before the design.
-              <br />
-              Explore your options, organise your ideas and move forward.
-            </p>
-            <span className="tools-access">
-              Free to use <i /> No signup
-            </span>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        currentPage="Tools"
+        eyebrow="THE AURAKODE WORKBENCH"
+        title={<>A little clarity. <em>A better next step.</em></>}
+        description="Useful tools for the decisions before the design. Explore your options, organise your ideas and move forward."
+        details="Free to use · No signup"
+      />
       <section className="tools-collection site-shell">
         <div className="tools-section-label">
           <span>YOUR NEXT PROJECT STARTS HERE</span>

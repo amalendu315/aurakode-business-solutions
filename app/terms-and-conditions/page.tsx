@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageHero } from "@/components/page-hero";
 import { buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -60,17 +61,18 @@ export default function TermsPage() {
       />
 
       <main className="info-page" id="main-content">
-        <section className="info-hero info-document-hero">
-          <div className="site-shell">
-            <span className="info-eyebrow">LEGAL &amp; TRANSPARENCY</span>
-            <h1>Terms &amp; conditions.</h1>
-            <p>
+        <PageHero
+          currentPage="Terms & Conditions"
+          eyebrow="LEGAL & TRANSPARENCY"
+          title={<>Terms &amp; <em>conditions.</em></>}
+          description={
+            <>
               Plain-English terms for browsing <strong>aurakode.in</strong> and
               enquiring about projects with AuraKode Business Solutions.
-            </p>
-            <small>Last updated: 1 December 2026</small>
-          </div>
-        </section>
+            </>
+          }
+          details={<time dateTime="2026-12-01">Last updated: 1 December 2026</time>}
+        />
 
         <article className="site-shell info-document">
           {/* Plain-English Summary Card */}

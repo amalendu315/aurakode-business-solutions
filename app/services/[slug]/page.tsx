@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { PageHero } from "@/components/page-hero";
 import { additionalGuides } from "@/lib/guides-additional";
 import { ArrowUpRight, Check, MessageCircle } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -119,56 +119,26 @@ export default async function ServiceDetail({ params }: Props) {
 
       <div className="service-page">
         <main id="main-content">
-          {/* Editorial Dark Hero */}
-          <section className="service-hero">
-            <div className="service-shell">
-              <nav className="service-breadcrumb" aria-label="Breadcrumb">
-                <Link href="/">Home</Link>
-                <span>/</span>
-                <Link href="/#services">Services</Link>
-                <span>/</span>
-                <span aria-current="page">{service.eyebrow}</span>
-              </nav>
-
-              <div className="service-hero-grid">
-                <div className="service-hero-copy">
-                  <span className="service-eyebrow">
-                    {service.eyebrow} · SILIGURI &amp; ACROSS INDIA
-                  </span>
-                  <h1>{service.title}</h1>
-                  <p>{service.intro}</p>
-                  <div className="service-actions">
-                    <a
-                      className="service-primary"
-                      href={whatsappUrl(service.whatsapp)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <MessageCircle size={18} aria-hidden="true" />
-                      Discuss your project
-                    </a>
-                    <a className="service-secondary" href="#how-we-work">
-                      See how we work
-                    </a>
-                  </div>
-                </div>
-
-                <div className="service-hero-image">
-                  <Image
-                    src={service.image}
-                    alt={service.imageAlt}
-                    fill
-                    priority
-                    sizes="(max-width: 850px) 100vw, 48vw"
-                  />
-                  <div className="service-hero-caption">
-                    <span>SILIGURI · NORTH BENGAL · INDIA</span>
-                    <span>{service.eyebrow}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
+          <PageHero
+            currentPage={service.eyebrow}
+            parent={{ href: "/#services", label: "Services" }}
+            eyebrow={`${service.eyebrow} · SILIGURI & ACROSS INDIA`}
+            title={service.title}
+            description={service.intro}
+            actions={[
+              {
+                href: whatsappUrl(service.whatsapp),
+                label: "Discuss your project",
+                newTab: true,
+              },
+              { href: "#how-we-work", label: "See how we work" },
+            ]}
+            image={{
+              src: service.image,
+              alt: service.imageAlt,
+              caption: ["SILIGURI · NORTH BENGAL · INDIA", service.eyebrow],
+            }}
+          />
 
           {/* Problems / Pain Points */}
           <section className="service-section service-problems">

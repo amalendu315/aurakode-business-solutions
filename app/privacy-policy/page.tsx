@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageHero } from "@/components/page-hero";
 import { buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -61,18 +62,18 @@ export default function PrivacyPolicyPage() {
       />
 
       <main className="info-page" id="main-content">
-        <section className="info-hero info-document-hero">
-          <div className="site-shell">
-            <span className="info-eyebrow">LEGAL &amp; TRANSPARENCY</span>
-            <h1>Privacy policy.</h1>
-            <p>
+        <PageHero
+          currentPage="Privacy Policy"
+          eyebrow="LEGAL & TRANSPARENCY"
+          title={<>Privacy <em>policy.</em></>}
+          description={
+            <>
               A clear explanation of how information is handled when you visit{" "}
-              <strong>aurakode.in</strong> or contact AuraKode Business
-              Solutions.
-            </p>
-            <small>Last updated: 1 December 2026</small>
-          </div>
-        </section>
+              <strong>aurakode.in</strong> or contact AuraKode Business Solutions.
+            </>
+          }
+          details={<time dateTime="2026-12-01">Last updated: 1 December 2026</time>}
+        />
 
         <article className="site-shell info-document">
           {/* Plain-English Summary Card */}

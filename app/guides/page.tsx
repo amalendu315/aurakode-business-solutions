@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   BookOpen,
-  ChevronRight,
   MapPin,
   MessageCircle,
   SearchCheck,
@@ -11,6 +10,7 @@ import {
 import { buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { guides } from "@/lib/guides";
 import { whatsappUrl } from "@/lib/whatsapp";
+import { PageHero } from "@/components/page-hero";
 import { GuidesExplorer } from "@/components/guides/GuidesExplorer";
 import "./guides.css";
 
@@ -70,63 +70,43 @@ export default function GuidesHubPage() {
       />
 
       <main className="ak-guides" id="main-content">
-        {/* 1. LIGHT FROSTED HERO */}
-        <section className="gd-hero">
-          <div className="site-shell">
-            <nav className="gd-breadcrumb" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <ChevronRight size={13} aria-hidden="true" />
-              <span aria-current="page">Guides</span>
-            </nav>
-
-            <div className="gd-hero-center">
-              <span className="gd-pill">
-                <span className="gd-pulse" aria-hidden="true" />
-                EXPERT INSIGHTS &amp; BUYER GUIDES · SILIGURI &amp; INDIA
-              </span>
-              <h1>
-                Practical guides on web design,{" "}
-                <em>SEO &amp; digital growth.</em>
-              </h1>
-              <p>
-                Straightforward, in-depth breakdowns on website pricing, organic
-                Google rankings, Next.js performance, and digital systems for
-                businesses in Siliguri and across India.
-              </p>
+        <PageHero
+          currentPage="Guides"
+          eyebrow="EXPERT INSIGHTS & BUYER GUIDES · SILIGURI & INDIA"
+          title={<>Practical guides on web design, <em>SEO &amp; digital growth.</em></>}
+          description="Straightforward, in-depth breakdowns on website pricing, organic Google rankings, Next.js performance, and digital systems for businesses in Siliguri and across India."
+        >
+          <div className="gd-kpi-grid">
+            <div className="gd-kpi-card">
+              <div className="gd-kpi-icon">
+                <BookOpen size={18} aria-hidden="true" />
+              </div>
+              <strong>{String(guides.length).padStart(2, "0")}</strong>
+              <span>In-Depth Buyer Guides</span>
             </div>
-
-            <div className="gd-kpi-grid">
-              <div className="gd-kpi-card">
-                <div className="gd-kpi-icon">
-                  <BookOpen size={18} aria-hidden="true" />
-                </div>
-                <strong>{String(guides.length).padStart(2, "0")}</strong>
-                <span>In-Depth Buyer Guides</span>
+            <div className="gd-kpi-card">
+              <div className="gd-kpi-icon">
+                <SearchCheck size={18} aria-hidden="true" />
               </div>
-              <div className="gd-kpi-card">
-                <div className="gd-kpi-icon">
-                  <SearchCheck size={18} aria-hidden="true" />
-                </div>
-                <strong>Organic</strong>
-                <span>Zero-Ad SEO Playbooks</span>
+              <strong>Organic</strong>
+              <span>Zero-Ad SEO Playbooks</span>
+            </div>
+            <div className="gd-kpi-card">
+              <div className="gd-kpi-icon">
+                <Zap size={18} aria-hidden="true" />
               </div>
-              <div className="gd-kpi-card">
-                <div className="gd-kpi-icon">
-                  <Zap size={18} aria-hidden="true" />
-                </div>
-                <strong>Next.js</strong>
-                <span>Speed &amp; Architecture</span>
+              <strong>Next.js</strong>
+              <span>Speed &amp; Architecture</span>
+            </div>
+            <div className="gd-kpi-card">
+              <div className="gd-kpi-icon">
+                <MapPin size={18} aria-hidden="true" />
               </div>
-              <div className="gd-kpi-card">
-                <div className="gd-kpi-icon">
-                  <MapPin size={18} aria-hidden="true" />
-                </div>
-                <strong>Local</strong>
-                <span>Siliguri &amp; North Bengal</span>
-              </div>
+              <strong>Local</strong>
+              <span>Siliguri &amp; North Bengal</span>
             </div>
           </div>
-        </section>
+        </PageHero>
 
         {/* 2. FILTERABLE GUIDES EXPLORER + DARK GLASS CTA */}
         <section className="gd-section gd-section-light">

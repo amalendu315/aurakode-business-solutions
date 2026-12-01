@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { PageHero } from "@/components/page-hero";
 import { planningTools } from "@/lib/tools";
 import { buildMetadata } from "@/lib/seo";
 import { PlanningWorkbench } from "@/components/tools/planning-workbench";
@@ -26,26 +26,14 @@ export default async function ToolPage({ params }: Props) {
   if (!tool) notFound();
   return (
     <main className="tools-page" id="main-content">
-      <section className="tools-detail-intro site-shell">
-        <Link href="/tools" className="tools-back">
-          <ArrowLeft size={16} /> All tools
-        </Link>
-        <div className="tools-detail-heading">
-          <div>
-            <span className="tools-kicker">
-              AURAKODE WORKBENCH / {tool.number}
-            </span>
-            <h1>
-              {tool.name}
-              <em>.</em>
-            </h1>
-            <p>{tool.description}</p>
-          </div>
-          <span className="tools-access">
-            Free to use <i /> No signup
-          </span>
-        </div>
-      </section>
+      <PageHero
+        currentPage={tool.name}
+        parent={{ href: "/tools", label: "Tools" }}
+        eyebrow="THE AURAKODE WORKBENCH"
+        title={<>{tool.name}<em>.</em></>}
+        description={tool.description}
+        details="Free to use · No signup"
+      />
       <PlanningWorkbench slug={slug} />
       <nav className="tools-other site-shell" aria-label="More planning tools">
         {planningTools
