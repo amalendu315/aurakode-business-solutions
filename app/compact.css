@@ -580,6 +580,10 @@
   margin-top: 3px;
   color: #157798;
 }
+.ak-all-services {
+  margin-top: 28px;
+  text-align: center;
+}
 .ak-service-link {
   display: inline-flex;
   align-items: center;

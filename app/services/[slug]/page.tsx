@@ -80,7 +80,7 @@ export default async function ServiceDetail({ params }: Props) {
             "@type": "ListItem",
             position: 2,
             name: "Services",
-            item: `${SITE_URL}/#services`,
+            item: `${SITE_URL}/services`,
           },
           {
             "@type": "ListItem",
@@ -121,7 +121,7 @@ export default async function ServiceDetail({ params }: Props) {
         <main id="main-content">
           <PageHero
             currentPage={service.eyebrow}
-            parent={{ href: "/#services", label: "Services" }}
+            parent={{ href: "/services", label: "Services" }}
             eyebrow={`${service.eyebrow} · SILIGURI & ACROSS INDIA`}
             title={service.title}
             description={service.intro}

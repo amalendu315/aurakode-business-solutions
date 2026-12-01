@@ -271,7 +271,7 @@ export default function LocationsHubPage() {
                   Core services across <em>North Bengal &amp; India.</em>
                 </h2>
               </div>
-              <Link className="loc-card-link" href="/#services">
+              <Link className="loc-card-link" href="/services">
                 View all 6 services{" "}
                 <ArrowUpRight size={16} aria-hidden="true" />
               </Link>

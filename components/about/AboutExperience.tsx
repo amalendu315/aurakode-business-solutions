@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -61,16 +67,14 @@ export function AboutExperience() {
   >("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeMember, setActiveMember] = useState<TeamMember | null>(null);
+  const profileDialog = useRef<HTMLDialogElement>(null);
   const [tourId, setTourId] = useState(studioTourItems[0].id);
 
-  // Close bio modal on Escape
   useEffect(() => {
-    if (!activeMember) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveMember(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const dialog = profileDialog.current;
+    if (activeMember && dialog && !dialog.open) {
+      dialog.showModal();
+    }
   }, [activeMember]);
 
   // Dynamic category counts for the 6 core specialists
@@ -440,7 +444,12 @@ export function AboutExperience() {
                     <button
                       type="button"
                       className="ab-profile-btn"
-                      onClick={() => setActiveMember(member)}
+                      aria-haspopup="dialog"
+                      aria-controls="ab-profile-dialog"
+                      onClick={(event) => {
+                        event.currentTarget.focus();
+                        setActiveMember(member);
+                      }}
                     >
                       <span>View Full Profile</span>
                       <ChevronRight size={15} aria-hidden="true" />
@@ -573,21 +582,23 @@ export function AboutExperience() {
             </div>
           </div>
 
-          {/* 6 Studio Standards Strip */}
-          <div className="ab-amenities-wrap">
-            <h3 className="ab-amenities-title">
+          <section
+            className="ab-amenities-wrap"
+            aria-labelledby="ab-standards-title"
+          >
+            <h3 className="ab-amenities-title" id="ab-standards-title">
               Studio Standards Engineered for Long-Term Growth
             </h3>
-            <div className="ab-amenities-grid">
+            <ul className="ab-amenities-grid" role="list">
               {studioAmenities.map((item) => (
-                <div className="ab-amenity-card" key={item.label}>
+                <li className="ab-amenity-card" key={item.label}>
                   <Sparkles size={16} aria-hidden="true" />
                   <strong>{item.label}</strong>
                   <span>{item.sub}</span>
-                </div>
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+          </section>
         </div>
       </section>
 
@@ -628,7 +639,7 @@ export function AboutExperience() {
                   Core services in <em>Siliguri &amp; India.</em>
                 </h2>
               </div>
-              <Link className="ab-quiet-dark" href="/#services">
+              <Link className="ab-quiet-dark" href="/services">
                 View all services <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
             </div>
@@ -791,85 +802,97 @@ export function AboutExperience() {
         </div>
       </section>
 
-      {/* INTERACTIVE TEAM MEMBER BIO MODAL */}
-      {activeMember && (
-        <div
-          className="ab-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="ab-modal-name"
-          onClick={() => setActiveMember(null)}
-        >
-          <div className="ab-modal-card" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className="ab-modal-close"
-              onClick={() => setActiveMember(null)}
-              aria-label="Close profile modal"
-            >
-              <X size={18} />
-            </button>
-
-            <div className="ab-modal-head">
-              <div className="ab-modal-avatar">
+      <dialog
+        className="ab-modal"
+        id="ab-profile-dialog"
+        ref={profileDialog}
+        aria-labelledby="ab-modal-name"
+        onClose={() => setActiveMember(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            event.currentTarget.close();
+          }
+        }}
+      >
+        {activeMember && (
+          <div
+            className="ab-modal-card"
+            style={{ "--profile-accent": activeMember.accent } as CSSProperties}
+          >
+            <header className="ab-modal-head">
+              <button
+                type="button"
+                className="ab-modal-close"
+                onClick={() => profileDialog.current?.close()}
+                aria-label="Close profile modal"
+              >
+                <X size={21} aria-hidden="true" />
+              </button>
+              <div className="ab-modal-avatar" aria-hidden="true">
                 {activeMember.photo ? (
                   <Image
                     src={activeMember.photo}
-                    alt={activeMember.name}
+                    alt=""
                     fill
-                    sizes="80px"
+                    sizes="(max-width: 600px) 64px, 96px"
                   />
                 ) : (
                   <span>{activeMember.initials}</span>
                 )}
               </div>
               <div>
-                <span className="ab-eyebrow">{activeMember.department}</span>
-                <h3 id="ab-modal-name">{activeMember.name}</h3>
+                <span className="ab-modal-department">
+                  {activeMember.department}
+                </span>
+                <h2 id="ab-modal-name">{activeMember.name}</h2>
                 <p>{activeMember.role}</p>
               </div>
-            </div>
+            </header>
 
-            <p className="ab-modal-bio">{activeMember.fullBio}</p>
-
-            <div className="ab-modal-section">
-              <strong>Key Focus Areas</strong>
-              <ul>
-                {activeMember.highlights.map((item) => (
-                  <li key={item}>
-                    <Check size={15} aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="ab-card-tags">
-              {activeMember.tags.map((tag) => (
-                <span key={tag}>{tag}</span>
-              ))}
+            <div className="ab-modal-body">
+              <div className="ab-modal-bio">
+                <h3>About</h3>
+                <p>{activeMember.fullBio}</p>
+                <ul className="ab-modal-tags" aria-label="Skills" role="list">
+                  {activeMember.tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="ab-modal-focus">
+                <h3>Key focus areas</h3>
+                <ul role="list">
+                  {activeMember.highlights.map((item) => (
+                    <li key={item}>
+                      <Check size={14} aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             <div className="ab-modal-actions">
               <Link
                 className="ab-primary-btn"
                 href="/contact"
-                onClick={() => setActiveMember(null)}
+                onClick={() => profileDialog.current?.close()}
               >
-                Work With Our Team <ArrowUpRight size={16} aria-hidden="true" />
+                Work with our team
               </Link>
               <a
-                className="ab-quiet-dark"
+                className="ab-modal-whatsapp"
                 href={whatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
               >
+                <MessageCircle size={17} aria-hidden="true" />
                 Message on WhatsApp
               </a>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </main>
   );
 }

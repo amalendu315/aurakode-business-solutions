@@ -249,7 +249,7 @@ export default async function LocationDetailPage({ params }: Props) {
                   Popular services for <em>{location.region}</em> businesses.
                 </h2>
               </div>
-              <Link className="loc-card-link" href="/#services">
+              <Link className="loc-card-link" href="/services">
                 Explore all services{" "}
                 <ArrowUpRight size={16} aria-hidden="true" />
               </Link>

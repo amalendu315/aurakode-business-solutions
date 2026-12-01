@@ -1,0 +1,132 @@
+.page {
+  background: linear-gradient(155deg, #f3f8fb, #e8f2f8);
+  color: #0b2135;
+}
+
+.catalog {
+  padding-block: clamp(44px, 7vw, 80px);
+}
+
+.catalog h2 {
+  margin: 0 0 22px;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #fff;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fff, #ecf6fb);
+  box-shadow: 0 14px 34px #143c5c14;
+}
+
+.card:hover {
+  border-color: #83c4d2;
+  box-shadow: 0 18px 38px #143c5c24;
+}
+
+.card:focus-visible {
+  outline-offset: 3px;
+}
+
+.image {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  background: #112d45;
+}
+
+.image img {
+  object-fit: cover;
+}
+
+.cardCopy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: start;
+  padding: 20px 22px 22px;
+}
+
+.cardCopy h3 {
+  margin: 0 0 9px;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.cardCopy p {
+  margin: 0 0 16px;
+  color: #3f5d70;
+  line-height: 1.6;
+}
+
+.cardCopy span {
+  margin-top: auto;
+  color: #126486;
+  font-size: 0.9rem;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 22px;
+  margin-top: clamp(32px, 5vw, 56px);
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #153650, #071526);
+  color: #eefbff;
+}
+
+.contact h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.4vw, 1.8rem);
+}
+
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 15px;
+  border-radius: 11px;
+  background: #a6f5ef;
+  color: #0b2135;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.contact a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

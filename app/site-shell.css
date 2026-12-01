@@ -262,8 +262,13 @@
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
-.site-side-dock a {
+.site-side-dock > button {
+  border: 0;
+  background: transparent;
+}
+.site-side-dock > :is(a, button) {
   display: flex;
+  justify-content: center;
   flex-direction: column;
   align-items: center;
   gap: 4px;
@@ -274,10 +279,14 @@
   font: 750 10px var(--font-mono), monospace;
   transition: background 0.25s, color 0.25s, transform 0.25s;
 }
-.site-side-dock a:hover {
+.site-side-dock > :is(a, button):hover {
   background: #a6f5ef22;
   color: #a6f5ef;
   transform: translateX(-2px);
+}
+.site-side-dock > :is(a, button):focus-visible {
+  outline: 2px solid #a6f5ef;
+  outline-offset: 1px;
 }
 @media (max-width: 900px) {
   .site-side-dock {
@@ -289,13 +298,24 @@
     padding: 6px 10px;
     border-radius: 999px;
   }
-  .site-side-dock a {
+  .site-side-dock > :is(a, button) {
     flex-direction: row;
     gap: 6px;
-    min-width: auto;
+    min-height: 44px;
     padding: 8px 12px;
   }
-  .site-side-dock a:hover {
+  .site-side-dock > :is(a, button):hover {
     transform: translateY(-2px);
+  }
+}
+@media (max-width: 480px) {
+  .site-side-dock {
+    gap: 4px;
+    padding: 4px 6px;
+  }
+  .site-side-dock > :is(a, button) {
+    flex-direction: column;
+    gap: 3px;
+    padding: 5px 7px;
   }
 }

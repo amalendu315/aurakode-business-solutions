@@ -220,6 +220,12 @@ export function AgencyHomeCompact() {
                 </Link>
               ))}
             </div>
+
+            <div className="ak-all-services">
+              <Link className="ak-primary" href="/services">
+                View all services
+              </Link>
+            </div>
           </div>
         </section>
 

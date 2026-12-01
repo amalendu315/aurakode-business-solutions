@@ -1,5 +1,7 @@
 export type ServicePage = {
   slug: string;
+  name: string;
+  summary: string;
   title: string;
   metaTitle: string;
   description: string;
@@ -19,6 +21,8 @@ export type ServicePage = {
 export const servicePages: ServicePage[] = [
   {
     slug: "website-design-siliguri",
+    name: "Website design & development",
+    summary: "Build or redesign a fast business website that explains what you offer and makes it easy for customers to enquire.",
     title: "Website design & custom business systems in Siliguri.",
     metaTitle: "Website Design & Development Company in Siliguri | AuraKode",
     description:
@@ -92,6 +96,8 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "branding-siliguri",
+    name: "Brand identity & logo design",
+    summary: "Define how your business looks and sounds with a logo system, typography, colour palette, and brand guidelines.",
     title: "Brand identity & logo design agency in Siliguri.",
     metaTitle: "Branding & Logo Design Agency in Siliguri | AuraKode",
     description:
@@ -161,6 +167,8 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "seo-siliguri",
+    name: "Technical & local SEO",
+    summary: "Help customers find you through Google Search and Maps by improving your site structure, service pages, and local visibility.",
     title: "Technical & local SEO services in Siliguri — rank without ads.",
     metaTitle: "SEO Services & Google Ranking Agency in Siliguri | AuraKode",
     description:
@@ -235,6 +243,8 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "ecommerce-website-siliguri",
+    name: "E-commerce development",
+    summary: "Sell online with a custom storefront, searchable products, UPI or card checkout, and tools to manage orders.",
     title: "Custom e-commerce website development in Siliguri.",
     metaTitle: "E-Commerce Website Development Company in Siliguri | AuraKode",
     description:
@@ -308,6 +318,8 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "custom-software-west-bengal",
+    name: "Custom business software",
+    summary: "Replace manual work with software built around your team, from B2B catalogs and inventory trackers to internal dashboards.",
     title: "Custom business software & web apps in Siliguri & West Bengal.",
     metaTitle:
       "Custom Software & Web App Development in Siliguri, West Bengal | AuraKode",
@@ -376,6 +388,8 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "hotel-homestay-website-darjeeling-sikkim",
+    name: "Hotel, homestay & travel websites",
+    summary: "Showcase rooms, amenities, or trips and give guests a clear way to enquire or book directly.",
     title:
       "Direct booking websites for hotels & homestays in Darjeeling & Sikkim.",
     metaTitle:

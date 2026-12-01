@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
-import { MessageCircle } from "lucide-react";
-import { whatsappUrl } from "@/lib/whatsapp";
+import { SiteGuide } from "@/components/site-guide";
 import { SiteFooter, SiteHeader, SiteSideDock } from "@/components/site-shell";
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { servicePages } from "@/lib/service-pages";
 import "./globals.css";
 import "./site-shell.css";
 import "./info.css";
@@ -182,7 +182,15 @@ export default function RootLayout({
         <SiteHeader />
         {children}
         <SiteFooter />
-        <SiteSideDock />
+        <SiteSideDock>
+          <SiteGuide
+            services={servicePages.map(({ slug, name, summary }) => ({
+              slug,
+              name,
+              summary,
+            }))}
+          />
+        </SiteSideDock>
         <Script id="google-tag-manager" strategy="afterInteractive">
           {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':

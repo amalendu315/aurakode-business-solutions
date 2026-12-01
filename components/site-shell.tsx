@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
@@ -8,7 +9,7 @@ import { whatsappUrl } from "@/lib/whatsapp";
 
 const navigation = [
   { label: "Work", href: "/#real-work" },
-  { label: "Services", href: "/#services" },
+  { label: "Services", href: "/services" },
   { label: "Locations", href: "/locations" },
   { label: "Guides", href: "/guides" },
   { label: "Tools", href: "/tools" },
@@ -120,9 +121,10 @@ export function SiteHeader() {
   );
 }
 
-export function SiteSideDock() {
+export function SiteSideDock({ children }: { children: ReactNode }) {
   return (
-    <aside className="site-side-dock" aria-label="Quick contact actions">
+    <aside className="site-side-dock" aria-label="Quick actions">
+      {children}
       <a href="tel:+916378281761" aria-label="Call AuraKode">
         <Phone size={17} aria-hidden="true" />
         <span>Call</span>
@@ -134,7 +136,7 @@ export function SiteSideDock() {
         aria-label="Chat on WhatsApp"
       >
         <MessageCircle size={17} aria-hidden="true" />
-        <span>Chat</span>
+        <span>WhatsApp</span>
       </a>
       <a href="mailto:admin@aurakode.in" aria-label="Email AuraKode">
         <Mail size={17} aria-hidden="true" />
@@ -169,6 +171,7 @@ export function SiteFooter() {
 
         <div>
           <strong>Services</strong>
+          <Link href="/services">All services</Link>
           <Link href="/services/website-design-siliguri">
             Website design Siliguri
           </Link>
