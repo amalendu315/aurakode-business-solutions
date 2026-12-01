@@ -19,93 +19,432 @@ export type ServicePage = {
 export const servicePages: ServicePage[] = [
   {
     slug: "website-design-siliguri",
-    title: "Websites that help businesses across India move forward.",
-    metaTitle: "Website Design Across India | AuraKode, Siliguri",
-    description: "Siliguri-based AuraKode designs websites, web apps and business systems for businesses across India, with international projects welcome by enquiry.",
+    title: "Website design & custom business systems in Siliguri.",
+    metaTitle: "Website Design & Development Company in Siliguri | AuraKode",
+    description:
+      "Siliguri web design and Next.js development studio building fast business websites, e-commerce stores, B2B catalogs, and custom software for clients across North Bengal and India.",
     eyebrow: "WEBSITE DESIGN & DEVELOPMENT",
-    intro: "A website should explain your offer, earn trust and make it easy to enquire. We design the public experience and the practical tools behind it around the way your business actually works.",
+    intro:
+      "A business website should load fast on mobile, rank cleanly on Google, and turn visitors into WhatsApp or form enquiries. AuraKode engineers custom Next.js websites, e-commerce storefronts, and internal business systems for companies in Siliguri, North Bengal, and across India.",
     image: "/ui-visuals/digital-systems.jpg",
-    imageAlt: "Desktop and mobile interfaces connected to a business system",
+    imageAlt:
+      "Responsive business website and custom web application designed by AuraKode in Siliguri",
     problems: [
-      "Visitors arrive but cannot quickly understand what you offer or who it is for.",
-      "Pages look polished but bury the proof, pricing context or next action people need.",
-      "Every enquiry starts from zero because the website collects no useful context.",
-      "The public site and internal workflows are disconnected, creating manual work for your team.",
+      "Your current website looks outdated, loads slowly on mobile, or fails to show up on Google in Siliguri.",
+      "Visitors land on your site but leave without understanding your services, pricing context, or how to enquire.",
+      "Generic templates break easily and cannot handle custom product catalogs, bookings, or payment flows.",
+      "Your public website and internal team workflows are disconnected, forcing manual follow-ups on spreadsheets.",
     ],
     approach: [
-      { title: "Start with the visitor", copy: "We identify the questions a customer brings, the action each page should support, and the evidence needed before they reach out." },
-      { title: "Design the journey", copy: "Navigation, copy, page structure and calls to action are shaped together. Mobile use, readability and accessibility are part of the design." },
-      { title: "Build for real use", copy: "We implement the site, connect the agreed enquiry or business workflows, and check the key journeys before launch." },
+      {
+        title: "Map buyer intent & scope",
+        copy: "We identify what your customers search on Google, the proof they need to trust you, and the exact pages or custom features required.",
+      },
+      {
+        title: "Design & engineer in Next.js",
+        copy: "We craft a responsive, conversion-focused layout and build it with clean Next.js code tuned for Core Web Vitals and search crawlability.",
+      },
+      {
+        title: "Integrate, test & launch",
+        copy: "We connect WhatsApp enquiries, catalogs, admin panels, or APIs, verify technical SEO and mobile speed, and hand over a production-ready system.",
+      },
     ],
-    deliverables: ["Marketing websites and landing pages", "Product catalogs and search", "Web apps and dashboards", "Forms, enquiry flows and integrations", "Core technical SEO and launch checks"],
-    result: "You get a website that makes the offer clearer to visitors and gives your team a practical way to respond. The exact features and handover are agreed in a written scope.",
-    proof: { title: "A live catalog, search and enquiry flow", copy: "For ConEquiparts, we built a searchable parts catalog and a detailed enquiry path, supported by an admin panel. Open the live site to see the public experience.", href: "https://conequiparts.com/" },
+    deliverables: [
+      "Custom Next.js business websites & landing pages",
+      "E-commerce storefronts & B2B product catalogs",
+      "Custom web apps, admin panels & internal dashboards",
+      "WhatsApp, form, payment & API integrations",
+      "Mobile-first UI, Core Web Vitals & technical SEO setup",
+      "Direct booking sites for hotels, homestays & travel agencies",
+    ],
+    result:
+      "You get a fast, search-ready website you fully own—engineered to generate enquiries without relying on bloated templates. Scope, timeline, and pricing are agreed upfront in writing.",
+    proof: {
+      title: "ConEquiparts — B2B Catalog & Enquiry System",
+      copy: "See how we built a searchable heavy-equipment spare parts catalog and context-rich enquiry platform backed by a custom admin panel.",
+      href: "/projects/conequiparts",
+    },
     faqs: [
-      { question: "Can you improve an existing website?", answer: "Yes. We first check what still works. A clearer structure, better copy or a focused landing page may be enough; a full rebuild is proposed only when the current foundation limits the work." },
-      { question: "Will the site work on mobile?", answer: "Mobile layouts and touch interactions are part of the project. We also check loading behavior, readability and the main enquiry route across screen sizes." },
-      { question: "Can the website connect to our current tools?", answer: "Often. We review the tools you already use and agree which integrations are useful and technically practical before scoping the build." },
+      {
+        question: "How much does a business website cost in Siliguri?",
+        answer:
+          "Pricing depends on page count, custom design needs, e-commerce or catalog features, and backend integrations. We review your requirement first and share a clear fixed-scope quote with milestone payments before starting.",
+      },
+      {
+        question: "How long does it take to build and launch a website?",
+        answer:
+          "Most focused business websites launch within 2 to 4 weeks. Larger e-commerce storefronts, B2B catalogs, or custom web applications are delivered in reviewable milestone stages so you see live progress early.",
+      },
+      {
+        question: "Can you redesign or speed up our existing website?",
+        answer:
+          "Yes. We audit what is already working on your current site and recommend whether a targeted structural and SEO upgrade is enough or a clean Next.js rebuild will give better speed and rankings.",
+      },
+      {
+        question:
+          "Will the website be SEO-friendly and mobile-ready from day one?",
+        answer:
+          "Yes. Every build ships with mobile-first layouts, clean URL structure, proper canonical tags, structured JSON-LD schema, XML sitemaps, and fast image optimization so Google can index and rank it cleanly.",
+      },
     ],
-    whatsapp: "Hi AuraKode, I would like to discuss a website or web app project.",
+    whatsapp:
+      "Hi AuraKode, I would like to discuss a website or custom web app project.",
   },
   {
     slug: "branding-siliguri",
-    title: "Brand identity built around what makes you different.",
-    metaTitle: "Branding & Identity Design Across India | AuraKode",
-    description: "Based in Siliguri, AuraKode helps businesses across India clarify their message and build a consistent visual identity. International enquiries are welcome.",
+    title: "Brand identity & logo design agency in Siliguri.",
+    metaTitle: "Branding & Logo Design Agency in Siliguri | AuraKode",
+    description:
+      "Siliguri branding agency helping startups and established businesses across North Bengal and India build distinctive logos, visual identity systems, and brand guidelines.",
     eyebrow: "BRAND STRATEGY & IDENTITY",
-    intro: "When your website, social posts and sales material feel like different businesses, people have to work harder to recognize you. We connect a clear message with a visual system your team can actually use.",
+    intro:
+      "When your logo, website, packaging, and social media look disconnected, customers hesitate to trust your business. AuraKode builds cohesive brand positioning, visual identities, and usable design systems for ambitious brands in Siliguri and across India.",
     image: "/ui-visuals/identity-worktable.jpg",
-    imageAlt: "Brand materials, type and translucent blue acrylic on a worktable",
+    imageAlt:
+      "Brand identity guidelines, typography, and visual design system crafted by AuraKode in Siliguri",
     problems: [
-      "The business has grown but the brand still tells an older story.",
-      "Different channels use different words and visual styles.",
-      "Prospects cannot quickly tell what makes your offer distinct.",
-      "A logo exists, but the team lacks rules and examples for applying it.",
+      "Your business has outgrown its early logo and looks less established than competitors charging higher prices.",
+      "Your website, Instagram feed, brochures, and sales decks all use inconsistent colors, fonts, and messaging.",
+      "Potential customers cannot immediately tell what makes your product or service different.",
+      "You have a logo file, but no clear typography, color rules, or templates your team can apply consistently.",
     ],
     approach: [
-      { title: "Find the position", copy: "We look at the audience, offer, competitors and current material to decide what the brand should stand for and communicate first." },
-      { title: "Shape the identity", copy: "We develop the voice and visual direction together, then test how it works across the touchpoints your business uses." },
-      { title: "Make it usable", copy: "The final system includes clear rules and examples, so your team can create consistent material after the project ends." },
+      {
+        title: "Clarify brand positioning",
+        copy: "We study your market in Siliguri or pan-India, audit competitors, and define the core message and tone your brand should lead with.",
+      },
+      {
+        title: "Craft the visual identity",
+        copy: "We design your logo system, color palette, typography, and graphic language—testing them across real digital and print touchpoints.",
+      },
+      {
+        title: "Deliver a usable brand kit",
+        copy: "You receive clean vector source files, brand guidelines, and ready-to-use social and web templates so your team stays consistent.",
+      },
     ],
-    deliverables: ["Positioning and key messages", "Logo and visual identity", "Typography, colors and image direction", "Brand guidelines and templates", "Campaign and launch assets"],
-    result: "You leave with a shared story and a practical brand toolkit. We define the exact assets and applications with you before work begins.",
-    proof: { title: "See a complete brand idea take shape", copy: "Our Motive studio concept shows how one message carries from identity to a website and campaign. It is clearly marked as a design concept, rather than client work.", href: "/#studio-demo" },
+    deliverables: [
+      "Brand positioning, tagline & core messaging",
+      "Primary logo, icon mark & responsive logo lockups",
+      "Color system, typography & visual direction",
+      "Brand guidelines PDF & print/web export kit",
+      "Social media templates & launch campaign visuals",
+      "Website UI direction aligned with your brand",
+    ],
+    result:
+      "You walk away with a distinctive, professional identity and practical brand toolkit that works seamlessly across your website, social channels, and offline material.",
+    proof: {
+      title: "Shift.Store — Editorial Brand & Storefront",
+      copy: "Explore how a cohesive visual direction, typography, and calm storefront aesthetic come together in our live home-and-lifestyle build.",
+      href: "/projects/shift-store",
+    },
     faqs: [
-      { question: "Do we need a new logo?", answer: "Not always. We assess what is already recognizable and useful before deciding whether to refine it, extend it or start again." },
-      { question: "Can you work with our existing website?", answer: "Yes. A brand system can be designed to work with an existing site, or the site can be addressed as a separate phase." },
-      { question: "What do brand guidelines include?", answer: "They describe how the agreed logo, color, type, imagery and tone should be used, with examples suited to the channels in the project scope." },
+      {
+        question: "Do we need a complete rebrand or just a logo refresh?",
+        answer:
+          "Not every business needs to start from scratch. We review your existing recognition and assets first—sometimes refining your typography, colors, and messaging delivers a huge upgrade without losing brand equity.",
+      },
+      {
+        question:
+          "What file formats do we receive after a logo and branding project?",
+        answer:
+          "You receive full ownership of production-ready vector files (SVG, PDF, EPS), high-resolution PNGs for web and dark/light backgrounds, font pairings, hex/CMYK color codes, and a clear brand usage guide.",
+      },
+      {
+        question:
+          "Can you design our brand identity and build the website together?",
+        answer:
+          "Yes. Combining branding with our Siliguri website development service ensures your messaging, visuals, and user experience feel unified from day one—or we can phase them separately.",
+      },
     ],
-    whatsapp: "Hi AuraKode, I would like to discuss branding and identity for my business.",
+    whatsapp:
+      "Hi AuraKode, I would like to discuss logo design and branding for my business.",
   },
   {
     slug: "seo-siliguri",
-    title: "SEO that connects useful pages with relevant enquiries.",
-    metaTitle: "SEO Services Across India | AuraKode, Siliguri",
-    description: "Siliguri-based AuraKode supports businesses across India with technical SEO, page content, local visibility and measurement. International enquiries are welcome.",
-    eyebrow: "SEARCH VISIBILITY & GROWTH",
-    intro: "Being found is only the beginning. The page a person lands on needs to answer their question, show why you are relevant and offer a sensible next step. We approach search visibility as part of that full journey.",
+    title: "Technical & local SEO services in Siliguri — rank without ads.",
+    metaTitle: "SEO Services & Google Ranking Agency in Siliguri | AuraKode",
+    description:
+      "Organic SEO and Google Business Profile optimization in Siliguri, North Bengal, and India. Fix technical SEO, target buyer keywords, and rank on Google without relying on paid ads.",
+    eyebrow: "SEARCH VISIBILITY & ORGANIC SEO",
+    intro:
+      "Paid ads stop the moment your budget pauses. AuraKode helps businesses in Siliguri, Darjeeling, Kalimpong, Gangtok, and across India earn lasting organic Google rankings through technical SEO, search-intent service pages, and local Google Business Profile optimization.",
     image: "/ui-visuals/growth-path.jpg",
-    imageAlt: "An illuminated path connecting discovery, relevance and action",
+    imageAlt:
+      "Technical SEO and organic Google ranking strategy for businesses in Siliguri and India",
     problems: [
-      "The site has no clear page for an important service or customer question.",
-      "Search visitors land on a generic page that does not match what they looked for.",
-      "Technical issues make useful pages hard to crawl or slow to use.",
-      "The business has a Google Business Profile but its website does not clearly support the same services and location.",
+      "Your website only ranks when someone searches your exact brand name—and is invisible for actual service keywords.",
+      "Technical issues like duplicate URLs, missing canonicals, slow mobile speeds, or weak schema hold your pages back.",
+      "Your site has generic copy instead of dedicated pages targeting what Siliguri and Indian buyers actually search.",
+      "Your Google Business Profile and website do not reinforce each other, causing competitors to win Google Maps clicks.",
     ],
     approach: [
-      { title: "Check the foundation", copy: "We review indexability, page structure, mobile experience, speed and the questions your customers actually ask." },
-      { title: "Build useful pages", copy: "We prioritize pages that explain real services, show evidence and answer practical objections. Titles and structured data support the visible content." },
-      { title: "Measure and improve", copy: "Search Console and relevant enquiry signals show what people find, where they drop off and what is worth improving next." },
+      {
+        title: "Technical & indexation audit",
+        copy: "We fix crawlability, canonical host redirects, Core Web Vitals, sitemap structure, JSON-LD schema, and Search Console errors first.",
+      },
+      {
+        title: "Keyword & service-page architecture",
+        copy: "We map real commercial buyer keywords to dedicated service pages, headings, internal links, and FAQs engineered to convert search traffic.",
+      },
+      {
+        title: "Local SEO & Search Console growth",
+        copy: "We align your Google Business Profile, local citations, and Search Console impression data to steadily climb rankings month over month.",
+      },
     ],
-    deliverables: ["Technical SEO review", "Service page structure and on-page SEO", "Local business information consistency", "Search Console and sitemap setup guidance", "Landing pages and measurement plans"],
-    result: "The goal is a clearer, crawlable site that helps relevant visitors decide whether to contact you. Search rankings depend on competition, site history and ongoing work; no agency can guarantee a position.",
-    proof: { title: "Search should lead somewhere useful", copy: "Our work on product discovery and enquiries for ConEquiparts and Online Parts illustrates the connection between finding the right page and taking a useful action.", href: "/#real-work" },
+    deliverables: [
+      "Full technical SEO & Core Web Vitals audit",
+      "Local keyword research for Siliguri, North Bengal & India",
+      "On-page SEO, heading hierarchy & internal linking",
+      "Structured JSON-LD schema (LocalBusiness, Service, FAQ)",
+      "Google Business Profile & Google Maps optimization",
+      "Google Search Console setup & organic progress tracking",
+    ],
+    result:
+      "You get a clean, fast, properly structured website built to capture high-intent organic searches over time. We focus on sustainable, white-hat Google guidelines—never risky shortcuts or fake promises.",
+    proof: {
+      title: "Online Parts — Search-Intent Catalog Architecture",
+      copy: "See how structuring pages around exact buyer search terms (part numbers and machine models) connects organic discovery directly to qualified enquiries.",
+      href: "/projects/online-parts",
+    },
     faqs: [
-      { question: "Can you guarantee a number-one Google ranking?", answer: "No. We can improve the site foundation and content, but Google decides rankings based on many signals outside any agency's control." },
-      { question: "Does a Google Business Profile replace a website?", answer: "They work together. A complete Business Profile helps people find and contact you locally; a clear website gives them more detail about services, work and the next step." },
-      { question: "How soon will SEO make a difference?", answer: "It depends on the starting point, competition and the work required. We set priorities and use Search Console and enquiry data to review progress over time." },
+      {
+        question:
+          "Can my business rank on Google in Siliguri without running Google Ads?",
+        answer:
+          "Yes. Local searches in Siliguri and North Bengal are far more winnable organically than national terms. Combining clean technical SEO, location-focused service pages, and an active Google Business Profile generates steady enquiries without paying per click.",
+      },
+      {
+        question: "How long does organic SEO take to show results?",
+        answer:
+          "Technical fixes and indexing improvements typically reflect in Google Search Console within 2 to 4 weeks. Meaningful Page 1 rankings for competitive local service keywords generally build over 2 to 4 months depending on competition and domain age.",
+      },
+      {
+        question: "Can any SEO agency guarantee a #1 Google ranking?",
+        answer:
+          "No honest agency can guarantee a fixed #1 position because Google controls the algorithm. What we guarantee is clean technical execution, transparent Search Console reporting, and proven on-page and local SEO fundamentals.",
+      },
+      {
+        question:
+          "Do you also optimize Google Business Profile for Google Maps?",
+        answer:
+          "Yes. We align your Google Business Profile categories, service areas, business description, and website landing pages so your brand appears in both local Google Maps results and organic search.",
+      },
     ],
-    whatsapp: "Hi AuraKode, I would like to discuss SEO and local search visibility.",
+    whatsapp:
+      "Hi AuraKode, I would like to discuss organic SEO and Google ranking for my business.",
+  },
+  {
+    slug: "ecommerce-website-siliguri",
+    title: "Custom e-commerce website development in Siliguri.",
+    metaTitle: "E-Commerce Website Development Company in Siliguri | AuraKode",
+    description:
+      "Custom Next.js e-commerce websites in Siliguri and West Bengal with UPI/Razorpay checkout, product filters, order tracking, and merchant dashboards—built to sell across India.",
+    eyebrow: "E-COMMERCE DEVELOPMENT",
+    intro:
+      "Slow, plugin-heavy online stores lose Indian mobile shoppers before checkout. AuraKode builds fast, custom e-commerce storefronts and B2B online catalogs for retailers, wholesalers, tea brands, and D2C businesses in Siliguri, West Bengal, and across India.",
+    image: "/client-work/shiftstore-interior.webp",
+    imageAlt:
+      "Custom e-commerce storefront and shopping experience built by AuraKode in Siliguri",
+    problems: [
+      "Your products are stuck on Instagram DMs or WhatsApp broadcasts with no searchable catalog or checkout.",
+      "Existing Shopify or WooCommerce themes feel slow on 4G mobile networks and eat into margins with monthly app fees.",
+      "Shoppers abandon carts because of forced account signups, clunky mobile filters, or confusing delivery updates.",
+      "Managing inventory, orders, and product updates across spreadsheets wastes hours every week.",
+    ],
+    approach: [
+      {
+        title: "Structure catalog & buyer flow",
+        copy: "We organize categories, search, filters, and product pages around how your customers actually browse and compare items on mobile.",
+      },
+      {
+        title: "Engineer fast checkout & payments",
+        copy: "We build a clean Next.js storefront with guest checkout, UPI/Razorpay or COD options, and automated order confirmation flows.",
+      },
+      {
+        title: "Connect merchant dashboard & SEO",
+        copy: "We set up your admin panel for inventory and order tracking alongside product-level SEO so your catalog ranks organically on Google.",
+      },
+    ],
+    deliverables: [
+      "Custom Next.js e-commerce storefront (mobile-first)",
+      "Product search, category filters & high-speed image galleries",
+      "Guest checkout with Razorpay, UPI, card & COD support",
+      "Private customer order tracking & WhatsApp order alerts",
+      "Dedicated merchant admin panel for stock, pricing & orders",
+      "Product & category SEO architecture for organic Google traffic",
+    ],
+    result:
+      "You get a fast online store you fully own—without heavy monthly plugin lock-in—engineered to turn mobile visitors into paid orders across Siliguri, West Bengal, and pan-India.",
+    proof: {
+      title: "Shift.Store — Custom Home & Lifestyle Storefront",
+      copy: "Explore how we paired an editorial shopping interface with instant search, guest checkout, private order tracking, and a dedicated merchant workspace.",
+      href: "/projects/shift-store",
+    },
+    faqs: [
+      {
+        question: "How much does an e-commerce website cost in Siliguri?",
+        answer:
+          "Cost depends on catalog size, payment and shipping integrations, and custom admin features. After a quick scope call, we provide a transparent fixed quote and milestone schedule before starting.",
+      },
+      {
+        question:
+          "Can customers pay via UPI, cards, and Cash on Delivery (COD)?",
+        answer:
+          "Yes. We integrate Indian payment gateways like Razorpay (UPI, cards, net banking) alongside configurable COD rules and WhatsApp order notifications.",
+      },
+      {
+        question: "Will I be able to add products and update prices myself?",
+        answer:
+          "Yes. Every e-commerce build includes a clean merchant workspace where your team can add products, upload photos, update stock, and manage order statuses without touching code.",
+      },
+      {
+        question: "Why choose a custom Next.js store over a generic template?",
+        answer:
+          "Custom Next.js storefronts load significantly faster on Indian mobile connections, give you complete design freedom, avoid recurring plugin bloat, and rank cleaner on Google.",
+      },
+    ],
+    whatsapp:
+      "Hi AuraKode, I would like to discuss building an e-commerce website for my business.",
+  },
+  {
+    slug: "custom-software-west-bengal",
+    title: "Custom business software & web apps in Siliguri & West Bengal.",
+    metaTitle:
+      "Custom Software & Web App Development in Siliguri, West Bengal | AuraKode",
+    description:
+      "Full-stack custom software, B2B product catalogs, billing/cashbook systems, internal dashboards, and workflow automation built by AuraKode in Siliguri for SMEs across West Bengal and India.",
+    eyebrow: "CUSTOM BUSINESS SOFTWARE",
+    intro:
+      "Off-the-shelf software forces your team to bend around rigid menus—or fall back to messy Excel sheets. AuraKode designs and engineers tailored web applications, B2B portals, and internal business systems built around how your company actually operates.",
+    image: "/client-work/conequiparts-hero.webp",
+    imageAlt:
+      "Custom B2B web application and business management platform engineered by AuraKode",
+    problems: [
+      "Your team still tracks orders, enquiries, stock, or daily cashbooks across disconnected Excel files and WhatsApp chats.",
+      "Off-the-shelf SaaS tools charge per user every month while missing the exact reports or workflows your business needs.",
+      "Distributors, dealers, or B2B buyers have no self-serve portal to search part numbers, check catalogs, or submit structured quotes.",
+      "Manual data entry between billing, inventory, and client follow-ups causes costly errors and delays.",
+    ],
+    approach: [
+      {
+        title: "Audit current workflows",
+        copy: "We map out how your team handles enquiries, billing, inventory, or approvals today and pinpoint where automation saves the most time.",
+      },
+      {
+        title: "Architect scalable data & UI",
+        copy: "We design a clean database schema, role-based access controls, and fast web dashboards your staff can learn in minutes.",
+      },
+      {
+        title: "Ship in testable milestones",
+        copy: "We build, deploy, and refine each module in live staging releases—followed by team onboarding and clean handover.",
+      },
+    ],
+    deliverables: [
+      "Custom web applications & internal admin portals",
+      "B2B spare-parts catalogs & dealer enquiry platforms",
+      "Cashbook, billing, payment reconciliation & audit dashboards",
+      "Custom CRM, lead tracking & approval workflow tools",
+      "REST API integrations, reporting exports & role-based access",
+      "Secure cloud/VPS deployment with SSL & automated backups",
+    ],
+    result:
+      "You get reliable software tailored 100% to your operations—with zero per-seat SaaS lock-in—helping your team move faster with fewer manual errors.",
+    proof: {
+      title: "ConEquiparts — B2B Parts Catalog & Admin System",
+      copy: "See how we engineered a searchable industrial parts catalog connected to a structured enquiry workflow and backend management dashboard.",
+      href: "/projects/conequiparts",
+    },
+    faqs: [
+      {
+        question: "What kind of custom software does AuraKode build?",
+        answer:
+          "We build B2B product and spare-parts portals, custom CRMs, cashbook and payment reconciliation tools, inventory dashboards, client approval portals, and API-connected web applications.",
+      },
+      {
+        question: "Do we pay recurring per-user license fees?",
+        answer:
+          "No. Unlike SaaS subscriptions that charge per employee every month, you own the custom software we build for you—you only pay for standard hosting and any optional future upgrades.",
+      },
+      {
+        question: "Can you build software for businesses outside Siliguri?",
+        answer:
+          "Yes. While we are based in Siliguri, we build and deploy custom software for businesses across West Bengal (Kolkata, Jalpaiguri, Durgapur, Asansol), North-East India, and pan-India.",
+      },
+    ],
+    whatsapp:
+      "Hi AuraKode, I would like to discuss custom business software or a web app for my team.",
+  },
+  {
+    slug: "hotel-homestay-website-darjeeling-sikkim",
+    title:
+      "Direct booking websites for hotels & homestays in Darjeeling & Sikkim.",
+    metaTitle:
+      "Hotel & Homestay Website Design in Darjeeling, Kalimpong & Sikkim | AuraKode",
+    description:
+      "Commission-free direct booking websites for hotels, resorts, homestays, and travel agencies in Darjeeling, Kalimpong, Gangtok, Sikkim, and Dooars—fast on hill 4G networks.",
+    eyebrow: "HOSPITALITY & TRAVEL WEBSITES",
+    intro:
+      "Paying 15% to 25% commission to OTAs on every repeat or Google-found guest eats straight into your room margins. AuraKode builds fast, mobile-first hotel, homestay, and tour operator websites engineered to convert travellers into direct WhatsApp and online bookings.",
+    image: "/ui-visuals/hero-architecture.jpg",
+    imageAlt:
+      "Direct booking hotel and homestay website design for Darjeeling, Kalimpong, and Sikkim properties",
+    problems: [
+      "You rely entirely on MakeMyTrip, Agoda, or Airbnb and lose heavy commissions even when guests search your property name directly on Google.",
+      "Your current website loads heavy unoptimized photos that stall on 4G connections along NH-10, Bagdogra Airport, or hill routes.",
+      "Guests keep calling for basic details—room views, NJP/Bagdogra drive time, parking, heaters, or meal plans—because the site lacks clarity.",
+      "Your Google Business Profile has great photos, but no official website to capture direct room enquiries.",
+    ],
+    approach: [
+      {
+        title: "Showcase rooms & hill clarity",
+        copy: "We structure dedicated room tiers, compressed WebP galleries, and practical transit info (NJP, Bagdogra, parking, amenities) that answer guest questions upfront.",
+      },
+      {
+        title: "Build frictionless direct enquiry",
+        copy: "We connect instant prefilled WhatsApp room enquiry buttons, tap-to-call, and optional Razorpay advance-booking links so guests book directly in seconds.",
+      },
+      {
+        title: "Optimize local tourism SEO",
+        copy: "We pair clean hospitality schema with Google Business Profile alignment so travellers searching for Darjeeling, Kalimpong, Gangtok, or Dooars stays find your official site.",
+      },
+    ],
+    deliverables: [
+      "Ultra-fast Next.js hotel, resort or homestay website",
+      "Dedicated room showcase pages with lightweight WebP galleries",
+      "Room-specific prefilled WhatsApp & direct call booking flows",
+      "Optional advance payment gateway (Razorpay / UPI) integration",
+      "Tour itinerary & cab package pages for travel agencies",
+      "Local hospitality SEO & Google Maps / Business Profile alignment",
+    ],
+    result:
+      "You get a fast, trustworthy official website that protects your brand name on Google and turns travellers into direct, zero-commission bookings all season.",
+    proof: {
+      title: "Fast mobile architecture built for North Bengal",
+      copy: "See how our engineering approach powers instant-loading product and service experiences across India without heavy WordPress bloat.",
+      href: "/services/website-design-siliguri",
+    },
+    faqs: [
+      {
+        question:
+          "Will the website load fast on hill mobile networks in Darjeeling and Sikkim?",
+        answer:
+          "Yes. We build lightweight Next.js pages with compressed WebP images instead of bloated video sliders, ensuring room galleries load cleanly even on patchy 4G connections.",
+      },
+      {
+        question:
+          "Can guests book rooms directly via WhatsApp or pay an advance online?",
+        answer:
+          "Yes. We can set up room-specific prefilled WhatsApp booking buttons (for example, 'Checking availability for the Kanchenjunga View Room'), direct enquiry forms, or Razorpay/UPI advance payment links.",
+      },
+      {
+        question:
+          "Can you also build websites for travel agencies and cab operators in Siliguri & Gangtok?",
+        answer:
+          "Yes. We build structured tour-package websites, Sikkim/Darjeeling circuit itinerary pages, and cab booking enquiry portals designed to rank for regional travel searches.",
+      },
+    ],
+    whatsapp:
+      "Hi AuraKode, I would like to discuss a direct booking website for my hotel, homestay, or travel business.",
   },
 ];
 

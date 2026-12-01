@@ -1,18 +1,183 @@
-import type { Metadata } from "next";
+import Link from "next/link";
+import { buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions | AuraKode Business Solutions",
-  description: "Terms for using the AuraKode Business Solutions website and enquiring about our branding, website and growth services.",
-  alternates: { canonical: "/terms-and-conditions" },
-  openGraph: { title: "Terms & Conditions | AuraKode", url: "/terms-and-conditions" },
+export const metadata = buildMetadata({
+  title: "Terms & Conditions",
+  description:
+    "Terms for using aurakode.in and enquiring about website design, branding, custom business systems, and SEO services from AuraKode Business Solutions in Siliguri.",
+  path: "/terms-and-conditions",
+});
+
+const termsJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/terms-and-conditions#webpage`,
+      url: `${SITE_URL}/terms-and-conditions`,
+      name: `Terms & Conditions — ${SITE_NAME}`,
+      dateModified: "2026-12-01",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#business` },
+      inLanguage: "en-IN",
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: SITE_URL,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Terms & Conditions",
+          item: `${SITE_URL}/terms-and-conditions`,
+        },
+      ],
+    },
+  ],
 };
 
+const sections = [
+  { id: "using-this-website", label: "Using this website" },
+  { id: "enquiries-scope", label: "Enquiries & scope" },
+  { id: "portfolio-links", label: "Portfolio & links" },
+  { id: "intellectual-property", label: "Website content" },
+  { id: "updates-contact", label: "Updates & contact" },
+];
+
 export default function TermsPage() {
-  return <main className="info-page" id="main-content"><section className="info-hero info-document-hero"><div className="site-shell"><span className="info-eyebrow">SITE INFORMATION</span><h1>Terms &amp; conditions.</h1><p>Basic terms for using aurakode.in and contacting AuraKode Business Solutions.</p><small>Last updated: 27 November 2026</small></div></section><article className="site-shell info-document">
-    <section><h2>Using this website</h2><p>You may use this website to learn about AuraKode Business Solutions, explore our services and portfolio, and contact us. Please do not misuse the site or attempt to interfere with its operation.</p></section>
-    <section><h2>Information and project enquiries</h2><p>Website content describes our general services and approach. It is not a fixed offer, quotation or guarantee of a particular result. Sending an enquiry does not create a client relationship or obligation to undertake work. Any project scope, price, timeline, deliverables and terms will be agreed separately in writing.</p></section>
-    <section><h2>Portfolio and external links</h2><p>Portfolio links lead to third-party websites that may change independently of this site. ConEquiparts and Online Parts are presented as freelance work at Techno Imagine. References to a project do not transfer ownership of that client&apos;s brand or website content to AuraKode.</p></section>
-    <section><h2>Website content</h2><p>AuraKode&apos;s name, visual identity and original website content are presented for viewing and enquiry. Please ask before reusing them for another commercial purpose. Client names, logos and website content remain with their respective owners.</p></section>
-    <section><h2>Updates and contact</h2><p>We may update this website and these terms. The date above shows when this version was published. For questions, email <a href="mailto:admin@aurakode.in">admin@aurakode.in</a>.</p></section>
-  </article></main>;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(termsJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+
+      <main className="info-page" id="main-content">
+        <section className="info-hero info-document-hero">
+          <div className="site-shell">
+            <span className="info-eyebrow">LEGAL &amp; TRANSPARENCY</span>
+            <h1>Terms &amp; conditions.</h1>
+            <p>
+              Plain-English terms for browsing <strong>aurakode.in</strong> and
+              enquiring about projects with AuraKode Business Solutions.
+            </p>
+            <small>Last updated: 1 December 2026</small>
+          </div>
+        </section>
+
+        <article className="site-shell info-document">
+          {/* Plain-English Summary Card */}
+          <div className="info-doc-summary" aria-label="Terms highlights">
+            <div>
+              <span>PROJECT TERMS</span>
+              <p>
+                Scope, pricing, and timelines are always agreed separately in
+                writing.
+              </p>
+            </div>
+            <div>
+              <span>PORTFOLIO CREDITS</span>
+              <p>
+                Client brands, logos, and live sites remain owned by their
+                respective owners.
+              </p>
+            </div>
+            <div>
+              <span>JURISDICTION</span>
+              <p>
+                Operated by AuraKode Business Solutions from Siliguri, West
+                Bengal, India.
+              </p>
+            </div>
+          </div>
+
+          {/* Section Jump Links */}
+          <nav className="info-doc-nav" aria-label="Terms sections">
+            {sections.map((item) => (
+              <a key={item.id} href={`#${item.id}`}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <section id="using-this-website">
+            <h2>1. Using this website</h2>
+            <p>
+              You may browse <strong>aurakode.in</strong> to learn about
+              AuraKode Business Solutions, explore our web design, branding, and
+              SEO services, review case studies, and contact us. Please do not
+              misuse the website, scrape content for deceptive purposes, or
+              attempt to disrupt its availability or security.
+            </p>
+          </section>
+
+          <section id="enquiries-scope">
+            <h2>2. Information &amp; project enquiries</h2>
+            <p>
+              The pages on this website describe our general capabilities and
+              process. Nothing on the site constitutes a binding quotation,
+              fixed-price offer, or guarantee of a specific search ranking or
+              commercial outcome.
+            </p>
+            <p>
+              Sending a message via WhatsApp, email, or phone does not create a
+              client relationship on its own. Every project&apos;s deliverables,
+              pricing, payment milestones, and timelines are finalized
+              separately in writing before work begins.
+            </p>
+          </section>
+
+          <section id="portfolio-links">
+            <h2>3. Portfolio &amp; external links</h2>
+            <p>
+              Case study pages link to live third-party websites that may be
+              updated, redesigned, or taken offline independently of AuraKode.{" "}
+              <Link href="/projects/conequiparts">ConEquiparts</Link> and{" "}
+              <Link href="/projects/online-parts">Online Parts</Link> are
+              presented as freelance projects completed at Techno Imagine.
+              Displaying a project in our portfolio does not transfer ownership
+              of that client&apos;s brand, trademarks, or website content to
+              AuraKode.
+            </p>
+          </section>
+
+          <section id="intellectual-property">
+            <h2>4. Website content &amp; intellectual property</h2>
+            <p>
+              AuraKode&apos;s brand name, visual identity, custom copy, and
+              original code on this website are provided for viewing and
+              enquiry. Please ask for written permission before reusing them for
+              any commercial purpose. Third-party trademarks, client names, and
+              product images remain the property of their respective owners.
+            </p>
+          </section>
+
+          <section id="updates-contact">
+            <h2>5. Updates &amp; contact</h2>
+            <p>
+              We may revise these Terms &amp; Conditions as our services or
+              website evolve; the &ldquo;Last updated&rdquo; date above reflects
+              the current version. For questions, email{" "}
+              <a href="mailto:admin@aurakode.in">admin@aurakode.in</a> or call{" "}
+              <a href="tel:+916378281761">+91 63782 81761</a>.
+            </p>
+          </section>
+
+          <div className="info-doc-footer">
+            <span>Related pages:</span>
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/contact">Contact AuraKode</Link>
+            <Link href="/about">About Us</Link>
+          </div>
+        </article>
+      </main>
+    </>
+  );
 }

@@ -1,18 +1,67 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/lib/projects";
+import { servicePages } from "@/lib/service-pages";
+import { locationPages } from "@/lib/locations";
+import { guides } from "@/lib/guides";
+import { SITE_URL } from "@/lib/seo";
 
-const origin = "https://aurakode.in";
+const SITE_UPDATED = new Date("2026-12-01");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: origin, changeFrequency: "monthly", priority: 1 },
-    { url: `${origin}/services/website-design-siliguri`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${origin}/services/branding-siliguri`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${origin}/services/seo-siliguri`, changeFrequency: "monthly", priority: 0.8 },
-    ...projects.map(({ slug }) => ({ url: `${origin}/projects/${slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),
-    { url: `${origin}/about`, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${origin}/contact`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${origin}/privacy-policy`, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${origin}/terms-and-conditions`, changeFrequency: "yearly", priority: 0.2 },
+    {
+      url: SITE_URL,
+      lastModified: SITE_UPDATED,
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+    ...servicePages.map((service) => ({
+      url: `${SITE_URL}/services/${service.slug}`,
+      lastModified: SITE_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
+    ...projects.map((project) => ({
+      url: `${SITE_URL}/projects/${project.slug}`,
+      lastModified: SITE_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    {
+      url: `${SITE_URL}/about`,
+      lastModified: SITE_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${SITE_URL}/contact`,
+      lastModified: SITE_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE_URL}/locations`,
+      lastModified: SITE_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    ...locationPages.map((location) => ({
+      url: `${SITE_URL}/locations/${location.slug}`,
+      lastModified: SITE_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    {
+      url: `${SITE_URL}/guides`,
+      lastModified: SITE_UPDATED,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    ...guides.map((guide) => ({
+      url: `${SITE_URL}/guides/${guide.slug}`,
+      lastModified: SITE_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
   ];
 }

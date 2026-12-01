@@ -1,18 +1,202 @@
-import type { Metadata } from "next";
+import Link from "next/link";
+import { buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | AuraKode Business Solutions",
-  description: "How AuraKode Business Solutions handles information shared through its website, email, WhatsApp and third-party website services.",
-  alternates: { canonical: "/privacy-policy" },
-  openGraph: { title: "Privacy Policy | AuraKode", url: "/privacy-policy" },
+export const metadata = buildMetadata({
+  title: "Privacy Policy",
+  description:
+    "How AuraKode Business Solutions in Siliguri handles information shared through aurakode.in, WhatsApp, phone calls, email, and third-party website tools.",
+  path: "/privacy-policy",
+});
+
+const privacyJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/privacy-policy#webpage`,
+      url: `${SITE_URL}/privacy-policy`,
+      name: `Privacy Policy — ${SITE_NAME}`,
+      dateModified: "2026-12-01",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#business` },
+      inLanguage: "en-IN",
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: SITE_URL,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Privacy Policy",
+          item: `${SITE_URL}/privacy-policy`,
+        },
+      ],
+    },
+  ],
 };
 
+const sections = [
+  { id: "who-we-are", label: "Who we are" },
+  { id: "information-shared", label: "Information you share" },
+  { id: "website-data", label: "Website data & cookies" },
+  { id: "sharing-retention", label: "Sharing & retention" },
+  { id: "your-rights", label: "Your rights" },
+  { id: "policy-updates", label: "Policy updates" },
+];
+
 export default function PrivacyPolicyPage() {
-  return <main className="info-page" id="main-content"><section className="info-hero info-document-hero"><div className="site-shell"><span className="info-eyebrow">SITE INFORMATION</span><h1>Privacy policy.</h1><p>How information is handled when you visit aurakode.in or contact AuraKode Business Solutions.</p><small>Last updated: 27 November 2026</small></div></section><article className="site-shell info-document">
-    <section><h2>Who we are</h2><p>AuraKode Business Solutions is based in Siliguri, West Bengal, India. For questions about this policy or information you have shared with us, email <a href="mailto:admin@aurakode.in">admin@aurakode.in</a>.</p></section>
-    <section><h2>Information you choose to share</h2><p>If you email or message us on WhatsApp, we receive the information you choose to send, such as your name, contact details, business details and project brief. We use it to respond to you, discuss your enquiry and, if you decide to proceed, work with you on the project.</p><p>The website does not submit a contact form or store an enquiry in its own database. Sending a WhatsApp message or email takes you to that service, where its own privacy practices also apply.</p></section>
-    <section><h2>Website data and third-party services</h2><p>Our hosting provider may process technical information such as your IP address and request logs to deliver and secure the website. The site loads Google Tag Manager, which can run measurement or advertising tags configured for this website. Those tags may use cookies or similar technologies depending on their configuration. Our Contact page also embeds a Google Map of Siliguri, which is loaded when that section is viewed.</p><p>You can manage cookies through your browser settings. You can also contact us to ask about the information we hold from your direct enquiry.</p></section>
-    <section><h2>Sharing and retention</h2><p>We use service providers where needed for website hosting, email, messaging and measurement. We do not sell the project details you send us. We keep correspondence for as long as it is reasonably needed to handle your enquiry or project, meet applicable obligations, or resolve issues. You can ask us to review, correct or delete information you sent directly to us by emailing <a href="mailto:admin@aurakode.in">admin@aurakode.in</a>.</p></section>
-    <section><h2>Changes to this policy</h2><p>We may update this page when our website tools or practices change. The date above shows when this version was published.</p></section>
-  </article></main>;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(privacyJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+
+      <main className="info-page" id="main-content">
+        <section className="info-hero info-document-hero">
+          <div className="site-shell">
+            <span className="info-eyebrow">LEGAL &amp; TRANSPARENCY</span>
+            <h1>Privacy policy.</h1>
+            <p>
+              A clear explanation of how information is handled when you visit{" "}
+              <strong>aurakode.in</strong> or contact AuraKode Business
+              Solutions.
+            </p>
+            <small>Last updated: 1 December 2026</small>
+          </div>
+        </section>
+
+        <article className="site-shell info-document">
+          {/* Plain-English Summary Card */}
+          <div
+            className="info-doc-summary"
+            aria-label="Privacy policy highlights"
+          >
+            <div>
+              <span>DATA COLLECTION</span>
+              <p>No website forms or stored lead databases on aurakode.in.</p>
+            </div>
+            <div>
+              <span>DIRECT ENQUIRIES</span>
+              <p>
+                We only receive what you choose to send via WhatsApp, phone, or
+                email.
+              </p>
+            </div>
+            <div>
+              <span>DATA SALES</span>
+              <p>
+                We never sell, rent, or trade your project brief or contact
+                details.
+              </p>
+            </div>
+          </div>
+
+          {/* Section Jump Links */}
+          <nav className="info-doc-nav" aria-label="Policy sections">
+            {sections.map((item) => (
+              <a key={item.id} href={`#${item.id}`}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <section id="who-we-are">
+            <h2>1. Who we are</h2>
+            <p>
+              <strong>AuraKode Business Solutions</strong> is a web development,
+              brand identity, and technical SEO studio based in Siliguri, West
+              Bengal, India. For any questions about this policy or information
+              you have shared with us, email{" "}
+              <a href="mailto:admin@aurakode.in">admin@aurakode.in</a> or call{" "}
+              <a href="tel:+916378281761">+91 63782 81761</a>.
+            </p>
+          </section>
+
+          <section id="information-shared">
+            <h2>2. Information you choose to share</h2>
+            <p>
+              When you contact us by email, phone, or WhatsApp, we receive the
+              details you choose to share—such as your name, phone number, email
+              address, business name, website URL, and project requirements. We
+              use this information strictly to reply to your enquiry, prepare a
+              project scope or quote, and deliver agreed services.
+            </p>
+            <p>
+              This website does not collect form submissions or store your
+              enquiries in an on-site database. Initiating a WhatsApp chat or
+              email takes you to those respective platforms, where their own
+              privacy policies also apply.
+            </p>
+          </section>
+
+          <section id="website-data">
+            <h2>3. Website data, cookies &amp; third-party services</h2>
+            <p>
+              Our hosting infrastructure processes standard server logs (such as
+              IP address, browser type, and request timestamps) to serve pages
+              reliably and protect the site from abuse.
+            </p>
+            <p>
+              The site loads Google Tag Manager, which may load analytics or
+              measurement tags configured for aurakode.in. Depending on active
+              tags, cookies or similar storage technologies may be used to
+              understand aggregate site traffic. Our{" "}
+              <Link href="/contact">Contact page</Link> also embeds a Google Map
+              of Siliguri that loads when scrolled into view. You can block or
+              clear cookies anytime through your browser settings.
+            </p>
+          </section>
+
+          <section id="sharing-retention">
+            <h2>4. Sharing &amp; retention</h2>
+            <p>
+              We rely on trusted infrastructure providers for web hosting,
+              email, messaging, and analytics. We do not sell your personal
+              information or client project details to third parties. We retain
+              direct correspondence only for as long as reasonably required to
+              handle your enquiry, manage an active or completed project, or
+              meet legal and accounting obligations.
+            </p>
+          </section>
+
+          <section id="your-rights">
+            <h2>5. Your rights &amp; data requests</h2>
+            <p>
+              You may request access to, correction of, or deletion of any
+              personal information you have shared directly with us—consistent
+              with applicable Indian data protection standards. Send your
+              request to{" "}
+              <a href="mailto:admin@aurakode.in">admin@aurakode.in</a> and we
+              will respond within a reasonable timeframe.
+            </p>
+          </section>
+
+          <section id="policy-updates">
+            <h2>6. Changes to this policy</h2>
+            <p>
+              We may update this Privacy Policy whenever our website tools,
+              legal requirements, or business practices change. The &ldquo;Last
+              updated&rdquo; date at the top reflects the latest revision.
+            </p>
+          </section>
+
+          <div className="info-doc-footer">
+            <span>Related pages:</span>
+            <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
+            <Link href="/contact">Contact AuraKode</Link>
+            <Link href="/about">About Us</Link>
+          </div>
+        </article>
+      </main>
+    </>
+  );
 }

@@ -16,52 +16,100 @@ export const projects: Project[] = [
   {
     slug: "conequiparts",
     name: "ConEquiparts",
-    category: "PARTS CATALOG & ENQUIRIES",
-    summary: "Helping earthmoving parts buyers find the right product and make a more useful enquiry.",
-    intro: "ConEquiparts connects buyers with construction and earthmoving equipment parts. The website brings product discovery and enquiry into one clearer journey, so a visitor can move from looking for a part to asking about it.",
-    role: "Freelance project at Techno Imagine",
+    category: "B2B Parts Catalog & Web App",
+    summary:
+      "Searchable earthmoving spare parts catalog and B2B enquiry system with a custom admin panel.",
+    intro:
+      "ConEquiparts connects industrial buyers with construction and earthmoving equipment spare parts across India. Built as a fast, search-friendly B2B web platform, it combines structured catalog discovery, part-level pages, a direct enquiry flow, and a custom backend admin panel.",
+    role: "Freelance full-stack build at Techno Imagine",
     liveUrl: "https://conequiparts.com/",
     image: "/client-work/conequiparts-hero.webp",
-    imageAlt: "Earthmoving equipment featured on the ConEquiparts website",
-    focus: "A catalog experience shaped around finding parts and starting a conversation.",
+    imageAlt:
+      "ConEquiparts B2B earthmoving spare parts catalog website built with Next.js",
+    focus:
+      "A fast B2B product catalog engineered to turn part searches into qualified sales enquiries.",
     details: [
-      { number: "01", title: "Find a part", copy: "A searchable catalog gives buyers a direct way into the product range instead of making them start with a generic contact request." },
-      { number: "02", title: "Understand the product", copy: "Product information gives each item context and helps a buyer decide what to ask next." },
-      { number: "03", title: "Enquire with context", copy: "The enquiry path connects interest in a part with a conversation, helping the team respond to a more specific request." },
+      {
+        number: "01",
+        title: "Searchable B2B catalog",
+        copy: "Buyers search directly by part name or category instead of guessing through generic contact forms, making large industrial inventories easy to navigate.",
+      },
+      {
+        number: "02",
+        title: "Structured product pages",
+        copy: "Each spare part page presents clear specifications and context so procurement teams can verify compatibility and ask the right questions.",
+      },
+      {
+        number: "03",
+        title: "Context-rich enquiry flow",
+        copy: "Enquiries carry exact product context straight into the sales workflow, supported by an admin dashboard for faster team follow-ups.",
+      },
     ],
   },
   {
     slug: "online-parts",
     name: "Online Parts",
-    category: "PARTS DISCOVERY & ENQUIRIES",
-    summary: "A clearer route from JCB spare-part search to a relevant enquiry.",
-    intro: "Online Parts serves buyers looking for genuine, OEM and aftermarket JCB spare parts. Its public experience brings together part search, product browsing and an enquiry flow that can carry the part or machine a visitor has selected.",
-    role: "Freelance project at Techno Imagine",
+    category: "Spare Parts Search & Portal",
+    summary:
+      "Fast JCB spare-part discovery portal connecting part numbers and machine models to instant enquiries.",
+    intro:
+      "Online Parts serves contractors and fleet owners searching for genuine, OEM, and aftermarket JCB spare parts. The platform streamlines part-number search, machine-model browsing, and prefilled quote requests so buyers move from search to enquiry in seconds.",
+    role: "Freelance web development at Techno Imagine",
     liveUrl: "https://onlineparts.shop/",
     image: "/client-work/online-parts-hero.webp",
-    imageAlt: "Backhoe loader featured on the Online Parts website",
-    focus: "Helping buyers arrive with a part in mind and leave a useful request.",
+    imageAlt:
+      "Online Parts JCB backhoe loader spare parts discovery and enquiry website",
+    focus:
+      "Matching real buyer search habits—part numbers, machine models, and OEM grades—to frictionless quote requests.",
     details: [
-      { number: "01", title: "Search in familiar terms", copy: "Visitors can start with a part number, part name or machine model, matching the way they already look for spares." },
-      { number: "02", title: "Explore the range", copy: "Genuine, OEM and aftermarket routes make the catalog easier to scan before a buyer chooses a specific item." },
-      { number: "03", title: "Keep enquiry context", copy: "Selecting a part can carry its details into the enquiry form, reducing the need to repeat the same information." },
+      {
+        number: "01",
+        title: "Part-number & model search",
+        copy: "Visitors search by part number, component name, or JCB machine model—matching the exact terms mechanics and buyers type into Google.",
+      },
+      {
+        number: "02",
+        title: "Genuine, OEM & aftermarket filters",
+        copy: "Clear category pathways let buyers compare genuine, OEM, and aftermarket spares quickly on both mobile and desktop.",
+      },
+      {
+        number: "03",
+        title: "Prefilled quote requests",
+        copy: "Selecting a part carries its details directly into the enquiry flow, cutting friction and giving the sales team actionable leads.",
+      },
     ],
   },
   {
     slug: "shift-store",
     name: "Shift.Store",
-    category: "ECOMMERCE EXPERIENCE",
-    summary: "A considered storefront with discovery, checkout and private order tracking.",
-    intro: "Shift.Store pairs a warm home-and-lifestyle shopping experience with the practical systems behind an online store. The project covers product discovery, a guest checkout flow, order tracking and a separate merchant workspace.",
-    role: "AuraKode project",
+    category: "Custom E-Commerce Storefront",
+    summary:
+      "Custom home & lifestyle e-commerce storefront with guest checkout, order tracking, and merchant workspace.",
+    intro:
+      "Shift.Store is a custom-engineered e-commerce storefront for home and lifestyle products. Designed and developed by AuraKode, it pairs a clean editorial shopping experience with fast product filtering, frictionless guest checkout, private order tracking, and a dedicated merchant admin panel.",
+    role: "End-to-end AuraKode project",
     liveUrl: "https://shiftstore.in/",
     image: "/client-work/shiftstore-interior.webp",
-    imageAlt: "Home interior image featured on the Shift.Store website",
-    focus: "An editorial storefront with a practical path from discovery to order support.",
+    imageAlt:
+      "Shift.Store custom home and lifestyle e-commerce website designed by AuraKode",
+    focus:
+      "An editorial online store backed by practical e-commerce architecture from product discovery to post-order tracking.",
     details: [
-      { number: "01", title: "Discover the collection", copy: "Category browsing, search, filters and product galleries help shoppers explore without losing the calm visual feel of the store." },
-      { number: "02", title: "Checkout as a guest", copy: "Customers can place an order without creating an account, with the order handled by the store's backend." },
-      { number: "03", title: "Follow through", copy: "Private order tracking and a merchant workspace support the experience after someone places an order." },
+      {
+        number: "01",
+        title: "Fast product discovery",
+        copy: "Category browsing, instant search, filters, and crisp product galleries help shoppers explore collections smoothly on Indian mobile networks.",
+      },
+      {
+        number: "02",
+        title: "Frictionless guest checkout",
+        copy: "Shoppers can complete purchases without forced account creation, reducing cart abandonment while syncing orders cleanly to the backend.",
+      },
+      {
+        number: "03",
+        title: "Order tracking & merchant panel",
+        copy: "Customers get private live order tracking, while the store owner manages inventory, pricing, and fulfillment from a dedicated workspace.",
+      },
     ],
   },
 ];

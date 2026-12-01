@@ -1,37 +1,57 @@
-import { AgencyHomeCompact } from "@/components/agency-home-compact";
+// import { AgencyHomeCompact } from "@/components/agency-home-compact";
+// import { buildMetadata } from "@/lib/seo";
+// import "./compact.css";
+
+// export const metadata = buildMetadata({
+//   title: "Website Design, Business Systems & SEO Agency in Siliguri",
+//   description:
+//     "AuraKode builds fast Next.js websites, e-commerce catalogs, custom business systems, brand identity, and organic SEO for businesses in Siliguri, North Bengal, and across India.",
+//   path: "/",
+// });
+
+// export default function Home() {
+//   return <>
+//     {/* <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(business).replace(/</g, "\\u003c") }} /> */}
+//     <AgencyHomeCompact />
+//   </>;
+// }
+import {
+  AgencyHomeCompact,
+} from "@/components/agency-home-compact";
+import { buildMetadata } from "@/lib/seo";
+import { homeQuestions } from "@/lib/home-faqs";
 import "./compact.css";
 
+export const metadata = buildMetadata({
+  title: "Website Design, Business Systems & SEO Agency in Siliguri",
+  description:
+    "AuraKode builds fast Next.js websites, e-commerce catalogs, custom business systems, brand identity, and organic SEO for businesses in Siliguri, North Bengal, and across India.",
+  path: "/",
+});
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: homeQuestions.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
+
 export default function Home() {
-  const business = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": "https://aurakode.in/#business",
-    name: "AuraKode Business Solutions",
-    url: "https://aurakode.in/",
-    logo: "https://aurakode.in/brand/aurakode-lockup.svg",
-    image: "https://aurakode.in/opengraph-image",
-    description: "Brand identity, website design, business systems and search visibility for businesses across India, with international projects welcome by enquiry.",
-    telephone: "+91 63782 81761",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Siliguri",
-      addressRegion: "West Bengal",
-      addressCountry: "IN",
-    },
-    areaServed: { "@type": "Country", name: "India" },
-    contactPoint: { "@type": "ContactPoint", telephone: "+91 63782 81761", contactType: "sales", availableLanguage: ["English", "Hindi"] },
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "AuraKode services",
-      itemListElement: [
-        { "@type": "OfferCatalog", name: "Website design and business systems", url: "https://aurakode.in/services/website-design-siliguri" },
-        { "@type": "OfferCatalog", name: "Brand identity", url: "https://aurakode.in/services/branding-siliguri" },
-        { "@type": "OfferCatalog", name: "SEO and search visibility", url: "https://aurakode.in/services/seo-siliguri" },
-      ],
-    },
-  };
-  return <>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(business).replace(/</g, "\\u003c") }} />
-    <AgencyHomeCompact />
-  </>;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <AgencyHomeCompact />
+    </>
+  );
 }
