@@ -91,10 +91,12 @@ export default async function LocationDetailPage({ params }: Props) {
       <main className="info-page" id="main-content">
         <section className="info-hero info-document-hero">
           <div className="site-shell">
+            <nav className="info-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/locations">Locations</Link><span>/</span><span aria-current="page">{location.region}</span></nav>
             <span className="info-eyebrow">{location.eyebrow}</span>
             <h1>{location.headline}</h1>
             <p>{location.intro}</p>
             <div
+              className="info-hero-actions"
               style={{
                 marginTop: "1.75rem",
                 display: "flex",

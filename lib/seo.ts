@@ -22,7 +22,7 @@ export function buildMetadata({
   const canonicalPath = path === "/" ? "/" : path.replace(/\/+$/, "");
 
   return {
-    title,
+    title: { absolute: title.includes("AuraKode") ? title : `${title} | AuraKode` },
     description,
     alternates: {
       canonical: canonicalPath,

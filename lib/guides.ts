@@ -1,3 +1,5 @@
+import { additionalGuides } from "./guides-additional";
+
 export type Guide = {
   slug: string;
   title: string;
@@ -5,6 +7,8 @@ export type Guide = {
   description: string;
   eyebrow: string;
   readTime: string;
+  sources?: { label: string; href: string }[];
+  related?: { label: string; href: string }[];
   date: string;
   summary: string;
   intro: string;
@@ -15,7 +19,7 @@ export type Guide = {
   ctaLabel: string;
 };
 
-export const guides: Guide[] = [
+const originalGuides: Guide[] = [
   {
     slug: "website-design-cost-siliguri-2026",
     title:
@@ -270,6 +274,11 @@ export const guides: Guide[] = [
     ctaLabel: "Explore custom B2B software",
   },
 ];
+
+export const guides: Guide[] = [...originalGuides, ...additionalGuides].map((guide) => {
+  const words = [guide.title, guide.summary, guide.intro, ...guide.sections.flatMap((section) => [section.heading, section.content])].join(" ").trim().split(/\s+/).length;
+  return { ...guide, readTime: `${Math.max(1, Math.ceil(words / 200))} min read` };
+});
 
 export function getGuide(slug: string) {
   return guides.find((g) => g.slug === slug);

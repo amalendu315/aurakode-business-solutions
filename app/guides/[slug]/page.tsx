@@ -81,7 +81,7 @@ export default async function GuideDetailPage({ params }: Props) {
         <section className="info-hero info-document-hero">
           <div className="site-shell">
             <nav
-              className="project-breadcrumb"
+              className="info-breadcrumb"
               aria-label="Breadcrumb"
               style={{ marginBottom: "24px" }}
             >
@@ -109,7 +109,7 @@ export default async function GuideDetailPage({ params }: Props) {
         </section>
 
         <article
-          className="site-shell info-document"
+          className="site-shell info-document info-guide-document"
           style={{ marginTop: "3rem", marginBottom: "3rem" }}
         >
           <p
@@ -123,6 +123,11 @@ export default async function GuideDetailPage({ params }: Props) {
             {guide.intro}
           </p>
 
+          <nav className="info-guide-toc" aria-label="On this page">
+            <strong>On this page</strong>
+            <ol>{guide.sections.map((section, index) => <li key={section.heading}><a href={`#section-${index + 1}`}>{section.heading.replace(/^\d+\.\s*/, "")}</a></li>)}</ol>
+          </nav>
+
           {guide.sections.map((section, idx) => (
             <section
               key={section.heading}
@@ -135,6 +140,9 @@ export default async function GuideDetailPage({ params }: Props) {
               </p>
             </section>
           ))}
+
+          {guide.sources && <section className="info-guide-resources"><h2>Further reading</h2><ul>{guide.sources.map((source) => <li key={source.href}><a href={source.href}>{source.label}</a></li>)}</ul></section>}
+          {guide.related && <nav className="info-guide-resources" aria-label="Related services and projects"><h2>Put this into practice</h2><ul>{guide.related.map((item) => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul></nav>}
 
           {/* In-Article Conversion Callout Box */}
           <div

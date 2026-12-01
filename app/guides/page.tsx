@@ -66,13 +66,14 @@ export default function GuidesHubPage() {
           <div className="site-shell">
             <span className="info-eyebrow">ALL GUIDES ({guides.length})</span>
             <h2>Everything you need to know before your next project.</h2>
-            <div className="info-card-grid">
+            <div className="info-card-grid info-guide-grid">
               {guides.map((guide) => (
                 <article
                   key={guide.slug}
                   style={{ display: "flex", flexDirection: "column" }}
                 >
                   <div
+                    className="info-guide-meta"
                     style={{
                       display: "flex",
                       justifyContent: "space-between",

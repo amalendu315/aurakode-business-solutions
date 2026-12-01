@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { planningTools } from "@/lib/tools";
 import { projects } from "@/lib/projects";
 import { servicePages } from "@/lib/service-pages";
 import { locationPages } from "@/lib/locations";
@@ -9,6 +10,10 @@ const SITE_UPDATED = new Date("2026-12-01");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
+    { url: `${SITE_URL}/tools`, lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+    ...planningTools.map(({ slug }) => ({ url: `${SITE_URL}/tools/${slug}`, lastModified: SITE_UPDATED, changeFrequency: "monthly" as const, priority: 0.7 })),
+    { url: `${SITE_URL}/privacy-policy`, lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${SITE_URL}/terms-and-conditions`, lastModified: SITE_UPDATED, changeFrequency: "yearly", priority: 0.2 },
     {
       url: SITE_URL,
       lastModified: SITE_UPDATED,

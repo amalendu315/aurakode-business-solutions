@@ -161,7 +161,7 @@
   color: #9bb6c5;
   font-size: 12px;
 }
-@media (max-width: 800px) {
+@media (max-width: 1150px) {
   .site-header-cta,
   .site-desktop-nav {
     display: none;
@@ -234,3 +234,13 @@
     transition: none;
   }
 }
+
+.site-desktop-nav a { white-space: nowrap; }
+.site-menu-button { min-width: 44px; min-height: 44px; }
+.site-mobile-nav { max-height: calc(100dvh - 110px); overflow-y: auto; overscroll-behavior: contain; }
+.site-header a:focus-visible, .site-menu-button:focus-visible { outline: 2px solid #a6f5ef; outline-offset: 4px; }
+.site-footer-main > div { min-width: 0; }
+.site-footer-main a { overflow-wrap: anywhere; }
+
+/* Keep expanded navigation readable over page copy. */
+.site-mobile-nav { background: linear-gradient(110deg, #14293ff5, #0c1b2ef5); }

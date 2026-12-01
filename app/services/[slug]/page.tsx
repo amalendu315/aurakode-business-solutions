@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { additionalGuides } from "@/lib/guides-additional";
 import { ArrowUpRight, Check, MessageCircle } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getServicePage, servicePages } from "@/lib/service-pages";
@@ -323,6 +324,8 @@ export default async function ServiceDetail({ params }: Props) {
               </div>
             </section>
           )}
+
+          {additionalGuides.some((guide) => guide.related?.some((item) => item.href === `/services/${slug}`)) && <section className="service-section service-reading"><div className="service-shell"><span className="service-eyebrow">PLAN YOUR PROJECT</span><h2>Useful guides before you begin.</h2><ul>{additionalGuides.filter((guide) => guide.related?.some((item) => item.href === `/services/${slug}`)).map((guide) => <li key={guide.slug}><Link href={`/guides/${guide.slug}`}>{guide.title}</Link><p>{guide.summary}</p></li>)}</ul></div></section>}
 
           {/* Closing Conversion CTA */}
           <section className="service-close">

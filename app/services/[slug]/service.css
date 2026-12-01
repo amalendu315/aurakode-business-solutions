@@ -616,3 +616,8 @@
     transition: none;
   }
 }
+.service-reading { background: #edf4f8; color: #173047; }
+.service-reading ul { display: grid; gap: 16px; padding: 0; margin: 30px 0 0; list-style: none; }
+.service-reading li { padding: 22px; border: 1px solid #bfd8e2; border-radius: 16px; background: #ffffffb8; }
+.service-reading a { color: #126586; font-size: 19px; font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
+.service-reading p { margin: 10px 0 0; color: #405e70; }
