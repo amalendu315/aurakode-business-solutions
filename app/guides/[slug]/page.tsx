@@ -12,12 +12,20 @@ import {
 import { PageHero } from "@/components/page-hero";
 import { getGuide, guides } from "@/lib/guides";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
+import { serviceDemos } from "@/lib/service-demos";
+import { planningTools } from "@/lib/tools";
 import { whatsappUrl } from "@/lib/whatsapp";
 import "../guides.css";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
+
+const guidePlanners: Partial<Record<string, string>> = {
+  "business-website-brief-checklist": "project-brief-builder",
+  "website-design-cost-siliguri-2026": "website-scope-planner",
+  "website-redesign-seo-migration-checklist": "website-launch-checklist",
+};
 
 export function generateStaticParams() {
   return guides.map(({ slug }) => ({ slug }));
@@ -40,6 +48,12 @@ export default async function GuideDetailPage({ params }: Props) {
   const guide = getGuide(slug);
   if (!guide) notFound();
 
+  const planner = planningTools.find((item) => item.slug === guidePlanners[slug]);
+  const demo = serviceDemos.find(({ serviceSlug }) =>
+    guide.ctaHref === `/services/${serviceSlug}`,
+  );
+  const tool = planner ?? demo;
+  const toolLabel = planner ? planner.name : demo ? `${demo.label} demo` : "";
   const moreGuides = guides.filter((g) => g.slug !== slug).slice(0, 3);
   const pageUrl = `${SITE_URL}/guides/${slug}`;
 
@@ -184,6 +198,7 @@ export default async function GuideDetailPage({ params }: Props) {
                       {guide.ctaLabel}{" "}
                       <ArrowUpRight size={16} aria-hidden="true" />
                     </Link>
+                    {tool && <Link className="gd-outline-btn" href={`/tools/${tool.slug}`}>{toolLabel}</Link>}
                   </div>
                 </div>
               </article>

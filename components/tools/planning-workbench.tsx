@@ -1,7 +1,9 @@
 "use client";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
+  ArrowDown,
   ArrowUpRight,
   Check,
   Copy,
@@ -9,52 +11,69 @@ import {
   RotateCcw,
   Sparkles,
 } from "lucide-react";
+import { websiteCostGuide } from "@/lib/project-recommendations";
 import { whatsappUrl } from "@/lib/whatsapp";
+import { briefPresets } from "@/lib/tools";
 
 const features = [
   {
     id: "catalog",
-    label: "Product catalog",
-    hint: "Browse products and send enquiries",
+    label: "Product list",
+    hint: "Let customers browse before contacting you",
+    deliverable: "A product list with photos, details and a way to ask about items",
   },
   {
     id: "checkout",
-    label: "Online checkout",
-    hint: "Cart, payments and order handling",
+    label: "Cart and online payment",
+    hint: "Let customers place and pay for an order",
+    deliverable: "A shopping cart, payment options and order confirmation",
   },
   {
     id: "booking",
-    label: "Booking enquiries",
-    hint: "Rooms, appointments or availability",
+    label: "Booking requests",
+    hint: "Let customers ask for an appointment or room",
+    deliverable: "A way to request an appointment or room and share preferred dates",
   },
   {
     id: "admin",
-    label: "Team workspace",
-    hint: "Manage content or daily operations",
+    label: "Private area for your team",
+    hint: "Give staff one place to keep work up to date",
+    deliverable: "A private workspace with the right access for each team member",
   },
   {
     id: "integrations",
-    label: "Connected tools",
-    hint: "CRM, stock or other integrations",
+    label: "Connect to software you already use",
+    hint: "Share information with stock, billing or customer tools",
+    deliverable: "A plan for sharing information with your existing tools",
   },
   {
     id: "migration",
-    label: "Existing site migration",
-    hint: "Content, URLs and redirects",
+    label: "Replace an existing website",
+    hint: "Keep important content and working links",
+    deliverable: "A list of pages to keep and old links to send to their new addresses",
   },
-];
+] as const;
+type Feature = typeof features[number]["id"];
+
+const websiteGoals = [
+  { label: "Get calls or messages", feature: null },
+  { label: "Sell products", feature: "checkout" },
+  { label: "Take bookings", feature: "booking" },
+  { label: "Help my team manage work", feature: "admin" },
+] as const satisfies readonly { label: string; feature: Feature | null }[];
+
 const checks = [
   {
     group: "Content & trust",
-    label: "Our offer and primary customer are clear",
+    label: "The site says what we do and who we help",
     action:
-      "Write a short description of your offer, primary customer and main call to action.",
+      "Write one sentence about what you sell and who it helps. Make the next step easy to find.",
   },
   {
     group: "Content & trust",
-    label: "Core copy, logo and approved images are ready",
+    label: "Our text, logo and photos are ready",
     action:
-      "Collect approved copy, logo files and images; name an owner for missing content.",
+      "Gather the final text, logo and photos. Decide who will provide anything missing.",
   },
   {
     group: "Content & trust",
@@ -63,38 +82,38 @@ const checks = [
       "Review your public contact details and the policies relevant to your business.",
   },
   {
-    group: "Customer journey",
+    group: "Using the site",
     label: "Important pages work on a phone",
     action: "Check text, navigation and touch controls on a phone.",
   },
   {
-    group: "Customer journey",
-    label: "Our enquiry or checkout flow has been tested",
+    group: "Using the site",
+    label: "We’ve tested sending a message, booking or placing an order",
     action:
-      "Test the full enquiry or purchase journey and confirm receipt at the other end.",
+      "Try the main action as a customer and check that you receive the message, booking or order.",
   },
   {
-    group: "Customer journey",
+    group: "Using the site",
     label: "Someone owns customer enquiries and follow-up",
     action:
       "Assign a person and process for responding to customer enquiries or orders.",
   },
   {
     group: "Launch essentials",
-    label: "Domain, HTTPS and account access are ready",
-    action: "Confirm domain access, hosting ownership and a valid HTTPS setup.",
+    label: "We can access our website accounts and the site opens securely",
+    action: "Check who owns the website address and hosting account, and open the site over HTTPS.",
   },
   {
     group: "Launch essentials",
-    label: "Public pages have been checked for indexing",
+    label: "Google can find the pages we want customers to see",
     action:
-      "Ask your developer to check indexability, canonicals and the sitemap on production.",
+      "Ask your developer to check your main pages in Google Search Console.",
   },
   {
     group: "Launch essentials",
-    label: "Old URLs and recovery steps are covered",
+    label: "Old links still work and we have a backup",
     action:
-      "Review changed URLs and redirects, and record a backup and recovery plan.",
+      "If replacing a site, test important old links and make sure you can restore a backup.",
   },
 ];
 function ExportActions({ text, filename }: { text: string; filename: string }) {
@@ -125,7 +144,7 @@ function ExportActions({ text, filename }: { text: string; filename: string }) {
           <Copy size={16} /> Copy
         </button>
         <button type="button" onClick={download}>
-          <Download size={16} /> Download .txt
+          <Download size={16} /> Download
         </button>
       </div>
       <p className="workbench-status" role="status">
@@ -137,46 +156,45 @@ function ExportActions({ text, filename }: { text: string; filename: string }) {
 export function PlanningWorkbench({ slug }: { slug: string }) {
   if (slug === "website-scope-planner") return <ScopePlanner />;
   if (slug === "website-launch-checklist") return <ReadinessCheck />;
-  return <BriefBuilder />;
+  return (
+    <Suspense fallback={<BriefBuilder />}>
+      <BriefWithPreset />
+    </Suspense>
+  );
 }
+function ResultLink({ children }: { children: string }) {
+  return <a className="workbench-jump" href="#your-result">{children} <ArrowDown size={16} aria-hidden="true" /></a>;
+}
+
 function ScopePlanner() {
-  const [goal, setGoal] = useState("Enquiries");
-  const [pages, setPages] = useState("5–8 pages");
-  const [selected, setSelected] = useState<string[]>([]);
-  const [content, setContent] = useState("Some content ready");
-  const commerce = selected.includes("checkout");
-  const custom =
-    selected.includes("admin") || selected.includes("integrations");
-  const title = custom
-    ? "A connected business website"
-    : commerce
-      ? "An e-commerce storefront"
-      : selected.includes("catalog")
-        ? "A searchable product catalog"
-        : selected.includes("booking")
-          ? "A booking enquiry website"
-          : "A focused business website";
+  const [goal, setGoal] = useState<(typeof websiteGoals)[number]>(websiteGoals[0]);
+  const [pages, setPages] = useState("Not sure yet");
+  const [overrides, setOverrides] = useState<Partial<Record<Feature, boolean>>>({});
+  const [content, setContent] = useState("Not sure yet");
+  const selected = features.filter(({ id }) => overrides[id] ?? (id === goal.feature));
+  const primary = selected.find(({ id }) => id === goal.feature) ?? selected[0];
+  const commerce = primary?.id === "checkout" || primary?.id === "catalog";
+  const custom = primary?.id === "admin" || primary?.id === "integrations";
+  const title = {
+    catalog: "A website that shows your products",
+    checkout: "An online shop",
+    booking: "A website that takes booking requests",
+    admin: "A private workspace for your team",
+    integrations: "A website that connects to your current tools",
+    migration: "A replacement for your existing website",
+  }[primary?.id ?? "migration"];
+  const suggestedSite = primary ? title : "A simple business website";
   const service = custom
     ? "/services/custom-software-west-bengal"
     : commerce
       ? "/services/ecommerce-website-siliguri"
       : "/services/website-design-siliguri";
   const deliverables = [
-    "Clear page structure and mobile layouts",
-    "A visible contact route and core search metadata",
-    ...selected.map(
-      (id) =>
-        ({
-          catalog: "Catalog structure, filters and product information",
-          checkout: "Cart, checkout and order workflow",
-          booking: "Availability or appointment enquiry flow",
-          admin: "Authenticated team workspace and access roles",
-          integrations: "Integration mapping and data-flow checks",
-          migration: "Content inventory, URL mapping and redirect checks",
-        })[id]!,
-    ),
+    "A site that’s easy to read and use on a phone",
+    "A clear way to contact you and page titles that explain what you do",
+    ...selected.map((feature) => feature.deliverable),
   ];
-  const summary = `WEBSITE SCOPE STARTER\n\nSuggested direction: ${title}\nPrimary goal: ${goal}\nPage range: ${pages}\nContent: ${content}\n\nDiscuss these deliverables:\n${deliverables.map((item) => `- ${item}`).join("\n")}\n\nThis is a planning outline. Scope, price and timing need a project review.`;
+  const summary = `WEBSITE SCOPE STARTER\n\nSuggested direction: ${suggestedSite}\nPrimary goal: ${goal.label}\nPage range: ${pages}\nContent: ${content}\n\nDiscuss these deliverables:\n${deliverables.map((item) => `- ${item}`).join("\n")}\n\nThis is a planning outline. Scope, price and timing need a project review.`;
   return (
     <div className="workbench site-shell">
       <section className="workbench-input">
@@ -185,58 +203,40 @@ function ScopePlanner() {
           <button
             type="button"
             onClick={() => {
-              setGoal("Enquiries");
-              setPages("5–8 pages");
-              setSelected([]);
-              setContent("Some content ready");
+              setGoal(websiteGoals[0]);
+              setPages("Not sure yet");
+              setOverrides({});
+              setContent("Not sure yet");
             }}
           >
             <RotateCcw size={14} /> Reset
           </button>
         </div>
+        <ResultLink>Jump to my website plan</ResultLink>
         <fieldset>
           <legend>What should the website help you do?</legend>
           <div className="workbench-options">
-            {[
-              "Enquiries",
-              "Sell products",
-              "Take bookings",
-              "Support operations",
-            ].map((item) => (
-              <label key={item}>
+            {websiteGoals.map((item) => (
+              <label key={item.label}>
                 <input
                   type="radio"
                   name="goal"
                   checked={goal === item}
-                  onChange={() => {
-                    setGoal(item);
-                    const id =
-                      item === "Sell products"
-                        ? "checkout"
-                        : item === "Take bookings"
-                          ? "booking"
-                          : item === "Support operations"
-                            ? "admin"
-                            : null;
-                    if (id)
-                      setSelected((prev) =>
-                        prev.includes(id) ? prev : [...prev, id],
-                      );
-                  }}
+                  onChange={() => setGoal(item)}
                 />
-                <span>{item}</span>
+                <span>{item.label}</span>
               </label>
             ))}
           </div>
         </fieldset>
         <div className="workbench-field-row">
           <label>
-            Approximate size
+            How many pages might you need?
             <select
               value={pages}
               onChange={(event) => setPages(event.target.value)}
             >
-              {["1–4 pages", "5–8 pages", "9+ pages", "Not sure yet"].map(
+              {["Not sure yet", "1–4 pages", "5–8 pages", "9+ pages"].map(
                 (item) => (
                   <option key={item}>{item}</option>
                 ),
@@ -244,12 +244,13 @@ function ScopePlanner() {
             </select>
           </label>
           <label>
-            Content readiness
+            Are your text and photos ready?
             <select
               value={content}
               onChange={(event) => setContent(event.target.value)}
             >
               {[
+                "Not sure yet",
                 "Ready to use",
                 "Some content ready",
                 "Need help with content",
@@ -262,21 +263,18 @@ function ScopePlanner() {
         <fieldset>
           <legend>What needs to be included?</legend>
           <p className="workbench-hint">
-            Choose all that apply. Your outline updates as you go.
+            We suggest one feature when you choose a goal. Tick or untick anything to make the plan your own.
           </p>
           <div className="workbench-feature-grid">
             {features.map((feature) => (
               <label className="workbench-feature" key={feature.id}>
                 <input
                   type="checkbox"
-                  checked={selected.includes(feature.id)}
-                  onChange={() =>
-                    setSelected((prev) =>
-                      prev.includes(feature.id)
-                        ? prev.filter((id) => id !== feature.id)
-                        : [...prev, feature.id],
-                    )
-                  }
+                  checked={overrides[feature.id] ?? (feature.id === goal.feature)}
+                  onChange={(event) => {
+                    const checked = event.target.checked;
+                    setOverrides((previous) => ({ ...previous, [feature.id]: checked }));
+                  }}
                 />
                 <span>
                   <strong>{feature.label}</strong>
@@ -287,13 +285,13 @@ function ScopePlanner() {
           </div>
         </fieldset>
       </section>
-      <aside className="workbench-result">
+      <aside className="workbench-result" id="your-result" tabIndex={-1}>
         <span className="workbench-result-tag">
-          <Sparkles size={14} /> YOUR STARTING SCOPE
+          <Sparkles size={14} /> YOUR WEBSITE PLAN
         </span>
-        <h2>{title}</h2>
+        <h2>{suggestedSite}</h2>
         <p>
-          For {goal.toLowerCase()} · {pages}
+          {goal.label}{pages === "Not sure yet" ? "" : ` · ${pages}`}
         </p>
         <div className="workbench-divider" />
         <h3>Build around these essentials</h3>
@@ -307,8 +305,8 @@ function ScopePlanner() {
         </ul>
         <div className="workbench-note">
           {content === "Need help with content"
-            ? "Include copy and asset preparation before final page design."
-            : "Confirm final copy and images before agreeing on the launch schedule."}
+            ? "Allow time for writing and photography before the site design is final."
+            : "Start by gathering the text and photos you want customers to see."}
         </div>
         <ExportActions text={summary} filename="aurakode-website-scope.txt" />
         <a
@@ -319,13 +317,13 @@ function ScopePlanner() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Discuss this scope <ArrowUpRight size={18} />
+          Discuss this plan on WhatsApp <ArrowUpRight size={18} />
         </a>
         <Link className="workbench-service-link" href={service}>
-          Explore the relevant service →
+          See how AuraKode can help →
         </Link>
         <p className="workbench-hint">
-          Planning guidance. Price and timing are agreed after review.
+          Pricing and timing depend on what you need. <Link href={websiteCostGuide}>See example website budgets.</Link>
         </p>
       </aside>
     </div>
@@ -350,9 +348,10 @@ function ReadinessCheck() {
           </button>
         </div>
         <p className="workbench-hint">
-          Answer from what you have checked. “Not sure” becomes a next action.
+          Pick “Not sure” if you haven’t checked something yet. We’ll add it to your to-do list.
         </p>
-        {["Content & trust", "Customer journey", "Launch essentials"].map(
+        <ResultLink>Jump to my to-do list</ResultLink>
+        {["Content & trust", "Using the site", "Launch essentials"].map(
           (group) => (
             <fieldset className="readiness-group" key={group}>
               <legend>{group}</legend>
@@ -394,7 +393,7 @@ function ReadinessCheck() {
           ),
         )}
       </section>
-      <aside className="workbench-result">
+      <aside className="workbench-result" id="your-result" tabIndex={-1}>
         <span className="workbench-result-tag">YOUR LAUNCH SNAPSHOT</span>
         <div className="readiness-score">
           <strong>
@@ -449,14 +448,19 @@ function ReadinessCheck() {
           Get help with your launch <ArrowUpRight size={18} />
         </Link>
         <p className="workbench-hint">
-          This uses your answers. It does not scan a URL or measure SEO,
-          security or performance.
+          Your to-do list is based on your answers.
         </p>
       </aside>
     </div>
   );
 }
-function BriefBuilder() {
+function BriefWithPreset() {
+  const goal = useSearchParams().get("goal");
+  const preset = Object.entries(briefPresets).find(([id]) => id === goal)?.[1];
+  return <BriefBuilder key={preset ? goal : "empty"} preset={preset} />;
+}
+
+function BriefBuilder({ preset }: { preset?: { goal: string; needs: string } }) {
   const empty = {
     business: "",
     audience: "",
@@ -465,27 +469,27 @@ function BriefBuilder() {
     existing: "",
     timing: "",
   };
-  const [form, setForm] = useState(empty);
+  const [form, setForm] = useState({ ...empty, ...preset });
   const fields = [
     {
       key: "business",
       label: "What does your business do?",
-      placeholder: "e.g. We supply construction equipment parts",
-    },
-    {
-      key: "audience",
-      label: "Who are your customers?",
-      placeholder: "e.g. Contractors and parts buyers across India",
+      placeholder: "e.g. We bake cakes for birthdays and events",
     },
     {
       key: "goal",
       label: "What should this project improve?",
-      placeholder: "e.g. Help buyers find parts and send detailed enquiries",
+      placeholder: "e.g. Let customers see our cakes and request a delivery date",
     },
     {
       key: "needs",
       label: "Which features or services do you need?",
-      placeholder: "e.g. Searchable catalog, branding, enquiry form",
+      placeholder: "e.g. A cake gallery, prices and a WhatsApp button",
+    },
+    {
+      key: "audience",
+      label: "Who are your customers?",
+      placeholder: "e.g. Families within 10 km of our shop",
     },
     {
       key: "existing",
@@ -500,6 +504,24 @@ function BriefBuilder() {
   ] as const;
   const completed = Object.values(form).filter((value) => value.trim()).length;
   const brief = `PROJECT BRIEF\nPrepared with the AuraKode Workbench\n\n${fields.map((field) => `${field.label}\n${form[field.key].trim() || "To discuss"}`).join("\n\n")}`;
+  function renderField({ key, label, placeholder }: (typeof fields)[number]) {
+    return (
+      <label key={key}>
+        {label}
+        <textarea
+          maxLength={600}
+          rows={2}
+          value={form[key]}
+          placeholder={placeholder}
+          onChange={(event) => {
+            const value = event.target.value;
+            setForm((prev) => ({ ...prev, [key]: value }));
+          }}
+        />
+      </label>
+    );
+  }
+
   return (
     <div className="workbench site-shell">
       <section className="workbench-input">
@@ -510,33 +532,19 @@ function BriefBuilder() {
           </button>
         </div>
         <p className="workbench-hint">
-          Every field is optional. No personal contact details needed. Entries
-          stay in this page until you copy, download or open WhatsApp. Reloading
-          clears them.
+          Start with whatever you know. Everything is optional. Download or copy your
+          summary before leaving this page.
         </p>
-        <div className="brief-fields">
-          {fields.map((field) => (
-            <label key={field.key}>
-              {field.label}
-              <textarea
-                maxLength={600}
-                rows={field.key === "goal" || field.key === "needs" ? 3 : 2}
-                value={form[field.key]}
-                placeholder={field.placeholder}
-                onChange={(event) =>
-                  setForm((prev) => ({
-                    ...prev,
-                    [field.key]: event.target.value,
-                  }))
-                }
-              />
-            </label>
-          ))}
-        </div>
+        <ResultLink>Jump to my summary</ResultLink>
+        <div className="brief-fields">{fields.slice(0, 3).map(renderField)}</div>
+        <details className="brief-extra">
+          <summary>Add customer, budget or timing details</summary>
+          <div className="brief-fields">{fields.slice(3).map(renderField)}</div>
+        </details>
       </section>
-      <aside className="workbench-result brief-result">
-        <span className="workbench-result-tag">YOUR PROJECT, IN FOCUS</span>
-        <h2>A brief worth starting with.</h2>
+      <aside className="workbench-result brief-result" id="your-result" tabIndex={-1}>
+        <span className="workbench-result-tag">YOUR PROJECT SUMMARY</span>
+        <h2>Your project at a glance.</h2>
         <p>{completed} of 6 details added · Edit as you go</p>
         <div className="brief-preview">
           {fields.map((field) => (

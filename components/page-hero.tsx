@@ -15,6 +15,7 @@ type PageHeroProps = {
   details?: ReactNode;
   actions?: (HeroLink & { newTab?: boolean })[];
   image?: { src: string; alt: string; caption: [string, string] };
+  compactOnPhone?: boolean;
   children?: ReactNode;
 };
 
@@ -27,10 +28,11 @@ export function PageHero({
   details,
   actions,
   image,
+  compactOnPhone,
   children,
 }: PageHeroProps) {
   return (
-    <section className={styles.hero}>
+    <section className={compactOnPhone ? `${styles.hero} ${styles.compactOnPhone}` : styles.hero}>
       <div className="site-shell">
         <nav className={styles.breadcrumb} aria-label="Breadcrumb">
           <Link href="/">Home</Link>

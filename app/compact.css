@@ -1755,3 +1755,79 @@
     transition: none;
   }
 }
+
+.ak-phone-finder { display: none; }
+
+@media (max-width: 600px) {
+  .ak-hero { min-height: auto; }
+  .ak-hero .ak-hero-layout { gap: 25px; padding: 26px 0; }
+  .ak-hero h1 {
+    max-width: 13ch;
+    margin: 12px 0;
+    font-size: clamp(2.1rem, 9.2vw, 3rem);
+    line-height: 1.03;
+    text-wrap: pretty;
+  }
+  .ak-hero-copy > p { margin-bottom: 0; font-size: .92rem; line-height: 1.55; }
+  .ak-hero-copy { display: flex; flex-direction: column; }
+  .ak-call-pill { display: none; }
+
+  .ak-phone-finder {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 96px;
+    margin-top: 20px;
+    padding: 14px;
+    overflow: hidden;
+    border: 1px solid #2e526e;
+    border-radius: 18px;
+    background: #102842;
+    box-shadow: 0 10px 24px #0a263229;
+    color: #effdff;
+  }
+  .ak-phone-finder img { z-index: -2; object-fit: cover; object-position: 65% 42%; }
+  .ak-phone-finder::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(90deg, #0a2037 20%, #0a2037eb 65%, #093044a6);
+    content: "";
+  }
+  .ak-phone-finder :is(strong, small) { display: block; }
+  .ak-phone-finder strong { font: 800 1rem/1.2 var(--font-display), sans-serif; }
+  .ak-phone-finder small { margin-top: 5px; color: #d4e8f2; font-size: .75rem; }
+  .ak-phone-finder-icon {
+    display: grid;
+    width: 37px;
+    height: 37px;
+    place-items: center;
+    border-radius: 12px;
+    background: #a6f5ef;
+    color: #102842;
+  }
+  .ak-phone-finder > svg { color: #a6f5ef; }
+
+  .ak-hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .ak-hero .ak-hero-actions > a {
+    justify-content: center;
+    gap: 5px;
+    min-height: 46px;
+    padding: 5px 7px;
+    box-shadow: none;
+    font-size: .74rem;
+    white-space: normal;
+  }
+  .ak-hero-actions svg { flex: none; width: 14px; }
+  .ak-hero-proof,
+  .ak-hero-bottom { display: none; }
+  .ak-section { padding-block: 48px; }
+}

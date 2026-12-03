@@ -2,7 +2,7 @@
 
 import { MessagesSquare, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { ServicePage } from "@/lib/service-pages";
 import { whatsappUrl } from "@/lib/whatsapp";
 import styles from "./site-guide.module.css";
@@ -74,6 +74,7 @@ export function SiteGuide({
 }: {
   services: Pick<ServicePage, "slug" | "name" | "summary">[];
 }) {
+  const id = useId();
   const [view, setView] = useState<GuideView>({ screen: "home" });
   const dialog = useRef<HTMLDialogElement>(null);
   const body = useRef<HTMLDivElement>(null);
@@ -93,7 +94,7 @@ export function SiteGuide({
         type="button"
         aria-label="Open the AuraKode site guide"
         aria-haspopup="dialog"
-        aria-controls="aura-site-guide"
+        aria-controls={id}
         onClick={() => {
           dialog.current?.showModal();
           reply.current?.focus({ preventScroll: true });
@@ -105,9 +106,9 @@ export function SiteGuide({
 
       <dialog
         className={styles.dialog}
-        id="aura-site-guide"
+        id={id}
         ref={dialog}
-        aria-labelledby="aura-site-guide-title"
+        aria-labelledby={`${id}-title`}
       >
         <div className={styles.panel}>
           <header className={styles.header}>
@@ -115,7 +116,7 @@ export function SiteGuide({
               <MessagesSquare size={20} aria-hidden="true" />
             </div>
             <div>
-              <h2 id="aura-site-guide-title">AuraKode site guide</h2>
+              <h2 id={`${id}-title`}>AuraKode site guide</h2>
               <p>Quick answers about AuraKode</p>
             </div>
             <button

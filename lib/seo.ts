@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://aurakode.in";
 export const SITE_NAME = "AuraKode Business Solutions";
-export const DEFAULT_OG_IMAGE = "/og-image.png"; // Create a 1200x630 image in /public
+export const DEFAULT_OG_IMAGE = "/og-image.png";
+
+export function canonicalUrl(path: string) {
+  return `${SITE_URL}${path.replace(/\/+$/, "")}`;
+}
 
 interface PageSeoInput {
   title: string;
   description: string;
-  path: string; // e.g., "/services/web-development-siliguri"
+  path: string;
   ogImage?: string;
   noIndex?: boolean;
 }
@@ -19,26 +23,25 @@ export function buildMetadata({
   ogImage = DEFAULT_OG_IMAGE,
   noIndex = false,
 }: PageSeoInput): Metadata {
-  const canonicalPath = path === "/" ? "/" : path.replace(/\/+$/, "");
+  const canonical = canonicalUrl(path);
 
   return {
     title: { absolute: title.includes("AuraKode") ? title : `${title} | AuraKode` },
     description,
     alternates: {
-      canonical: canonicalPath,
+      canonical,
     },
     openGraph: {
       title,
       description,
-      url: canonicalPath,
+      url: canonical,
       siteName: SITE_NAME,
       locale: "en_IN",
       type: "website",
       images: [
         {
           url: ogImage,
-          width: 1200,
-          height: 630,
+          ...(ogImage === DEFAULT_OG_IMAGE ? { width: 1200, height: 630 } : {}),
           alt: title,
         },
       ],

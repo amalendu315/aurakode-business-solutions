@@ -766,7 +766,7 @@
 
 @media (max-width: 720px) {
   .loc-hero {
-    padding-top: 96px;
+    padding-top: var(--compact-page-hero-top, 96px);
   }
   .loc-head-row {
     flex-direction: column;

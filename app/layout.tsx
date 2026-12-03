@@ -1,14 +1,23 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { SiteGuide } from "@/components/site-guide";
-import { SiteFooter, SiteHeader, SiteSideDock } from "@/components/site-shell";
+import { MobileNavigation } from "@/components/mobile-navigation";
+import { SiteFooter, SiteHeader, SiteSideDock, SiteSocialDock } from "@/components/site-shell";
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { servicePages } from "@/lib/service-pages";
 import { socialLinks } from "@/lib/social-links";
 import "./globals.css";
 import "./site-shell.css";
 import "./info.css";
+import "./mobile.css";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0a1a2d",
+};
 
 const display = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -71,11 +80,7 @@ export const metadata: Metadata = {
     images: [DEFAULT_OG_IMAGE],
   },
   robots: {
-    index: true,
-    follow: true,
     googleBot: {
-      index: true,
-      follow: true,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -83,7 +88,6 @@ export const metadata: Metadata = {
   },
 };
 
-// Inside src/app/layout.tsx (replace the jsonLd object)
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -93,7 +97,7 @@ const jsonLd = {
       name: SITE_NAME,
       alternateName: "AuraKode",
       url: SITE_URL,
-      logo: `${SITE_URL}/brand/aurakode-lockup.svg`, // Consider adding a PNG version too for widest rich-result support
+      logo: `${SITE_URL}/brand/aurakode-icon.png`,
       image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
       description:
         "Siliguri-based website design, custom business software, brand identity, and technical SEO studio serving businesses across North Bengal, India, and international clients.",
@@ -124,34 +128,17 @@ const jsonLd = {
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "AuraKode Services",
-        itemListElement: [
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Website Design & Business Systems in Siliguri",
-              url: `${SITE_URL}/services/website-design-siliguri`,
-            },
+        itemListElement: servicePages.map(({ name, slug }) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            "@id": `${SITE_URL}/services/${slug}#service`,
+            name,
+            url: `${SITE_URL}/services/${slug}`,
           },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Brand Identity & Logo Design in Siliguri",
-              url: `${SITE_URL}/services/branding-siliguri`,
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "SEO & Google Search Visibility in Siliguri",
-              url: `${SITE_URL}/services/seo-siliguri`,
-            },
-          },
-        ],
+        })),
       },
-      sameAs: socialLinks.map(({ href }) => href),
+      sameAs: socialLinks.flatMap(({ label, href }) => href && label !== "GitHub" ? [href] : []),
     },
     {
       "@type": "WebSite",
@@ -163,6 +150,12 @@ const jsonLd = {
     },
   ],
 };
+
+const guideServices = servicePages.map(({ slug, name, summary }) => ({
+  slug,
+  name,
+  summary,
+}));
 
 export default function RootLayout({
   children,
@@ -178,16 +171,12 @@ export default function RootLayout({
         />
         <SiteHeader />
         {children}
-        <SiteFooter />
+        <SiteFooter profiles={socialLinks} />
+        <SiteSocialDock profiles={socialLinks} />
         <SiteSideDock>
-          <SiteGuide
-            services={servicePages.map(({ slug, name, summary }) => ({
-              slug,
-              name,
-              summary,
-            }))}
-          />
+          <SiteGuide services={guideServices} />
         </SiteSideDock>
+        <MobileNavigation><SiteGuide services={guideServices} /></MobileNavigation>
         <Script id="google-tag-manager" strategy="afterInteractive">
           {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':

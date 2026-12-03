@@ -1,0 +1,177 @@
+.site-phone-contact,
+.phone-dock,
+.phone-more {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: calc(68px + env(safe-area-inset-top));
+    scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  html:has(.phone-more[open]) { overflow: hidden; }
+
+  body {
+    --compact-page-hero-top: 24px;
+  }
+
+  .site-tools-banner { padding-top: env(safe-area-inset-top); }
+
+  .site-header {
+    padding: env(safe-area-inset-top) 0 0;
+    margin: calc(-1 * env(safe-area-inset-top)) 0 0;
+    background: #0a1a2d;
+  }
+
+  .site-header > .site-header-inner {
+    justify-content: space-between;
+    width: 100%;
+    min-height: 58px;
+    gap: 12px;
+    padding: 6px max(16px, env(safe-area-inset-right)) 6px max(16px, env(safe-area-inset-left));
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .site-header .site-logo img { width: clamp(124px, 38vw, 158px); }
+
+  .site-header :is(.site-menu-button, .site-mobile-nav),
+  body > :is(.site-side-dock, .site-social-dock, .site-whatsapp) {
+    display: none;
+  }
+
+  .site-header .site-progress { inset: auto 0 0; }
+
+  .site-phone-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    background: #a6f5ef;
+    color: #0a2537;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .phone-dock {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 110;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    padding: 6px max(8px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    border-top: 1px solid #c8dde8;
+    background: #f5fbfffa;
+    box-shadow: 0 -8px 28px #071f3914;
+  }
+
+  .phone-dock > :is(a, button) {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 3px;
+    min-width: 0;
+    min-height: 54px;
+    padding: 3px 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #425c70;
+    font-size: 11px;
+    font-weight: 750;
+  }
+
+  .phone-dock > :is(a, button) > span {
+    display: grid;
+    width: 42px;
+    height: 27px;
+    place-items: center;
+    border-radius: 20px;
+  }
+
+  .phone-dock [aria-current] {
+    color: #0a404c;
+    font-weight: 850;
+  }
+
+  .phone-dock [aria-current] > span { background: #b8f2e9; }
+
+  .phone-more[open] {
+    position: fixed;
+    inset: auto 0 0;
+    display: block;
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - 20px - env(safe-area-inset-top));
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 26px 26px 0 0;
+    background: #f4faff;
+    color: #10263b;
+    overscroll-behavior: contain;
+  }
+
+  .phone-more::backdrop { background: #06152688; }
+
+  .phone-more-body {
+    padding: 16px max(18px, env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  }
+
+  .phone-more-body > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .phone-more-body > header h2 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 850;
+  }
+
+  .phone-more-body > header button {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: #dfeef7;
+    color: inherit;
+  }
+
+  .phone-more-body > nav { display: grid; gap: 7px; }
+
+  .phone-more-body > nav > a,
+  .phone-more-guide > button {
+    display: grid;
+    width: 100%;
+    min-height: 51px;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 13px;
+    border: 1px solid #d6e5ee;
+    border-radius: 13px;
+    background: #fff;
+    color: #173850;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 750;
+  }
+
+  .phone-more-guide > button > svg { color: #126577; }
+
+  body > .site-footer { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+}

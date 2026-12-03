@@ -83,7 +83,7 @@ export default function ServicesPage() {
 
         <div className={styles.contact}>
           <h2>Need help choosing a service?</h2>
-          <Link href="/contact">Talk through your project</Link>
+          <Link href="/tools#service-demos">Try our interactive service demos</Link>
         </div>
       </section>
     </main>

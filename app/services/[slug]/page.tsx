@@ -5,6 +5,7 @@ import { additionalGuides } from "@/lib/guides-additional";
 import { ArrowUpRight, Check, MessageCircle } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getServicePage, servicePages } from "@/lib/service-pages";
+import { serviceDemos } from "@/lib/service-demos";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 import { whatsappUrl } from "@/lib/whatsapp";
 import "./service.css";
@@ -37,6 +38,7 @@ export default async function ServiceDetail({ params }: Props) {
   const service = getServicePage(slug);
   if (!service) notFound();
 
+  const demo = serviceDemos.find(({ serviceSlug }) => serviceSlug === slug);
   const otherServices = servicePages
     .filter((item) => item.slug !== slug)
     .slice(0, 4);
@@ -131,7 +133,9 @@ export default async function ServiceDetail({ params }: Props) {
                 label: "Discuss your project",
                 newTab: true,
               },
-              { href: "#how-we-work", label: "See how we work" },
+              demo
+                ? { href: `/tools/${demo.slug}`, label: `Try the ${demo.label.toLowerCase()} demo` }
+                : { href: "#how-we-work", label: "See how we work" },
             ]}
             image={{
               src: service.image,

@@ -222,3 +222,32 @@
     width: 100%;
   }
 }
+
+@media (max-width: 600px) {
+  .hero { padding: 18px 0 30px; }
+
+  .breadcrumb {
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+
+  .breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .centered { text-align: left; }
+
+  .centered .details,
+  .centered .actions { justify-content: flex-start; }
+
+  .hero .heading { text-wrap: pretty; }
+
+  .compactOnPhone { padding-block: 5px 20px; }
+
+  .compactOnPhone .heading { margin: 0 0 8px; }
+  .compactOnPhone .description { font-size: .9rem; line-height: 1.55; }
+  .compactOnPhone .breadcrumb { margin-bottom: 3px; }
+  .compactOnPhone :is(.eyebrow, .actions) { display: none; }
+}

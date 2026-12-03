@@ -7,5 +7,15 @@ const nextConfig: NextConfig = {
   },
   reactStrictMode: true,
   allowedDevOrigins: ["127.0.0.1"],
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www\\.aurakode\\.in" }],
+        destination: "https://aurakode.in/:path*",
+        permanent: true,
+      },
+    ];
+  },
 };
 export default nextConfig;

@@ -2,10 +2,39 @@
   width: min(100% - 7vw, 1320px);
   margin-inline: auto;
 }
+.site-tools-banner {
+  background: #a6f5ef;
+  color: #0b2737;
+  text-align: center;
+}
+.site-tools-banner a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1px 12px;
+  min-height: 44px;
+  padding: 7px 14px;
+  font-size: clamp(12px, 2.8vw, 14px);
+  line-height: 1.4;
+}
+.site-tools-banner strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.site-tools-banner a:focus-visible {
+  outline-offset: -4px;
+}
 .site-header {
-  position: fixed;
+  --header-height: 80px;
+  position: sticky;
   z-index: 100;
-  inset: 12px 0 auto;
+  top: 0;
+  padding-top: 12px;
+  margin-bottom: calc(-1 * var(--header-height));
   pointer-events: none;
 }
 .site-skip {
@@ -195,7 +224,7 @@
   }
   .site-mobile-nav {
     position: absolute;
-    top: 77px;
+    top: calc(100% + 9px);
     left: 3.5vw;
     right: 3.5vw;
     display: flex;
@@ -218,7 +247,8 @@
     width: calc(100% - 36px);
   }
   .site-header {
-    inset: 9px 0 auto;
+    --header-height: 70px;
+    padding-top: 9px;
   }
   .site-header-inner {
     width: calc(100% - 24px);
@@ -233,7 +263,6 @@
     right: 12px;
   }
   .site-mobile-nav {
-    top: 70px;
     left: 12px;
     right: 12px;
   }
@@ -353,5 +382,119 @@
   }
   .site-side-dock > .site-dock-secondary {
     display: none;
+  }
+}
+
+.site-social-dock {
+  position: fixed;
+  z-index: 94;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  color: #d7ecf4;
+}
+
+.site-social-dock-desktop {
+  display: none;
+}
+
+.site-social-dock-mobile summary,
+.site-social-dock-mobile nav,
+.site-social-dock-desktop {
+  border: 1px solid #a6f5ef42;
+  background: linear-gradient(155deg, #132a42, #091728);
+  box-shadow: 0 10px 26px #020c1b44;
+}
+
+.site-social-dock-mobile summary {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  list-style: none;
+  cursor: pointer;
+}
+
+.site-social-dock-mobile summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-social-dock-mobile nav {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 44px);
+  gap: 3px;
+  padding: 6px;
+  border-radius: 14px;
+}
+
+.site-social-dock a,
+.site-social-dock .site-social-pending,
+.site-footer-socials .site-social-pending {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 11px;
+}
+
+.site-social-dock :is(a, summary):hover {
+  background-color: #294a5d;
+  color: #a6f5ef;
+}
+
+.site-social-dock :is(a, summary):focus-visible {
+  outline: 2px solid #a6f5ef;
+  outline-offset: 2px;
+}
+
+.site-social-pending {
+  opacity: 0.55;
+}
+
+.site-footer-socials .site-social-pending {
+  border: 1px solid #a6f5ef40;
+  background: #a6f5ef0d;
+  color: #d5e7ef;
+}
+
+@media (min-width: 901px) {
+  .site-social-dock {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+}
+
+@media (min-width: 1450px) {
+  .site-social-dock-mobile {
+    display: none;
+  }
+
+  .site-social-dock-desktop {
+    display: grid;
+    gap: 3px;
+    padding: 6px;
+    border-radius: 18px;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 650px) {
+  .site-side-dock {
+    right: max(12px, env(safe-area-inset-right));
+    transform: none;
+  }
+
+  .site-side-dock > .site-dock-secondary {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Keep the local Next.js dev indicator clear of the social toggle. */
+  html:has(nextjs-portal) .site-social-dock {
+    bottom: calc(68px + env(safe-area-inset-bottom));
   }
 }

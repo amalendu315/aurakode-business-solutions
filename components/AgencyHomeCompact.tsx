@@ -7,14 +7,11 @@ import {
   ArrowDown,
   ArrowUpRight,
   Check,
-  Mail,
+  Compass,
   MapPin,
   MessageCircle,
-  Phone,
-  Server,
   ShieldCheck,
   Sparkles,
-  Zap,
 } from "lucide-react";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { projects } from "@/lib/projects";
@@ -95,6 +92,17 @@ export function AgencyHomeCompact() {
                 brand identity, and organic SEO built to turn searches into real
                 enquiries.
               </p>
+              <Link className="ak-phone-finder" href="/tools#project-finder">
+                <Image
+                  src="/ui-visuals/digital-systems.jpg"
+                  alt=""
+                  fill
+                  sizes="(max-width: 600px) 92vw, 1px"
+                />
+                <span className="ak-phone-finder-icon"><Compass size={21} aria-hidden="true" /></span>
+                <span><strong>Find your starting point</strong><small>Pick a goal. Get a practical next step.</small></span>
+                <ArrowUpRight size={19} aria-hidden="true" />
+              </Link>
               <div className="ak-hero-actions">
                 <a className="ak-primary" href="#services">
                   Explore Services <ArrowUpRight size={18} aria-hidden="true" />

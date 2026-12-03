@@ -1496,7 +1496,7 @@ body:has(.ab-modal[open]) {
 
 @media (max-width: 720px) {
   .ab-hero {
-    padding-top: 96px;
+    padding-top: var(--compact-page-hero-top, 96px);
   }
   .ab-head-row {
     flex-direction: column;

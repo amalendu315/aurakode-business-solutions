@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { PageHero } from "@/components/page-hero";
 import { getProject, projects } from "@/lib/projects";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
+import { serviceDemos } from "@/lib/service-demos";
 import "./project.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -33,6 +34,7 @@ export default async function ProjectPage({ params }: Props) {
   const project = getProject(slug);
   if (!project) notFound();
 
+  const demo = serviceDemos.find(({ id }) => id === project.demo);
   const nextProject =
     projects[
       (projects.findIndex(({ slug: item }) => item === slug) + 1) %
@@ -176,6 +178,12 @@ export default async function ProjectPage({ params }: Props) {
                 <Link href="/services/branding-siliguri">
                   Brand identity design
                 </Link>
+                {demo && (
+                  <>
+                    <span>·</span>
+                    <Link href={`/tools/${demo.slug}`}>Try the {demo.label.toLowerCase()} demo</Link>
+                  </>
+                )}
               </div>
             </div>
             <Link className="project-live" href="/contact">

@@ -1,0 +1,58 @@
+export const serviceDemos = [
+  {
+    id: "website",
+    slug: "website-design-demo",
+    serviceSlug: "website-design-siliguri",
+    label: "Website design",
+    title: "Build a business homepage",
+    description: "See how the front page changes depending on what you want customers to do.",
+    tryThis: "Switch to “Book appointments” and watch the main button and menu change.",
+  },
+  {
+    id: "shop",
+    slug: "ecommerce-demo",
+    serviceSlug: "ecommerce-website-siliguri",
+    label: "E-commerce",
+    title: "Try a storefront checkout",
+    description: "See what a customer would do when buying from your online shop.",
+    tryThis: "Add a canvas tote, switch to store pickup, then preview checkout.",
+  },
+  {
+    id: "software",
+    slug: "custom-software-demo",
+    serviceSlug: "custom-software-west-bengal",
+    label: "Custom software",
+    title: "Run an order workflow",
+    description: "See how one shared order record can keep a team in sync.",
+    tryThis: "Approve the order, then mark it as sent. Watch who takes over at each step.",
+  },
+  {
+    id: "brand",
+    slug: "brand-identity-demo",
+    serviceSlug: "branding-siliguri",
+    label: "Brand identity",
+    title: "Give a brand a new look",
+    description: "See how the same business looks with different colours and styles.",
+    tryThis: "Switch between “Warm & grounded” and “Clean & modern”. Notice how both the logo and the card change.",
+  },
+  {
+    id: "seo",
+    slug: "local-seo-demo",
+    serviceSlug: "seo-siliguri",
+    label: "Technical & local SEO",
+    title: "Preview a local search result",
+    description: "See what people could read about your business in a Google search result.",
+    tryThis: "Turn on “Mention the service and city” and read the new headline. Then turn off “Allow search engines to list this page”.",
+  },
+  {
+    id: "hotel",
+    slug: "hotel-booking-demo",
+    serviceSlug: "hotel-homestay-website-darjeeling-sikkim",
+    label: "Hotel & homestay websites",
+    title: "Explore a direct booking flow",
+    description: "See what a guest could check before asking you to book a room.",
+    tryThis: "Pick the hill-view suite for three nights and preview the guest’s message.",
+  },
+] as const;
+
+export type ServiceDemo = (typeof serviceDemos)[number];

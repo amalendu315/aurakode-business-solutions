@@ -50,6 +50,10 @@ npm run lint    # ESLint
 
 The production build currently uses Webpack (`next build --webpack`). The development command uses the Next.js dev server configured by the installed version.
 
+## Social profiles
+
+Set `AURAKODE_YOUTUBE_URL` and `AURAKODE_LINKEDIN_URL` in `.env.local` before building to activate those icons in the footer and social dock. See `.env.example`.
+
 ## Project map
 
 ```text

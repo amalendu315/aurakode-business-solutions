@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
-import { socialLinks } from "@/lib/social-links";
+import { ArrowUpRight, Mail, MapPin, Menu, MessageCircle, Phone, Share2, X } from "lucide-react";
+import type { SocialLink } from "@/lib/social-links";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 const navigation = [
@@ -20,16 +20,24 @@ const navigation = [
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    const header = headerRef.current;
+    const progressBar = header?.querySelector<HTMLElement>(".site-progress");
     const update = () => {
+      const scrollTop = window.scrollY;
       const available =
         document.documentElement.scrollHeight - window.innerHeight;
       const progress =
-        available > 0 ? Math.min(1, window.scrollY / available) : 0;
-      document
-        .querySelector<HTMLElement>(".site-progress")
-        ?.style.setProperty("--progress", String(progress));
+        available > 0 ? Math.min(1, scrollTop / available) : 0;
+      if (header) {
+        header.toggleAttribute(
+          "data-stuck",
+          scrollTop > 0 && header.getBoundingClientRect().top <= 0,
+        );
+      }
+      progressBar?.style.setProperty("--progress", String(progress));
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -50,75 +58,84 @@ export function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header className="site-header">
-      <a className="site-skip" href="#main-content">
-        Skip to main content
-      </a>
-      <div className="site-header-inner">
-        <Link
-          className="site-logo"
-          href="/"
-          onClick={() => setMenuOpen(false)}
-          aria-label="AuraKode home"
-        >
-          <Image
-            src="/brand/aurakode-lockup.svg"
-            alt="AuraKode Business Solutions"
-            width={190}
-            height={45}
-            priority
-          />
+    <>
+      <a className="site-skip" href="#main-content">Skip to main content</a>
+      <div className="site-tools-banner">
+        <Link href="/tools" onClick={() => setMenuOpen(false)}>
+          <span>Not sure what your business needs?</span>
+          <strong>Try our free tools <ArrowUpRight size={15} aria-hidden="true" /></strong>
         </Link>
-        <nav className="site-desktop-nav" aria-label="Main navigation">
-          {navigation.map((item) => (
-            <Link key={item.href} href={item.href}>
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <Link className="site-header-cta" href="/contact">
-          Start a project
-        </Link>
-        <button
-          className="site-menu-button"
-          type="button"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          aria-controls="site-mobile-nav"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? (
-            <X size={22} aria-hidden="true" />
-          ) : (
-            <Menu size={22} aria-hidden="true" />
-          )}
-        </button>
       </div>
-      <div className="site-progress" aria-hidden="true" />
-      {menuOpen && (
-        <nav
-          id="site-mobile-nav"
-          className="site-mobile-nav"
-          aria-label="Mobile navigation"
-        >
-          {navigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setMenuOpen(false)}
-            >
-              {item.label}
+      <header className="site-header" ref={headerRef}>
+        <div className="site-header-inner">
+          <Link
+            className="site-logo"
+            href="/"
+            onClick={() => setMenuOpen(false)}
+            aria-label="AuraKode home"
+          >
+            <Image
+              src="/brand/aurakode-lockup.svg"
+              alt="AuraKode Business Solutions"
+              width={190}
+              height={45}
+              priority
+            />
+          </Link>
+          <Link className="site-phone-contact" href="/contact">
+            <MessageCircle size={16} aria-hidden="true" /> Let’s talk
+          </Link>
+          <nav className="site-desktop-nav" aria-label="Main navigation">
+            {navigation.map((item) => (
+              <Link key={item.href} href={item.href}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <Link className="site-header-cta" href="/contact">
+            Start a project
+          </Link>
+          <button
+            className="site-menu-button"
+            type="button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="site-mobile-nav"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? (
+              <X size={22} aria-hidden="true" />
+            ) : (
+              <Menu size={22} aria-hidden="true" />
+            )}
+          </button>
+        </div>
+        <div className="site-progress" aria-hidden="true" />
+        {menuOpen && (
+          <nav
+            id="site-mobile-nav"
+            className="site-mobile-nav"
+            aria-label="Mobile navigation"
+          >
+            {navigation.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link href="/privacy-policy" onClick={() => setMenuOpen(false)}>
+              Privacy policy
             </Link>
-          ))}
-          <Link href="/privacy-policy" onClick={() => setMenuOpen(false)}>
-            Privacy policy
-          </Link>
-          <Link href="/terms-and-conditions" onClick={() => setMenuOpen(false)}>
-            Terms &amp; conditions
-          </Link>
-        </nav>
-      )}
-    </header>
+            <Link href="/terms-and-conditions" onClick={() => setMenuOpen(false)}>
+              Terms &amp; conditions
+            </Link>
+          </nav>
+        )}
+      </header>
+    </>
   );
 }
 
@@ -151,7 +168,45 @@ export function SiteSideDock({ children }: { children: ReactNode }) {
   );
 }
 
-export function SiteFooter() {
+function SocialIcons({ profiles }: { profiles: SocialLink[] }) {
+  return profiles.map(({ label, href, icon }) => {
+    const graphic = (
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d={icon} fillRule="evenodd" />
+      </svg>
+    );
+
+    return href ? (
+      <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`AuraKode on ${label}`} title={label}>
+        {graphic}
+      </a>
+    ) : (
+      <span key={label} className="site-social-pending" role="img" aria-label={`${label} link coming soon`} title={`${label} link coming soon`}>
+        {graphic}
+      </span>
+    );
+  });
+}
+
+export function SiteSocialDock({ profiles }: { profiles: SocialLink[] }) {
+  return (
+    <aside className="site-social-dock" aria-label="AuraKode social links">
+      <nav className="site-social-dock-desktop" aria-label="Social profiles">
+        <SocialIcons profiles={profiles} />
+      </nav>
+      <details className="site-social-dock-mobile">
+        <summary aria-label="Social profiles" title="Social profiles">
+          <Share2 size={19} aria-hidden="true" />
+        </summary>
+        <nav aria-label="Social links">
+          <SocialIcons profiles={profiles} />
+        </nav>
+      </details>
+    </aside>
+  );
+}
+
+export function SiteFooter({ profiles }: { profiles: SocialLink[] }) {
   return (
     <footer className="site-footer">
       <div className="site-shell site-footer-main">
@@ -169,26 +224,7 @@ export function SiteFooter() {
             studio serving North Bengal, West Bengal, India and global clients.
           </p>
           <nav className="site-footer-socials" aria-label="AuraKode social profiles">
-            {socialLinks.map(({ label, href, icon }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`AuraKode on ${label}`}
-                title={label}
-              >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d={icon} fillRule="evenodd" />
-                </svg>
-              </a>
-            ))}
+            <SocialIcons profiles={profiles} />
           </nav>
         </div>
 
@@ -231,6 +267,7 @@ export function SiteFooter() {
         <div>
           <strong>Company</strong>
           <Link href="/tools">Free planning tools</Link>
+          <Link href="/guides">Business and website guides</Link>
           <Link href="/projects">All projects</Link>
           <Link href="/about">About us</Link>
           <Link href="/contact">Contact us</Link>

@@ -1,7 +1,10 @@
+import type { ServiceDemo } from "./service-demos";
+
 export type Project = {
   slug: string;
   name: string;
   category: string;
+  demo: ServiceDemo["id"];
   summary: string;
   challenge: string;
   approach: string;
@@ -17,6 +20,7 @@ export const projects: Project[] = [
     slug: "conequiparts",
     name: "ConEquiparts",
     category: "B2B Parts Catalog & Web App",
+    demo: "software",
     summary:
       "Searchable earthmoving spare parts catalog and B2B enquiry system with a custom admin panel.",
     challenge:
@@ -50,6 +54,7 @@ export const projects: Project[] = [
     slug: "online-parts",
     name: "Online Parts",
     category: "Spare Parts Search & Portal",
+    demo: "seo",
     summary:
       "Fast JCB spare-part discovery portal connecting part numbers and machine models to instant enquiries.",
     challenge:
@@ -83,6 +88,7 @@ export const projects: Project[] = [
     slug: "shift-store",
     name: "Shift.Store",
     category: "Custom E-Commerce Storefront",
+    demo: "shop",
     summary:
       "Custom home & lifestyle e-commerce storefront with guest checkout, order tracking, and merchant workspace.",
     challenge:
