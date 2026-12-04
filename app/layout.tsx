@@ -7,10 +7,12 @@ import { SiteFooter, SiteHeader, SiteSideDock, SiteSocialDock } from "@/componen
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { servicePages } from "@/lib/service-pages";
 import { socialLinks } from "@/lib/social-links";
+import { initializeSiteTheme } from "@/lib/site-theme";
 import "./globals.css";
 import "./site-shell.css";
 import "./info.css";
 import "./mobile.css";
+import "./theme.css";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -43,7 +45,7 @@ export const metadata: Metadata = {
     template: "%s | AuraKode",
   },
   description:
-    "Siliguri-based web development, custom business software, branding, and technical SEO studio building high-converting Next.js websites and systems for businesses across North Bengal and India.",
+    "AuraKode builds websites, custom software, brand identities, and organic SEO campaigns for businesses in Siliguri and across India.",
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
@@ -161,7 +163,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initializeSiteTheme }} />
+      </head>
       <body className={`${display.variable} ${body.variable} ${mono.variable}`}>
         <script
           type="application/ld+json"

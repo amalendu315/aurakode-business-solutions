@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { PageHero } from "@/components/page-hero";
 import { getProject, projects } from "@/lib/projects";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
+import { b2bCataloguePath } from "@/lib/service-pages";
 import { serviceDemos } from "@/lib/service-demos";
 import "./project.css";
 
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return buildMetadata({
     title: `${project.name} — ${project.category} Case Study`,
-    description: `${project.summary} Project credit: ${project.role}.`,
+    description: project.summary,
     path: `/projects/${slug}`,
     ogImage: project.image,
   });
@@ -169,6 +170,12 @@ export default async function ProjectPage({ params }: Props) {
                 and across India.
               </p>
               <div className="project-cta-links">
+                {slug === "conequiparts" && (
+                  <>
+                    <Link href={b2bCataloguePath}>B2B product catalogue development</Link>
+                    <span>·</span>
+                  </>
+                )}
                 <Link href="/services/website-design-siliguri">
                   Website design in Siliguri
                 </Link>

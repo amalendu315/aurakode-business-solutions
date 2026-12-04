@@ -1,6 +1,3 @@
-:root {
-  color-scheme: light;
-}
 *,
 *::before,
 *::after {
@@ -11,8 +8,8 @@ html {
 }
 body {
   margin: 0;
-  background: #f3f3ee;
-  color: #0b1220;
+  background: var(--site-bg);
+  color: var(--site-ink);
   font-family: var(--font-body), sans-serif;
   overflow-x: clip;
 }
@@ -51,7 +48,7 @@ h3 {
   color: #0b1220;
 }
 :focus-visible {
-  outline: 2px solid #0b83ae;
+  outline: 2px solid light-dark(#0b83ae, #83e6f4);
   outline-offset: 4px;
 }
 .site-whatsapp {

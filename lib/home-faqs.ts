@@ -1,5 +1,15 @@
 export const homeQuestions = [
   {
+    question: "What should I look for in a web designing company in Siliguri?",
+    answer:
+      "Ask to see live websites, check how they work on a phone, and confirm who will own the domain, content, and code. If you’re a Siliguri company that relies on calls or WhatsApp, ask how the design will help people get in touch and how you’ll track enquiries.",
+  },
+  {
+    question: "Does AuraKode work as a digital marketing agency in Siliguri?",
+    answer:
+      "Our digital marketing work in Siliguri focuses on organic search. We help with technical SEO, Google Business Profile, and service pages that answer buyers’ questions. Our web design in Siliguri also includes clear enquiry paths so visitors can act when they find you.",
+  },
+  {
     question:
       "Why build a custom Next.js website instead of a cheap WordPress template?",
     answer:

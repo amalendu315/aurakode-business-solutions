@@ -4,10 +4,11 @@ import { PageHero } from "@/components/page-hero";
 import { additionalGuides } from "@/lib/guides-additional";
 import { ArrowUpRight, Check, MessageCircle } from "lucide-react";
 import { notFound } from "next/navigation";
-import { getServicePage, servicePages } from "@/lib/service-pages";
+import { b2bCatalogueSlug, getServicePage, servicePages } from "@/lib/service-pages";
 import { serviceDemos } from "@/lib/service-demos";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 import { whatsappUrl } from "@/lib/whatsapp";
+import { B2BCataloguePage } from "./b2b-catalogue-page";
 import "./service.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -37,6 +38,7 @@ export default async function ServiceDetail({ params }: Props) {
   const { slug } = await params;
   const service = getServicePage(slug);
   if (!service) notFound();
+  const isB2BCatalogue = slug === b2bCatalogueSlug;
 
   const demo = serviceDemos.find(({ serviceSlug }) => serviceSlug === slug);
   const otherServices = servicePages
@@ -60,7 +62,7 @@ export default async function ServiceDetail({ params }: Props) {
           ? service.image
           : `${SITE_URL}${service.image}`,
         provider: { "@id": `${SITE_URL}/#business` },
-        areaServed: [
+        areaServed: isB2BCatalogue ? { "@type": "Country", name: "India" } : [
           { "@type": "City", name: "Siliguri" },
           { "@type": "City", name: "Darjeeling" },
           { "@type": "City", name: "Kalimpong" },
@@ -110,15 +112,22 @@ export default async function ServiceDetail({ params }: Props) {
     ],
   };
 
+  const serviceJsonLd = (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+      }}
+    />
+  );
+
+  if (isB2BCatalogue) {
+    return <>{serviceJsonLd}<B2BCataloguePage service={service} /></>;
+  }
+
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-        }}
-      />
-
+      {serviceJsonLd}
       <div className="service-page">
         <main id="main-content">
           <PageHero

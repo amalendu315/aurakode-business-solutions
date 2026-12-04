@@ -22,7 +22,7 @@ export const locationPages: LocationPage[] = [
     eyebrow: "NORTH BENGAL HILLS · SERVICE AREA",
     metaTitle: "Website Design & SEO for Darjeeling & Kalimpong Businesses",
     description:
-      "Siliguri-based AuraKode builds fast, direct-booking hotel and homestay websites, tea brand e-commerce stores, and local Google Maps SEO for businesses in Darjeeling, Kalimpong, and Kurseong.",
+      "AuraKode builds direct-booking websites, tea brand stores, and local SEO for businesses in Darjeeling, Kalimpong, and Kurseong.",
     headline: "Websites & local SEO built for Darjeeling & Kalimpong.",
     intro:
       "From homestays in Charkhole and Lolegaon to boutique hotels on Mall Road and specialty tea exporters, businesses in the Darjeeling hills need lightweight websites that load cleanly on hill 4G networks and bring in direct enquiries without heavy OTA commissions.",
@@ -97,7 +97,7 @@ export const locationPages: LocationPage[] = [
     eyebrow: "SIKKIM · SERVICE AREA",
     metaTitle: "Website Design, Travel Portals & SEO for Gangtok & Sikkim",
     description:
-      "Siliguri-based AuraKode builds fast travel agency portals, hotel direct-booking websites, e-commerce stores, and organic SEO for businesses in Gangtok, Namchi, Pelling, and across Sikkim.",
+      "AuraKode builds travel websites, direct-booking hotel sites, online stores, and organic SEO for businesses in Gangtok and across Sikkim.",
     headline: "Fast websites & organic SEO for Gangtok & Sikkim.",
     intro:
       "Sikkim’s hospitality, travel, and retail businesses compete heavily for online travellers searching from across India. AuraKode partners with Gangtok and Sikkim brands from our Siliguri base to engineer high-speed websites that rank organically and convert enquiries directly.",
@@ -173,7 +173,7 @@ export const locationPages: LocationPage[] = [
     eyebrow: "WEST BENGAL · REMOTE ENGINEERING",
     metaTitle: "Next.js Web Development, Custom Software & SEO for Kolkata",
     description:
-      "AuraKode builds high-performance Next.js websites, B2B spare-parts catalogs, custom business software, e-commerce stores, and technical SEO for companies in Kolkata, Howrah, Durgapur, and across West Bengal.",
+      "AuraKode builds Next.js websites, B2B catalogues, custom software, and technical SEO for businesses in Kolkata, Howrah, and West Bengal.",
     headline: "Next.js engineering, B2B catalogs & SEO for Kolkata.",
     intro:
       "Growing B2B suppliers, D2C startups, and established enterprises in Kolkata and South Bengal need more than a brochure site. AuraKode delivers fast Next.js web platforms, custom internal software, and technical SEO—with direct engineer-led execution from our West Bengal studio.",
@@ -248,7 +248,7 @@ export const locationPages: LocationPage[] = [
     metaTitle:
       "Website Design & Local SEO for Jalpaiguri, Dooars & Cooch Behar",
     description:
-      "Siliguri-based AuraKode designs fast business websites, e-commerce catalogs, resort booking sites, and local Google SEO for businesses across Jalpaiguri, Dooars, Alipurduar, Cooch Behar, and Malda.",
+      "AuraKode builds business websites, online stores, resort booking sites, and local SEO for Jalpaiguri, Dooars, and Cooch Behar.",
     headline:
       "Business websites & local SEO for Jalpaiguri, Dooars & Cooch Behar.",
     intro:

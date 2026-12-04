@@ -25,7 +25,7 @@ import {
 } from "@/lib/home-data";
 import { HeroSiliguriMap3D } from "@/components/homepage/HeroStack3D";
 import { GrowthEstimator } from "@/components/homepage/GrowthEstimator";
-import { AnimatedStatsBar } from "@/components/homepage/AnimatedStatsBar";
+import { DeliveryChecksBar } from "@/components/homepage/DeliveryChecksBar";
 import { TechAndTelemetry } from "@/components/homepage/TechAndTelemetry";
 
 export function AgencyHomeCompact() {
@@ -104,11 +104,11 @@ export function AgencyHomeCompact() {
                 <ArrowUpRight size={19} aria-hidden="true" />
               </Link>
               <div className="ak-hero-actions">
-                <a className="ak-primary" href="#services">
-                  Explore Services <ArrowUpRight size={18} aria-hidden="true" />
-                </a>
+                <Link className="ak-primary" href="/contact">
+                  Start a project <ArrowUpRight size={18} aria-hidden="true" />
+                </Link>
                 <a className="ak-quiet-link" href="#real-work">
-                  View Live Projects
+                  See our work
                 </a>
               </div>
               <div className="ak-hero-proof">
@@ -131,9 +131,86 @@ export function AgencyHomeCompact() {
 
           <div className="ak-hero-bottom ak-container">
             <span>WEBSITES · BRANDING · CUSTOM SYSTEMS · ORGANIC SEO</span>
-            <a href="#services" aria-label="Scroll to core services">
+            <a href="#real-work" aria-label="Scroll to selected work">
               <ArrowDown size={18} />
             </a>
+          </div>
+        </section>
+
+        {/* Selected work */}
+        <section className="ak-work ak-section" id="real-work">
+          <div className="ak-container">
+            <div className="ak-section-head" data-reveal>
+              <div>
+                <span className="ak-eyebrow">SELECTED WORK</span>
+                <h2>
+                  Live websites <em>we built.</em>
+                </h2>
+              </div>
+              <p>
+                Explore live web development and e-commerce builds. ConEquiparts
+                and Online Parts were freelance projects at Techno Imagine.
+              </p>
+            </div>
+
+            {projectCategories.length > 2 && (
+              <div
+                className="ak-filter-pills"
+                role="group"
+                aria-label="Filter projects by category"
+                data-reveal
+              >
+                {projectCategories.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    aria-pressed={selectedCategory === cat}
+                    className={selectedCategory === cat ? "is-active" : ""}
+                    onClick={() => setSelectedCategory(cat)}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div
+              className="ak-project-grid"
+              aria-label="Selected web development projects"
+            >
+              {filteredProjects.map((project) => (
+                <article className="ak-project" key={project.name} data-reveal>
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    aria-label={`View ${project.name} web development case study`}
+                  >
+                    <div className="ak-project-image">
+                      <Image
+                        src={project.image}
+                        alt={project.imageAlt}
+                        fill
+                        sizes="(max-width: 700px) 83vw, (max-width: 1100px) 45vw, 33vw"
+                      />
+                      <span>{project.category}</span>
+                    </div>
+                    <div className="ak-project-body">
+                      <div className="ak-project-title">
+                        <h3>{project.name}</h3>
+                        <ArrowUpRight size={21} aria-hidden="true" />
+                      </div>
+                      <p>{project.summary}</p>
+                      <small>{project.role}</small>
+                    </div>
+                  </Link>
+                </article>
+              ))}
+            </div>
+            <p className="ak-swipe-hint">Swipe to explore the projects</p>
+            <div className="ak-index-link">
+              <Link className="ak-primary" href="/projects">
+                View all projects
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -167,7 +244,7 @@ export function AgencyHomeCompact() {
                         <div className="ak-score-ring">99</div>
                         <div>
                           <strong>Core Web Vitals</strong>
-                          <span>LCP 0.9s · Next.js SSR</span>
+                          <span>Mobile performance testing</span>
                         </div>
                       </div>
                     )}
@@ -238,7 +315,7 @@ export function AgencyHomeCompact() {
         </section>
 
         {/* 3. DARK TRUST METRICS BAR */}
-        <AnimatedStatsBar />
+        <DeliveryChecksBar />
 
         {/* 4. WHY GROWTH + SILIGURI INDUSTRY BLUEPRINTS */}
         <section className="ak-growth ak-section" id="growth">
@@ -298,8 +375,8 @@ export function AgencyHomeCompact() {
                 Organic Business Growth <em>Estimator.</em>
               </h2>
               <p>
-                Adjust your business model and monthly traffic target to see how
-                compounding technical SEO builds steady enquiries.
+                Adjust your business model and traffic target to explore an
+                illustrative scenario for enquiries and pipeline value.
               </p>
             </div>
             <GrowthEstimator />
@@ -346,84 +423,6 @@ export function AgencyHomeCompact() {
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
-
-        {/* 7. LIVE CLIENT PROJECTS (WITH FILTER TABS) */}
-        <section className="ak-work ak-section" id="real-work">
-          <div className="ak-container">
-            <div className="ak-section-head" data-reveal>
-              <div>
-                <span className="ak-eyebrow">SELECTED WORK</span>
-                <h2>
-                  Live websites <em>we built.</em>
-                </h2>
-              </div>
-              <p>
-                Explore live web development and e-commerce builds. ConEquiparts
-                and Online Parts were freelance projects at Techno Imagine.
-              </p>
-            </div>
-
-            {projectCategories.length > 2 && (
-              <div
-                className="ak-filter-pills"
-                role="tablist"
-                aria-label="Filter projects by category"
-                data-reveal
-              >
-                {projectCategories.map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    role="tab"
-                    aria-selected={selectedCategory === cat}
-                    className={selectedCategory === cat ? "is-active" : ""}
-                    onClick={() => setSelectedCategory(cat)}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            <div
-              className="ak-project-grid"
-              aria-label="Selected web development projects"
-            >
-              {filteredProjects.map((project) => (
-                <article className="ak-project" key={project.name} data-reveal>
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    aria-label={`View ${project.name} web development case study`}
-                  >
-                    <div className="ak-project-image">
-                      <Image
-                        src={project.image}
-                        alt={project.imageAlt}
-                        fill
-                        sizes="(max-width: 700px) 83vw, (max-width: 1100px) 45vw, 33vw"
-                      />
-                      <span>{project.category}</span>
-                    </div>
-                    <div className="ak-project-body">
-                      <div className="ak-project-title">
-                        <h3>{project.name}</h3>
-                        <ArrowUpRight size={21} aria-hidden="true" />
-                      </div>
-                      <p>{project.summary}</p>
-                      <small>{project.role}</small>
-                    </div>
-                  </Link>
-                </article>
-              ))}
-            </div>
-            <p className="ak-swipe-hint">Swipe to explore the projects</p>
-            <div className="ak-index-link">
-              <Link className="ak-primary" href="/projects">
-                View all projects
-              </Link>
-            </div>
           </div>
         </section>
 

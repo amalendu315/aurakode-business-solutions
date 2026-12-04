@@ -17,7 +17,7 @@ import "./locations.css";
 export const metadata = buildMetadata({
   title: "Service Areas Across Siliguri, North Bengal, Sikkim & West Bengal",
   description:
-    "Based in Siliguri, AuraKode builds fast Next.js websites, custom business software, branding, and organic SEO for businesses in Darjeeling, Kalimpong, Gangtok, Kolkata, Jalpaiguri, and across West Bengal.",
+    "Explore AuraKode’s web design, software, branding, and SEO services in Siliguri, North Bengal, Sikkim, and across India.",
   path: "/locations",
 });
 

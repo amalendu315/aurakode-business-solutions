@@ -217,7 +217,7 @@ export interface StudioTourItem {
   title: string;
   subtitle: string;
   description: string;
-  image?: string; // Optional real photo in /public/ui-visuals/...
+  image?: { src: string; alt: string };
   specs: { label: string; value: string }[];
   bullets: string[];
 }
@@ -232,7 +232,10 @@ export const studioTourItems: StudioTourItem[] = [
     subtitle: "Siliguri Studio · Modern SSR & API Systems",
     description:
       "We write maintainable, type-safe code instead of stacking fragile page-builder plugins. Every website and custom web app is structured for fast mobile loading and effortless future expansion.",
-    image: "/ui-visuals/hero-architecture.jpg",
+    image: {
+      src: "/ui-visuals/hero-architecture.jpg",
+      alt: "Layered glass architectural forms with a curved blue light trail",
+    },
     specs: [
       { label: "Frontend", value: "Next.js 15 SSR" },
       { label: "Backend", value: "Node.js / .NET" },
@@ -254,7 +257,10 @@ export const studioTourItems: StudioTourItem[] = [
     subtitle: "Logo Systems · Copywriting · Mobile-First Layouts",
     description:
       "Design at AuraKode isn't decoration—it guides buyers cleanly toward WhatsApp, phone, or quote enquiries while making your brand stand out immediately from local competitors.",
-    image: "/ui-visuals/hero-identity.jpg",
+    image: {
+      src: "/ui-visuals/hero-identity.jpg",
+      alt: "Translucent blue panels arranged in intersecting geometric forms",
+    },
     specs: [
       { label: "Design Tool", value: "Figma Systems" },
       { label: "Visuals", value: "SVG & WebP/AVIF" },

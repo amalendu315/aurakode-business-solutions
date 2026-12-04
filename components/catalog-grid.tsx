@@ -6,6 +6,7 @@ type CatalogItem = {
   slug: string;
   name: string;
   image: string;
+  imageAlt: string;
   summary: string;
   category?: string;
   role?: string;
@@ -32,7 +33,7 @@ export function CatalogGrid({
             <div className={styles.image}>
               <Image
                 src={item.image}
-                alt=""
+                alt={item.imageAlt}
                 fill
                 sizes="(max-width: 640px) 94vw, (max-width: 1000px) 46vw, (max-width: 1420px) 32vw, 430px"
               />

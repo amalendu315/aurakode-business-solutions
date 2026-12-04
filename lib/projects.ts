@@ -31,7 +31,7 @@ export const projects: Project[] = [
     liveUrl: "https://conequiparts.com/",
     image: "/client-work/conequiparts-hero.webp",
     imageAlt:
-      "ConEquiparts B2B earthmoving spare parts catalog website built with Next.js",
+      "Earthmoving equipment loading rock in a quarry, from the ConEquiparts project",
     details: [
       {
         number: "01",
@@ -65,7 +65,7 @@ export const projects: Project[] = [
     liveUrl: "https://onlineparts.shop/",
     image: "/client-work/online-parts-hero.webp",
     imageAlt:
-      "Online Parts JCB backhoe loader spare parts discovery and enquiry website",
+      "Yellow backhoe loader on a construction site, from the Online Parts project",
     details: [
       {
         number: "01",
@@ -99,7 +99,7 @@ export const projects: Project[] = [
     liveUrl: "https://shiftstore.in/",
     image: "/client-work/shiftstore-interior.webp",
     imageAlt:
-      "Shift.Store custom home and lifestyle e-commerce website designed by AuraKode",
+      "Living room with a rattan sideboard, lounge chair, and indoor plants, from the Shift.Store project",
     details: [
       {
         number: "01",

@@ -1,7 +1,7 @@
 "use client";
 
 import { type MouseEvent, useEffect, useRef, useState } from "react";
-import { Activity, Layers, Radio, Zap } from "lucide-react";
+import { Layers, MapPin } from "lucide-react";
 
 type MapLayer = "all" | "signals" | "hubs" | "mesh";
 
@@ -402,7 +402,7 @@ export function HeroSiliguriMap3D() {
     <div
       className="ak-map-card"
       role="region"
-      aria-label="Interactive Siliguri and North Bengal 3D digital growth mesh"
+      aria-label="Interactive Siliguri and North Bengal service map"
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
     >
@@ -410,24 +410,25 @@ export function HeroSiliguriMap3D() {
         <div className="ak-stack-head">
           <span className="ak-stack-dot" aria-hidden="true" />
           <span className="ak-stack-eyebrow">
-            SILIGURI 3D HYPERLOCAL GROWTH MESH
+            SILIGURI SERVICE MAP
           </span>
         </div>
 
-        <div className="ak-stack-tabs" role="tablist" aria-label="Map layers">
+        <fieldset className="ak-stack-tabs">
+          <legend>Map layers</legend>
           {LAYER_TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={layer === tab.id}
-              className={layer === tab.id ? "is-active" : ""}
-              onClick={() => setLayer(tab.id)}
-            >
-              {tab.label}
-            </button>
+            <label key={tab.id}>
+              <input
+                type="radio"
+                name="service-map-layer"
+                value={tab.id}
+                checked={layer === tab.id}
+                onChange={() => setLayer(tab.id)}
+              />
+              <span>{tab.label}</span>
+            </label>
           ))}
-        </div>
+        </fieldset>
       </div>
 
       <div
@@ -436,13 +437,13 @@ export function HeroSiliguriMap3D() {
           transform: `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
         }}
       >
-        <canvas ref={canvasRef} className="ak-map-canvas" />
+        <canvas ref={canvasRef} className="ak-map-canvas" aria-hidden="true" />
 
-        {/* Interactive Floating Frosted Landmark Pills */}
         {LANDMARKS.map((lm) => (
           <button
             key={lm.id}
             type="button"
+            aria-pressed={selectedId === lm.id}
             className={`ak-map-pin ${selectedId === lm.id ? "is-selected" : ""}`}
             style={{ left: `${lm.x * 100}%`, top: `${lm.y * 100}%` }}
             onClick={() => setSelectedId(lm.id)}
@@ -453,24 +454,15 @@ export function HeroSiliguriMap3D() {
           </button>
         ))}
 
-        {/* High-Contrast Obsidian Telemetry HUD inside Map */}
         <div className="ak-map-hud">
-          <div className="ak-map-hud-row">
+          <div className="ak-map-hud-row" aria-live="polite" aria-atomic="true">
             <span>
-              <Radio size={12} aria-hidden="true" /> {activeLandmark.name}
+              <MapPin size={12} aria-hidden="true" /> {activeLandmark.name}
             </span>
             <em>{activeLandmark.sub}</em>
           </div>
           <div className="ak-map-hud-meta">
-            <span>
-              <Zap size={12} aria-hidden="true" /> LCP: 0.9s Edge
-            </span>
-            <span>
-              <Activity size={12} aria-hidden="true" /> Organic Signals Live
-            </span>
-            <span>
-              <Layers size={12} aria-hidden="true" /> 5 North Bengal Nodes
-            </span>
+            <span><Layers size={12} aria-hidden="true" /> Illustrative service map</span>
           </div>
         </div>
       </div>

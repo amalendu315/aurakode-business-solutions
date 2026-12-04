@@ -7,9 +7,9 @@ import { homeQuestions } from "@/lib/home-faqs";
 import "./compact.css";
 
 export const metadata = buildMetadata({
-  title: "Website Design, Business Systems & SEO Agency in Siliguri",
+  title: "Web Design Company in Siliguri | AuraKode",
   description:
-    "AuraKode builds fast Next.js websites, e-commerce catalogs, custom business systems, brand identity, and organic SEO for businesses in Siliguri, North Bengal, and across India.",
+    "AuraKode is a web design company in Siliguri. We build business websites, online stores, and custom software, with organic SEO across India.",
   path: "/",
 });
 

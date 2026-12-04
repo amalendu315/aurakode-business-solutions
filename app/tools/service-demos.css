@@ -24,10 +24,10 @@
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  border: 1px solid #dce8eb;
+  border: 1px solid light-dark(#dce8eb, #425d74);
   border-radius: 10px;
-  background: #fff;
-  color: #1d495e;
+  background: light-dark(#fff, #213449);
+  color: light-dark(#1d495e, #8ee6ed);
   font-size: 0.84rem;
   font-weight: 750;
 }
@@ -42,10 +42,10 @@
   display: grid;
   gap: 14px;
   padding: clamp(12px, 3vw, 25px);
-  border: 1px solid #ccdee4;
+  border: 1px solid light-dark(#ccdee4, #425d74);
   border-radius: 18px;
-  background: #f4f8fa;
-  color: #163141;
+  background: light-dark(#f4f8fa, #213449);
+  color: light-dark(#163141, #edf8ff);
 }
 
 .demo-options {
@@ -70,10 +70,10 @@
   align-items: center;
   gap: 6px;
   padding: 5px 10px;
-  border: 1px solid #c3d9df;
+  border: 1px solid light-dark(#c3d9df, #425d74);
   border-radius: 8px;
-  background: #fff;
-  color: #234553;
+  background: light-dark(#fff, #213449);
+  color: light-dark(#234553, #bdcfdd);
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
@@ -81,8 +81,8 @@
 
 .demo-options label:has(input:checked) {
   border-color: #32807a;
-  background: #d7f4e8;
-  color: #123d38;
+  background: light-dark(#d7f4e8, #1a2d41);
+  color: light-dark(#123d38, #edf8ff);
 }
 
 .demo-options input { margin: 0; accent-color: #19665e; }
@@ -111,7 +111,7 @@
 
 .demo-feedback {
   margin: 0;
-  color: #385866;
+  color: light-dark(#385866, #bdcfdd);
   font-size: 0.85rem;
   line-height: 1.5;
 }
@@ -328,8 +328,8 @@
   margin: 0;
   padding: 10px 13px;
   border-radius: 9px;
-  background: #e1f5f0;
-  color: #214752;
+  background: light-dark(#e1f5f0, #1a2d41);
+  color: light-dark(#214752, #bdcfdd);
   font-size: .85rem;
   line-height: 1.5;
 }
@@ -344,20 +344,20 @@
   gap: 10px 24px;
   margin-top: 18px;
   padding: 16px;
-  border: 1px solid #c3dde5;
+  border: 1px solid light-dark(#c3dde5, #425d74);
   border-radius: 16px;
-  background: #f8fcff;
+  background: light-dark(#f8fcff, #213449);
 }
 
 .demo-next h2 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 800; }
-.demo-next p { margin: 0; color: #385866; font-size: .9rem; line-height: 1.5; }
+.demo-next p { margin: 0; color: light-dark(#385866, #bdcfdd); font-size: .9rem; line-height: 1.5; }
 .demo-next > div:last-child { display: flex; flex-wrap: wrap; gap: 0 12px; }
 .demo-next a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  color: #12596b;
+  color: light-dark(#12596b, #8ee6ed);
   font-size: .85rem;
   font-weight: 750;
   text-decoration: underline;

@@ -1,4 +1,5 @@
 import { additionalGuides } from "./guides-additional";
+import { b2bCataloguePath } from "./service-pages";
 
 export type Guide = {
   slug: string;
@@ -70,7 +71,7 @@ const originalGuides: Guide[] = [
     metaTitle:
       "How to Rank on Google Without Ads in Siliguri & India | AuraKode",
     description:
-      "A step-by-step organic SEO playbook for local businesses in Siliguri, North Bengal, and West Bengal to earn top Google rankings and free leads without paying per click.",
+      "Learn how Siliguri businesses can improve organic Google visibility with stronger service pages, technical SEO, and local search.",
     eyebrow: "ORGANIC SEO PLAYBOOK",
     readTime: "7 min read",
     date: "1 December 2026",
@@ -113,7 +114,7 @@ const originalGuides: Guide[] = [
     metaTitle:
       "Next.js vs WordPress for Business Websites: Speed & SEO | AuraKode",
     description:
-      "Compare Next.js and WordPress for business websites in India. Learn why modern companies choose Next.js for lightning-fast mobile speeds, bulletproof security, and superior SEO.",
+      "Compare Next.js and WordPress for an Indian business website, including performance, editing, maintenance, and SEO trade-offs.",
     eyebrow: "TECHNICAL ARCHITECTURE",
     readTime: "8 min read",
     date: "1 December 2026",
@@ -199,7 +200,7 @@ const originalGuides: Guide[] = [
     metaTitle:
       "Google Business Profile Optimization Checklist (North Bengal) | AuraKode",
     description:
-      "A complete local SEO checklist to optimize your Google Business Profile and Google Maps rankings in Siliguri, Darjeeling, Jalpaiguri, and surrounding areas.",
+      "Use this local SEO checklist to improve your Google Business Profile in Siliguri, Darjeeling, Jalpaiguri, and North Bengal.",
     eyebrow: "LOCAL SEO GUIDE",
     readTime: "5 min read",
     date: "1 December 2026",
@@ -242,7 +243,7 @@ const originalGuides: Guide[] = [
     metaTitle:
       "B2B Spare Parts Catalog Website Development in India | AuraKode",
     description:
-      "Learn how industrial suppliers, earthmoving spare parts dealers, and hardware distributors in India build searchable B2B product catalogs that generate qualified sales leads.",
+      "Learn how Indian parts dealers and industrial suppliers can build a searchable B2B catalogue with part numbers and product-specific enquiries.",
     eyebrow: "B2B E-COMMERCE",
     readTime: "7 min read",
     date: "1 December 2026",
@@ -270,8 +271,8 @@ const originalGuides: Guide[] = [
     ctaTitle: "Looking to digitize your industrial product catalog?",
     ctaDescription:
       "Let's engineer a fast, searchable B2B website and admin system tailored to your inventory.",
-    ctaHref: "/services/custom-software-west-bengal",
-    ctaLabel: "Explore custom B2B software",
+    ctaHref: b2bCataloguePath,
+    ctaLabel: "Explore B2B catalogue development",
   },
 ];
 

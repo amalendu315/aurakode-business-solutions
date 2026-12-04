@@ -1,6 +1,6 @@
 .page {
-  background: linear-gradient(155deg, #f3f8fb, #e8f2f8);
-  color: #0b2135;
+  background: linear-gradient(155deg, light-dark(#f3f8fb, #213449), light-dark(#e8f2f8, #1a2d41));
+  color: light-dark(#0b2135, #edf8ff);
 }
 
 .catalog {
@@ -28,15 +28,15 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border: 1px solid #fff;
+  border: 1px solid var(--site-panel-edge);
   border-radius: 22px;
-  background: linear-gradient(145deg, #fff, #ecf6fb);
-  box-shadow: 0 14px 34px #143c5c14;
+  background: var(--site-panel);
+  box-shadow: var(--site-panel-shadow);
 }
 
 .card:hover {
   border-color: #83c4d2;
-  box-shadow: 0 18px 38px #143c5c24;
+  box-shadow: var(--site-panel-hover-shadow);
 }
 
 .card:focus-visible {
@@ -70,26 +70,26 @@
 
 .cardCopy p {
   margin: 0 0 16px;
-  color: #3f5d70;
+  color: light-dark(#3f5d70, #bdcfdd);
   line-height: 1.6;
 }
 
 .category {
   margin-bottom: 8px;
-  color: #126486;
+  color: light-dark(#126486, #8ee6ed);
   font-size: 0.8rem;
   font-weight: 750;
 }
 
 .credit {
   margin-bottom: 16px;
-  color: #3f5d70;
+  color: light-dark(#3f5d70, #bdcfdd);
   font-size: 0.85rem;
 }
 
 .cardLink {
   margin-top: auto;
-  color: #126486;
+  color: light-dark(#126486, #8ee6ed);
   font-size: 0.9rem;
   font-weight: 750;
   text-decoration: underline;

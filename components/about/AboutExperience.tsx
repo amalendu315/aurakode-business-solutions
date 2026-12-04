@@ -532,8 +532,8 @@ export function AboutExperience() {
               <div className="ab-tour-visual">
                 {currentTour.image ? (
                   <Image
-                    src={currentTour.image}
-                    alt={currentTour.title}
+                    src={currentTour.image.src}
+                    alt={currentTour.image.alt}
                     fill
                     sizes="(max-width: 1000px) 100vw, 60vw"
                   />

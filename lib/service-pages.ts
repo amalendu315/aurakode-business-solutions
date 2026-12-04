@@ -18,21 +18,24 @@ export type ServicePage = {
   whatsapp: string;
 };
 
+export const b2bCatalogueSlug = "b2b-product-catalogue-development";
+export const b2bCataloguePath = `/services/${b2bCatalogueSlug}`;
+
 export const servicePages: ServicePage[] = [
   {
     slug: "website-design-siliguri",
     name: "Website design & development",
     summary: "Build or redesign a fast business website that explains what you offer and makes it easy for customers to enquire.",
-    title: "Website design & custom business systems in Siliguri.",
-    metaTitle: "Website Design & Development Company in Siliguri | AuraKode",
+    title: "Website design and development in Siliguri.",
+    metaTitle: "Web Development Company in Siliguri | AuraKode",
     description:
-      "Siliguri web design and Next.js development studio building fast business websites, e-commerce stores, B2B catalogs, and custom software for clients across North Bengal and India.",
+      "AuraKode is a website development company in Siliguri building fast business sites, online stores, and B2B catalogues across India.",
     eyebrow: "WEBSITE DESIGN & DEVELOPMENT",
     intro:
-      "A business website should load fast on mobile, rank cleanly on Google, and turn visitors into WhatsApp or form enquiries. AuraKode engineers custom Next.js websites, e-commerce storefronts, and internal business systems for companies in Siliguri, North Bengal, and across India.",
+      "AuraKode is a website design company in Siliguri. We build mobile-friendly Next.js websites, online stores, and business tools for companies in Siliguri, North Bengal, and across India. Each site gives buyers a clear way to get in touch or enquire.",
     image: "/ui-visuals/digital-systems.jpg",
     imageAlt:
-      "Responsive business website and custom web application designed by AuraKode in Siliguri",
+      "Illustration of a desktop analytics dashboard connected to a phone and stacked software layers",
     problems: [
       "Your current website looks outdated, loads slowly on mobile, or fails to show up on Google in Siliguri.",
       "Visitors land on your site but leave without understanding your services, pricing context, or how to enquire.",
@@ -101,13 +104,13 @@ export const servicePages: ServicePage[] = [
     title: "Brand identity & logo design agency in Siliguri.",
     metaTitle: "Branding & Logo Design Agency in Siliguri | AuraKode",
     description:
-      "Siliguri branding agency helping startups and established businesses across North Bengal and India build distinctive logos, visual identity systems, and brand guidelines.",
+      "AuraKode creates logos, visual identities, and brand guidelines for startups and businesses in Siliguri and across India.",
     eyebrow: "BRAND STRATEGY & IDENTITY",
     intro:
       "When your logo, website, packaging, and social media look disconnected, customers hesitate to trust your business. AuraKode builds cohesive brand positioning, visual identities, and usable design systems for ambitious brands in Siliguri and across India.",
     image: "/ui-visuals/identity-worktable.jpg",
     imageAlt:
-      "Brand identity guidelines, typography, and visual design system crafted by AuraKode in Siliguri",
+      "Typography samples, paper stocks, and embossed stationery on a design worktable",
     problems: [
       "Your business has outgrown its early logo and looks less established than competitors charging higher prices.",
       "Your website, Instagram feed, brochures, and sales decks all use inconsistent colors, fonts, and messaging.",
@@ -172,13 +175,13 @@ export const servicePages: ServicePage[] = [
     title: "Technical & local SEO services in Siliguri — rank without ads.",
     metaTitle: "SEO Services & Google Ranking Agency in Siliguri | AuraKode",
     description:
-      "Organic SEO and Google Business Profile optimization in Siliguri, North Bengal, and India. Fix technical SEO, target buyer keywords, and rank on Google without relying on paid ads.",
+      "Build the organic side of your digital marketing in Siliguri with technical SEO, clearer service pages, and Google Business Profile support.",
     eyebrow: "SEARCH VISIBILITY & ORGANIC SEO",
     intro:
       "Paid ads stop the moment your budget pauses. AuraKode helps businesses in Siliguri, Darjeeling, Kalimpong, Gangtok, and across India earn lasting organic Google rankings through technical SEO, search-intent service pages, and local Google Business Profile optimization.",
     image: "/ui-visuals/growth-path.jpg",
     imageAlt:
-      "Technical SEO and organic Google ranking strategy for businesses in Siliguri and India",
+      "Glowing points connected along a winding path, illustrating organic search growth",
     problems: [
       "Your website only ranks when someone searches your exact brand name—and is invisible for actual service keywords.",
       "Technical issues like duplicate URLs, missing canonicals, slow mobile speeds, or weak schema hold your pages back.",
@@ -248,13 +251,13 @@ export const servicePages: ServicePage[] = [
     title: "Custom e-commerce website development in Siliguri.",
     metaTitle: "E-Commerce Website Development Company in Siliguri | AuraKode",
     description:
-      "Custom Next.js e-commerce websites in Siliguri and West Bengal with UPI/Razorpay checkout, product filters, order tracking, and merchant dashboards—built to sell across India.",
+      "Get a custom e-commerce website in Siliguri with UPI checkout, product filters, order tracking, and a dashboard to manage your store.",
     eyebrow: "E-COMMERCE DEVELOPMENT",
     intro:
       "Slow, plugin-heavy online stores lose Indian mobile shoppers before checkout. AuraKode builds fast, custom e-commerce storefronts and B2B online catalogs for retailers, wholesalers, tea brands, and D2C businesses in Siliguri, West Bengal, and across India.",
     image: "/client-work/shiftstore-interior.webp",
     imageAlt:
-      "Custom e-commerce storefront and shopping experience built by AuraKode in Siliguri",
+      "Living room with a rattan sideboard, lounge chair, and indoor plants, from Shift.Store",
     problems: [
       "Your products are stuck on Instagram DMs or WhatsApp broadcasts with no searchable catalog or checkout.",
       "Existing Shopify or WooCommerce themes feel slow on 4G mobile networks and eat into margins with monthly app fees.",
@@ -324,13 +327,13 @@ export const servicePages: ServicePage[] = [
     metaTitle:
       "Custom Software & Web App Development in Siliguri, West Bengal | AuraKode",
     description:
-      "Full-stack custom software, B2B product catalogs, billing/cashbook systems, internal dashboards, and workflow automation built by AuraKode in Siliguri for SMEs across West Bengal and India.",
+      "AuraKode builds custom software, B2B catalogues, inventory trackers, and internal dashboards for businesses in West Bengal and across India.",
     eyebrow: "CUSTOM BUSINESS SOFTWARE",
     intro:
       "Off-the-shelf software forces your team to bend around rigid menus—or fall back to messy Excel sheets. AuraKode designs and engineers tailored web applications, B2B portals, and internal business systems built around how your company actually operates.",
     image: "/client-work/conequiparts-hero.webp",
     imageAlt:
-      "Custom B2B web application and business management platform engineered by AuraKode",
+      "Earthmoving machinery loading rock in a quarry, from the ConEquiparts case study",
     problems: [
       "Your team still tracks orders, enquiries, stock, or daily cashbooks across disconnected Excel files and WhatsApp chats.",
       "Off-the-shelf SaaS tools charge per user every month while missing the exact reports or workflows your business needs.",
@@ -395,13 +398,13 @@ export const servicePages: ServicePage[] = [
     metaTitle:
       "Hotel & Homestay Website Design in Darjeeling, Kalimpong & Sikkim | AuraKode",
     description:
-      "Commission-free direct booking websites for hotels, resorts, homestays, and travel agencies in Darjeeling, Kalimpong, Gangtok, Sikkim, and Dooars—fast on hill 4G networks.",
+      "AuraKode builds direct-booking websites for hotels, homestays, resorts, and travel businesses in Darjeeling, Kalimpong, and Sikkim.",
     eyebrow: "HOSPITALITY & TRAVEL WEBSITES",
     intro:
       "Paying 15% to 25% commission to OTAs on every repeat or Google-found guest eats straight into your room margins. AuraKode builds fast, mobile-first hotel, homestay, and tour operator websites engineered to convert travellers into direct WhatsApp and online bookings.",
     image: "/ui-visuals/hero-architecture.jpg",
     imageAlt:
-      "Direct booking hotel and homestay website design for Darjeeling, Kalimpong, and Sikkim properties",
+      "Translucent architectural forms with a curved blue light trail",
     problems: [
       "You rely entirely on MakeMyTrip, Agoda, or Airbnb and lose heavy commissions even when guests search your property name directly on Google.",
       "Your current website loads heavy unoptimized photos that stall on 4G connections along NH-10, Bagdogra Airport, or hill routes.",
@@ -459,6 +462,47 @@ export const servicePages: ServicePage[] = [
     ],
     whatsapp:
       "Hi AuraKode, I would like to discuss a direct booking website for my hotel, homestay, or travel business.",
+  },
+  {
+    slug: b2bCatalogueSlug,
+    name: "B2B product catalogue development",
+    summary: "Turn product sheets and PDF catalogues into a searchable website that captures item-specific quote requests.",
+    title: "B2B product catalogue website development in India",
+    metaTitle: "B2B Product Catalogue Website Development in India",
+    description: "Get a searchable B2B catalogue website with product specs and quote requests for manufacturers and distributors across India.",
+    eyebrow: "B2B CATALOGUE DEVELOPMENT",
+    intro: "Give buyers a website where they can find the right product, check its specs, and request a quote. Built for manufacturers, distributors, and spare-parts suppliers across India.",
+    image: "/ui-visuals/b2b-catalogue-glass.webp",
+    imageAlt: "3D illustration of industrial components displayed on translucent product cards",
+    problems: [
+      "Buyers have to call to check a part number, specification, or compatible model.",
+      "Different versions of the same PDF or spreadsheet are still in circulation.",
+      "Quote requests arrive without enough detail for your sales team to respond.",
+    ],
+    approach: [
+      { title: "Map your product data", copy: "Review a sample of your catalogue and decide which fields, categories, and identifiers buyers need." },
+      { title: "Build and test the buyer flow", copy: "Check how buyers find a part, verify its details, and submit an enquiry on desktop and mobile." },
+      { title: "Import, launch, and hand over", copy: "Import the agreed catalogue, check enquiry delivery, and show your team how to update listings." },
+    ],
+    deliverables: [
+      "Find products by part number, name, model, or category, with filters based on your product data.",
+      "Give each product a dedicated page for specifications, images, and optional datasheets.",
+      "Carry the selected product and part number into the quote form so sales can respond with context.",
+      "Manage catalogue updates from an admin panel, with public product pages structured for search engines.",
+    ],
+    result: "Start with a product sheet, PDF catalogue, or existing website. We’ll agree on the import scope and show you how buyers will search and enquire before launch.",
+    proof: {
+      title: "ConEquiparts",
+      copy: "A searchable earthmoving spare-parts catalogue with dedicated part pages, product-specific enquiries, and an admin panel for sales follow-up.",
+      href: "/projects/conequiparts",
+    },
+    faqs: [
+      { question: "Can you import our existing catalogue?", answer: "Yes. We review a sample Excel or CSV file to check the fields and data quality. If your source is a PDF or printed catalogue, we scope any extraction, cleanup, and image matching separately." },
+      { question: "Can customers request quotes without seeing prices?", answer: "Yes. Public pages can show specifications and a quote request without listing prices. The enquiry can carry the selected part number, requested quantity, and buyer details." },
+      { question: "What affects the cost of a B2B catalogue website?", answer: "The main factors are product count, the quality of the source data, search and filter requirements, and whether you need dealer access or integrations. We use a sample of your catalogue to prepare a written scope and quote." },
+      { question: "Can you build this for a business outside West Bengal?", answer: "Yes. AuraKode is based in Siliguri and works remotely with businesses across India. We can review sample data, walk through the site, and hand it over via video calls." },
+    ],
+    whatsapp: "Hi AuraKode, I’d like a quote for a B2B product catalogue website for my business.",
   },
 ];
 

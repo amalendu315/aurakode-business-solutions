@@ -6,25 +6,25 @@
 }
 
 .card {
-  --accent: #18576c;
-  --icon-bg: #d9eef7;
-  --wash: #eff8fc;
+  --accent: light-dark(#18576c, #8ee6ed);
+  --icon-bg: light-dark(#d9eef7, #2a3955);
+  --wash: light-dark(#eff8fc, #213449);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   min-height: 78px;
   padding: 12px 16px;
-  border: 1px solid #c3dce2;
+  border: 1px solid light-dark(#c3dce2, #425d74);
   border-radius: 16px;
-  background: linear-gradient(110deg, #fff 30%, var(--wash));
-  color: #142e3f;
+  background: linear-gradient(110deg, light-dark(#fff, #213449) 30%, var(--wash));
+  color: light-dark(#142e3f, #edf8ff);
 }
 
 .demo {
-  --accent: #1b6257;
-  --icon-bg: #d9f2e8;
-  --wash: #edf9f3;
+  --accent: light-dark(#1b6257, #8ee6ed);
+  --icon-bg: light-dark(#d9f2e8, #1a2d41);
+  --wash: light-dark(#edf9f3, #213449);
 }
 
 .card:hover {
@@ -55,7 +55,7 @@
 }
 
 .copy > span {
-  color: #405f70;
+  color: light-dark(#405f70, #bdcfdd);
   font-size: 0.82rem;
   line-height: 1.45;
 }

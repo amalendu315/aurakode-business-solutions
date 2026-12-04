@@ -5,7 +5,7 @@ import { buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Terms & Conditions",
   description:
-    "Terms for using aurakode.in and enquiring about website design, branding, custom business systems, and SEO services from AuraKode Business Solutions in Siliguri.",
+    "Read the terms for using AuraKode’s website and making enquiries about its web design, software, branding, and SEO services.",
   path: "/terms-and-conditions",
 });
 

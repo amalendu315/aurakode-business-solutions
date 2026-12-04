@@ -17,7 +17,7 @@ import "./guides.css";
 export const metadata = buildMetadata({
   title: "Siliguri Web Design & SEO Guides | AuraKode",
   description:
-    "Practical buyer guides on website design costs, ranking on Google without ads, Next.js vs WordPress, homestay direct bookings, and B2B catalog websites by AuraKode.",
+    "Read AuraKode’s practical guides to website costs, organic SEO, direct bookings, e-commerce, and B2B catalogue websites.",
   path: "/guides",
 });
 

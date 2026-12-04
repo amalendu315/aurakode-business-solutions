@@ -5,7 +5,7 @@ import "./about.css";
 export const metadata = buildMetadata({
   title: "About Our Web Design, Branding & SEO Team in Siliguri",
   description:
-    "Meet AuraKode Business Solutions in Siliguri, West Bengal. Our team builds fast Next.js websites, custom business software, brand identity, and organic SEO across North Bengal and India.",
+    "Meet AuraKode, a website design company in Siliguri building websites, custom software, and brand identities for businesses across India.",
   path: "/about",
 });
 

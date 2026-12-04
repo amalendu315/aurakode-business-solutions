@@ -49,7 +49,7 @@ export const flagshipServices = [
     summary:
       "Fast Next.js websites and UPI/Razorpay online stores engineered to convert local searches into enquiries.",
     bullets: [
-      "Sub-second load times & mobile-first layouts",
+      "Mobile-first layouts and page speed testing",
       "Custom catalog filters & direct WhatsApp leads",
       "Clean code—no heavy WordPress plugin bloat",
     ],
@@ -132,7 +132,7 @@ export const growthPillars = [
     tag: "02 · SPEED & TRUST",
     title: "Outperform Slow Templates",
     summary:
-      "Most local agency sites lag on 4G mobile data. Our Next.js builds open instantly, cutting bounce rates immediately.",
+      "We keep pages lean and test how they load on slower mobile connections.",
   },
   {
     tag: "03 · DIRECT LEADS",

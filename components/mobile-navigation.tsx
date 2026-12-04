@@ -8,6 +8,7 @@ import {
   Layers3, MapPin, MessageCircle, Users, X,
 } from "lucide-react";
 import { whatsappUrl } from "@/lib/whatsapp";
+import { currentNavItem } from "@/lib/navigation";
 
 const tabs = [
   { href: "/", label: "Home", icon: House },
@@ -25,6 +26,7 @@ const moreLinks = [
 
 export function MobileNavigation({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const activeMore = moreLinks.some(({ href }) => currentNavItem(pathname, href));
   const sheet = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -41,19 +43,13 @@ export function MobileNavigation({ children }: { children: ReactNode }) {
   return (
     <>
       <nav className="phone-dock" aria-label="Mobile navigation">
-        {tabs.map(({ href, label, icon: Icon }) => {
-          const active = pathname === href || pathname.startsWith(`${href}/`);
-
-          return (
-            <Link key={href} href={href} aria-current={active ? (pathname === href ? "page" : "location") : undefined}>
-              <span><Icon aria-hidden="true" size={21} strokeWidth={2} /></span>
-              {label}
-            </Link>
-          );
-        })}
-        <button type="button" aria-haspopup="dialog" aria-controls="phone-more" onClick={() => sheet.current?.showModal()}>
+        {tabs.map(({ href, label, icon: Icon }) => (
+          <Link key={href} href={href} aria-label={label} data-tooltip={label} aria-current={currentNavItem(pathname, href)}>
+            <span><Icon aria-hidden="true" size={21} strokeWidth={2} /></span>
+          </Link>
+        ))}
+        <button type="button" aria-label="More" data-tooltip="More" data-current={activeMore || undefined} aria-haspopup="dialog" aria-controls="phone-more" onClick={() => sheet.current?.showModal()}>
           <span><Ellipsis aria-hidden="true" size={21} strokeWidth={2} /></span>
-          More
         </button>
       </nav>
       <dialog
@@ -74,7 +70,7 @@ export function MobileNavigation({ children }: { children: ReactNode }) {
           </header>
           <nav aria-label="More AuraKode pages">
             {moreLinks.map(({ href, label, icon: Icon }) => (
-              <Link key={href} href={href} onNavigate={() => sheet.current?.close()}>
+              <Link key={href} href={href} aria-current={currentNavItem(pathname, href)} onNavigate={() => sheet.current?.close()}>
                 <Icon size={20} aria-hidden="true" /> {label} <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             ))}

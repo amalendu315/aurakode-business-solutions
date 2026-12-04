@@ -246,9 +246,8 @@ export function GrowthEstimator() {
         </svg>
 
         <p className="ak-chart-note">
-          Illustrative organic model based on fast technical SEO foundations and{" "}
-          {industry.conversionRate}% average enquiry conversion—no mandatory ad
-          spend.
+          This scenario assumes a {industry.conversionRate}% enquiry conversion
+          rate for this business type. Actual traffic and enquiries vary.
         </p>
       </div>
     </div>

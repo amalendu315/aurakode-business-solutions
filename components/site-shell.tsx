@@ -4,8 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin, Menu, MessageCircle, Phone, Share2, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ArrowUpRight, Mail, MapPin, Menu, MessageCircle, Moon, Phone, Sun, X } from "lucide-react";
 import type { SocialLink } from "@/lib/social-links";
+import { currentNavItem } from "@/lib/navigation";
+import { themeStorageKey } from "@/lib/site-theme";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 const navigation = [
@@ -18,7 +21,21 @@ const navigation = [
   { label: "Contact", href: "/contact" },
 ];
 
+function toggleTheme() {
+  const { dataset } = document.documentElement;
+  const isDark = dataset.theme ? dataset.theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const theme = isDark ? "light" : "dark";
+  dataset.theme = theme;
+
+  try {
+    localStorage.setItem(themeStorageKey, theme);
+  } catch {
+    // The current tab can still switch modes when storage is unavailable.
+  }
+}
+
 export function SiteHeader() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
@@ -73,13 +90,14 @@ export function SiteHeader() {
             href="/"
             onClick={() => setMenuOpen(false)}
             aria-label="AuraKode home"
+            aria-current={currentNavItem(pathname, "/")}
           >
             <Image
               src="/brand/aurakode-lockup.svg"
               alt="AuraKode Business Solutions"
               width={190}
               height={45}
-              priority
+              loading="eager"
             />
           </Link>
           <Link className="site-phone-contact" href="/contact">
@@ -87,7 +105,7 @@ export function SiteHeader() {
           </Link>
           <nav className="site-desktop-nav" aria-label="Main navigation">
             {navigation.map((item) => (
-              <Link key={item.href} href={item.href}>
+              <Link key={item.href} href={item.href} aria-current={currentNavItem(pathname, item.href)}>
                 {item.label}
               </Link>
             ))}
@@ -95,6 +113,10 @@ export function SiteHeader() {
           <Link className="site-header-cta" href="/contact">
             Start a project
           </Link>
+          <button type="button" className="site-theme-toggle" aria-label="Switch colour theme" data-tooltip="Switch theme" onClick={toggleTheme}>
+            <Moon className="site-theme-moon" size={19} aria-hidden="true" />
+            <Sun className="site-theme-sun" size={19} aria-hidden="true" />
+          </button>
           <button
             className="site-menu-button"
             type="button"
@@ -121,15 +143,16 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={currentNavItem(pathname, item.href)}
                 onClick={() => setMenuOpen(false)}
               >
                 {item.label}
               </Link>
             ))}
-            <Link href="/privacy-policy" onClick={() => setMenuOpen(false)}>
+            <Link href="/privacy-policy" aria-current={currentNavItem(pathname, "/privacy-policy")} onClick={() => setMenuOpen(false)}>
               Privacy policy
             </Link>
-            <Link href="/terms-and-conditions" onClick={() => setMenuOpen(false)}>
+            <Link href="/terms-and-conditions" aria-current={currentNavItem(pathname, "/terms-and-conditions")} onClick={() => setMenuOpen(false)}>
               Terms &amp; conditions
             </Link>
           </nav>
@@ -143,32 +166,29 @@ export function SiteSideDock({ children }: { children: ReactNode }) {
   return (
     <aside className="site-side-dock" aria-label="Quick actions">
       {children}
-      <a className="site-dock-secondary" href="tel:+916378281761" aria-label="Call AuraKode">
+      <a href="tel:+916378281761" aria-label="Call AuraKode" data-tooltip="Call">
         <Phone size={17} aria-hidden="true" />
-        <span>Call</span>
       </a>
       <a
         href={whatsappUrl()}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
+        data-tooltip="WhatsApp"
       >
         <MessageCircle size={17} aria-hidden="true" />
-        <span>WhatsApp</span>
       </a>
-      <a className="site-dock-secondary" href="mailto:admin@aurakode.in" aria-label="Email AuraKode">
+      <a href="mailto:admin@aurakode.in" aria-label="Email AuraKode" data-tooltip="Email">
         <Mail size={17} aria-hidden="true" />
-        <span>Email</span>
       </a>
-      <Link className="site-dock-secondary" href="/locations" aria-label="Service areas">
+      <Link href="/locations" aria-label="Service areas" data-tooltip="Service areas">
         <MapPin size={17} aria-hidden="true" />
-        <span>Map</span>
       </Link>
     </aside>
   );
 }
 
-function SocialIcons({ profiles }: { profiles: SocialLink[] }) {
+function SocialIcons({ profiles, dock = false }: { profiles: SocialLink[]; dock?: boolean }) {
   return profiles.map(({ label, href, icon }) => {
     const graphic = (
       <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -177,7 +197,7 @@ function SocialIcons({ profiles }: { profiles: SocialLink[] }) {
     );
 
     return href ? (
-      <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`AuraKode on ${label}`} title={label}>
+      <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`AuraKode on ${label}`} data-tooltip={dock ? label : undefined}>
         {graphic}
       </a>
     ) : (
@@ -190,19 +210,9 @@ function SocialIcons({ profiles }: { profiles: SocialLink[] }) {
 
 export function SiteSocialDock({ profiles }: { profiles: SocialLink[] }) {
   return (
-    <aside className="site-social-dock" aria-label="AuraKode social links">
-      <nav className="site-social-dock-desktop" aria-label="Social profiles">
-        <SocialIcons profiles={profiles} />
-      </nav>
-      <details className="site-social-dock-mobile">
-        <summary aria-label="Social profiles" title="Social profiles">
-          <Share2 size={19} aria-hidden="true" />
-        </summary>
-        <nav aria-label="Social links">
-          <SocialIcons profiles={profiles} />
-        </nav>
-      </details>
-    </aside>
+    <nav className="site-social-dock" aria-label="AuraKode social links">
+      <SocialIcons profiles={profiles} dock />
+    </nav>
   );
 }
 

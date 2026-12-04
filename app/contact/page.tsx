@@ -7,7 +7,7 @@ import { buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Contact Web Design, Branding & SEO Agency in Siliguri",
   description:
-    "Contact AuraKode Business Solutions in Siliguri via WhatsApp, phone, or email for website design, e-commerce development, custom business software, branding, and organic SEO across North Bengal and India.",
+    "Contact AuraKode in Siliguri for a website, online store, custom software, branding, or SEO project. Reach us by WhatsApp, phone, or email.",
   path: "/contact",
 });
 

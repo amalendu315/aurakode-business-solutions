@@ -95,6 +95,7 @@ export function SiteGuide({
         aria-label="Open the AuraKode site guide"
         aria-haspopup="dialog"
         aria-controls={id}
+        data-tooltip="Site guide"
         onClick={() => {
           dialog.current?.showModal();
           reply.current?.focus({ preventScroll: true });

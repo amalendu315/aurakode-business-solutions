@@ -8,11 +8,11 @@
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 20px;
   padding: clamp(16px, 3vw, 36px);
-  border: 1px solid #bbdbdf;
+  border: 1px solid light-dark(#bbdbdf, #425d74);
   border-radius: 28px;
   background:
-    radial-gradient(ellipse at 0 0, #dbf8f3, transparent 58%),
-    #f7fcff;
+    radial-gradient(ellipse at 0 0, light-dark(#dbf8f3, #1a2d41), transparent 58%),
+    light-dark(#f7fcff, #213449);
   box-shadow: 0 14px 32px #153d5210;
 }
 
@@ -25,7 +25,7 @@
 }
 
 .finder-input h2 { font-size: clamp(1.65rem, 3vw, 2.55rem); }
-.finder-input p { margin-bottom: 17px; color: #416075; font-size: .9rem; line-height: 1.55; }
+.finder-input p { margin-bottom: 17px; color: light-dark(#416075, #bdcfdd); font-size: .9rem; line-height: 1.55; }
 
 .finder-goals {
   display: grid;
@@ -40,10 +40,10 @@
   gap: 9px;
   min-height: 64px;
   padding: 8px;
-  border: 1px solid #c8dee5;
+  border: 1px solid light-dark(#c8dee5, #425d74);
   border-radius: 12px;
-  background: #fff;
-  color: #173850;
+  background: light-dark(#fff, #213449);
+  color: light-dark(#173850, #edf8ff);
   text-align: left;
   font-size: .85rem;
   font-weight: 750;
@@ -56,12 +56,12 @@
   height: 36px;
   place-items: center;
   border-radius: 10px;
-  background: #e6f4fa;
-  color: #175873;
+  background: light-dark(#e6f4fa, #1a2d41);
+  color: light-dark(#175873, #8ee6ed);
 }
 
 .finder-goals button:hover { border-color: #2c7c81; }
-.finder-goals button[aria-pressed="true"] { border-color: #287b73; background: #d8f7ee; }
+.finder-goals button[aria-pressed="true"] { border-color: #287b73; background: light-dark(#d8f7ee, #1a2d41); }
 .finder-goals button[aria-pressed="true"] > span { background: #b7eee1; color: #164b50; }
 
 .finder-empty,
@@ -136,7 +136,7 @@
   gap: 7px;
   min-height: 45px;
   padding: 6px 11px;
-  border: 1px solid #93bbc8;
+  border: 1px solid light-dark(#93bbc8, #425d74);
   border-radius: 10px;
   color: #f3fcff;
   font-size: .83rem;
@@ -193,7 +193,7 @@
   padding: 4px 0;
   border: 0;
   background: none;
-  color: #145771;
+  color: light-dark(#145771, #8ee6ed);
   font-weight: 750;
   text-decoration: underline;
   text-underline-offset: 3px;
