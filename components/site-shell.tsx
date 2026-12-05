@@ -8,7 +8,8 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, Mail, MapPin, Menu, MessageCircle, Moon, Phone, Sun, X } from "lucide-react";
 import type { SocialLink } from "@/lib/social-links";
 import { currentNavItem } from "@/lib/navigation";
-import { brochurePath, pricingPath } from "@/lib/pricing";
+import { pricingPath } from "@/lib/pricing";
+import { PricingLinks } from "@/components/pricing";
 import { themeStorageKey } from "@/lib/site-theme";
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF, whatsappUrl } from "@/lib/whatsapp";
 
@@ -238,13 +239,12 @@ export function SiteFooter({ profiles }: { profiles: SocialLink[] }) {
           <nav className="site-footer-socials" aria-label="AuraKode social profiles">
             <SocialIcons profiles={profiles} />
           </nav>
+          <PricingLinks placement="footer" />
         </div>
 
         <div>
           <strong>Services</strong>
           <Link href="/services">All services</Link>
-          <Link href={pricingPath}>Service pricing</Link>
-          <a href={brochurePath} download>Download brochure (PDF)</a>
           <Link href="/services/website-design-siliguri">
             Website design Siliguri
           </Link>

@@ -1,13 +1,10 @@
 .summary,
-.service,
-.section {
+.service {
   margin-block: clamp(28px, 5vw, 64px);
   color: var(--site-ink);
-  scroll-margin-top: 110px;
 }
 
-.panel,
-.card {
+.panel {
   padding: clamp(18px, 3vw, 30px);
   border: 1px solid var(--site-panel-edge);
   border-radius: 22px;
@@ -15,22 +12,19 @@
   box-shadow: var(--site-panel-shadow);
 }
 
-.panel h2,
-.section h2 {
+.panel h2 {
   margin: 0;
   color: var(--site-ink);
   font-size: clamp(1.5rem, 3vw, 2.1rem);
   line-height: 1.15;
 }
 
-.panel p,
-.section p {
+.panel p {
   margin: 0;
   color: var(--site-muted);
   line-height: 1.55;
 }
 
-.grid,
 .rates {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
@@ -50,8 +44,7 @@
   background: var(--site-surface);
 }
 
-.rates span,
-.card h3 {
+.rates span {
   color: var(--site-ink);
 }
 
@@ -60,61 +53,73 @@
   font-weight: 700;
 }
 
-.card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.card h3 {
-  margin: 0;
-  font-size: 1.15rem;
-}
-
-.card .amount {
-  font-size: clamp(1.2rem, 3vw, 1.75rem);
-}
-
-.card a,
-.actions a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 44px;
-  color: var(--site-link);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.card a {
-  margin-top: auto;
+.panel .note {
+  margin-top: 14px;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 20px;
-  margin-top: 10px;
-}
-
-.actions a:focus-visible,
-.card a:focus-visible {
-  outline: 2px solid var(--site-link);
-  outline-offset: 4px;
-}
-
-.panel .note,
-.section .note {
-  margin-top: 14px;
-}
-
-.packageTerms {
+  gap: 10px;
   margin-top: 18px;
 }
 
-.packageTerms p + p {
-  margin-top: 10px;
+.actions[data-placement="footer"] {
+  color-scheme: dark;
+}
+
+.button {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border: 1px solid;
+  border-radius: 12px;
+  font-size: .875rem;
+  font-weight: 750;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.button svg {
+  flex: none;
+}
+
+.actions .primary {
+  border-color: light-dark(#21475e, #8fe4e0);
+  background: linear-gradient(135deg, light-dark(#0b263b, #b9fff3), light-dark(#194660, #8fdcf2));
+  box-shadow: inset 0 1px #ffffff43, 0 5px 12px #09273924;
+  color: light-dark(#f5fdff, #0b263b);
+}
+
+.actions .primary:hover {
+  background: light-dark(#1d526e, #d1fff8);
+  color: light-dark(#f5fdff, #0b263b);
+}
+
+.actions .secondary {
+  border-color: light-dark(#9dbdce, #547891);
+  background: var(--site-glass);
+  box-shadow: var(--site-panel-bevel);
+  color: var(--site-ink);
+}
+
+.actions .secondary:hover {
+  border-color: var(--site-link);
+  background: var(--site-control-hover);
+  color: var(--site-ink);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--site-link);
+  outline-offset: 3px;
+}
+
+@media (max-width: 410px) {
+  .actions .button {
+    width: 100%;
+  }
 }

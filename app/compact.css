@@ -1506,6 +1506,18 @@
   font-weight: 700;
 }
 
+@media (min-width: 901px) {
+  .ak-hero {
+    min-height: auto;
+  }
+  .ak-hero .ak-hero-layout {
+    padding-block: 92px 12px;
+  }
+  .ak-hero-bottom {
+    min-height: 44px;
+  }
+}
+
 /* === 11. SCROLL REVEAL & RESPONSIVE BREAKPOINTS === */
 @media (prefers-reduced-motion: no-preference) {
   .ak-motion-ready [data-reveal]:not(.is-visible) {

@@ -3,18 +3,20 @@ import { ArrowUpRight, Download } from "lucide-react";
 import { brochurePath, coreOffers, pricingPath, servicePricing, startingPrice } from "@/lib/pricing";
 import styles from "./pricing.module.css";
 
-export function BrochureLink() {
+function BrochureLink() {
   return (
-    <a href={brochurePath} download>
+    <a className={`${styles.button} ${styles.secondary}`} href={brochurePath} download>
       <Download size={17} aria-hidden="true" /> Download brochure (PDF)
     </a>
   );
 }
 
-export function PricingLinks() {
+export function PricingLinks({ placement = "panel" }: { placement?: "panel" | "footer" }) {
   return (
-    <div className={styles.actions}>
-      <Link href={pricingPath}>View all pricing <ArrowUpRight size={16} aria-hidden="true" /></Link>
+    <div className={styles.actions} data-placement={placement}>
+      <Link className={`${styles.button} ${styles.primary}`} href={pricingPath}>
+        View pricing <ArrowUpRight size={16} aria-hidden="true" />
+      </Link>
       <BrochureLink />
     </div>
   );
@@ -61,7 +63,7 @@ export function ServicePricing({ slug }: { slug: string }) {
           <p className={styles.note}>Google Business Profile itself is free. Our fee covers setup or optimisation.</p>
         )}
         <div className={styles.actions}>
-          <Link href={`${pricingPath}#${pricing.section}`}>
+          <Link className={`${styles.button} ${styles.primary}`} href={`${pricingPath}#${pricing.section}`}>
             {pricing.section === "online-stores" ? "Compare store packages" : "See pricing and scope"}
             <ArrowUpRight size={16} aria-hidden="true" />
           </Link>

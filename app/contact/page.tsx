@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
-import { PricingLinks } from "@/components/pricing";
+import { brochurePath, pricingPath } from "@/lib/pricing";
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF, whatsappUrl } from "@/lib/whatsapp";
 import { buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
@@ -76,10 +76,10 @@ export default function ContactPage() {
           actions={[
             { href: whatsappUrl(), label: "Chat on WhatsApp", newTab: true },
             { href: "mailto:admin@aurakode.in", label: "Email your brief" },
+            { href: pricingPath, label: "View pricing" },
+            { href: brochurePath, label: "Download brochure (PDF)", download: true },
           ]}
-        >
-          <PricingLinks />
-        </PageHero>
+        />
 
         <section className="info-section">
           <div className="site-shell info-contact-grid">
