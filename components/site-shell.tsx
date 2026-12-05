@@ -8,12 +8,14 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, Mail, MapPin, Menu, MessageCircle, Moon, Phone, Sun, X } from "lucide-react";
 import type { SocialLink } from "@/lib/social-links";
 import { currentNavItem } from "@/lib/navigation";
+import { brochurePath, pricingPath } from "@/lib/pricing";
 import { themeStorageKey } from "@/lib/site-theme";
-import { whatsappUrl } from "@/lib/whatsapp";
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF, whatsappUrl } from "@/lib/whatsapp";
 
 const navigation = [
   { label: "Work", href: "/projects" },
   { label: "Services", href: "/services" },
+  { label: "Pricing", href: pricingPath },
   { label: "Locations", href: "/locations" },
   { label: "Guides", href: "/guides" },
   { label: "Tools", href: "/tools" },
@@ -166,7 +168,7 @@ export function SiteSideDock({ children }: { children: ReactNode }) {
   return (
     <aside className="site-side-dock" aria-label="Quick actions">
       {children}
-      <a href="tel:+916378281761" aria-label="Call AuraKode" data-tooltip="Call">
+      <a href={BUSINESS_PHONE_HREF} aria-label="Call AuraKode" data-tooltip="Call">
         <Phone size={17} aria-hidden="true" />
       </a>
       <a
@@ -241,6 +243,8 @@ export function SiteFooter({ profiles }: { profiles: SocialLink[] }) {
         <div>
           <strong>Services</strong>
           <Link href="/services">All services</Link>
+          <Link href={pricingPath}>Service pricing</Link>
+          <a href={brochurePath} download>Download brochure (PDF)</a>
           <Link href="/services/website-design-siliguri">
             Website design Siliguri
           </Link>
@@ -283,7 +287,7 @@ export function SiteFooter({ profiles }: { profiles: SocialLink[] }) {
           <Link href="/contact">Contact us</Link>
           <Link href="/privacy-policy">Privacy policy</Link>
           <Link href="/terms-and-conditions">Terms &amp; conditions</Link>
-          <a href="tel:+916378281761">+91 63782 81761</a>
+          <a href={BUSINESS_PHONE_HREF}>{BUSINESS_PHONE_DISPLAY}</a>
           <a href="mailto:admin@aurakode.in">admin@aurakode.in</a>
         </div>
       </div>

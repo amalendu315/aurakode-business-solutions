@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ServicePricing } from "@/components/pricing";
 import { ArrowRight, ChevronDown, FileText, MapPin, Search, Send, SlidersHorizontal } from "lucide-react";
 import { getProject } from "@/lib/projects";
 import type { ServicePage } from "@/lib/service-pages";
@@ -112,6 +113,8 @@ export function B2BCataloguePage({ service }: { service: ServicePage }) {
           ))}
         </ol>
       </section>
+
+      <ServicePricing slug={service.slug} />
 
       <section className={`${styles.shell} ${styles.section} ${styles.faq}`} aria-labelledby="catalogue-faq">
         <div>

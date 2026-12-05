@@ -1,5 +1,6 @@
 "use client";
 
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF } from "@/lib/whatsapp";
 import { useState } from "react";
 import Link from "next/link";
 import {
@@ -422,9 +423,9 @@ export function TechAndTelemetry() {
                   </div>
                 </div>
                 <div className="ak-studio-links">
-                  <a href="tel:+916378281761">
+                  <a href={BUSINESS_PHONE_HREF}>
                     <Phone size={15} aria-hidden="true" />
-                    <span>+91 63782 81761</span>
+                    <span>{BUSINESS_PHONE_DISPLAY}</span>
                   </a>
                   <a href="mailto:admin@aurakode.in">
                     <Mail size={15} aria-hidden="true" />

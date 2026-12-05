@@ -1,3 +1,4 @@
+import { BUSINESS_PHONE } from "@/lib/whatsapp";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
@@ -104,7 +105,7 @@ const jsonLd = {
       description:
         "Siliguri-based website design, custom business software, brand identity, and technical SEO studio serving businesses across North Bengal, India, and international clients.",
       email: "admin@aurakode.in",
-      telephone: "+91 63782 81761",
+      telephone: BUSINESS_PHONE,
       priceRange: "₹₹",
       address: {
         "@type": "PostalAddress",
@@ -122,7 +123,7 @@ const jsonLd = {
       ],
       contactPoint: {
         "@type": "ContactPoint",
-        telephone: "+91 63782 81761",
+        telephone: BUSINESS_PHONE,
         contactType: "sales",
         areaServed: "IN",
         availableLanguage: ["English", "Hindi"],

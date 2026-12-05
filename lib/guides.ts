@@ -1,4 +1,5 @@
 import { additionalGuides } from "./guides-additional";
+import { pricingPath } from "./pricing";
 import { b2bCataloguePath } from "./service-pages";
 
 export type Guide = {
@@ -28,19 +29,20 @@ const originalGuides: Guide[] = [
     metaTitle:
       "Website Design Cost in Siliguri & West Bengal (2026 Guide) | AuraKode",
     description:
-      "Illustrative website budgets and an explanation of what shapes quotes for business websites, e-commerce stores, and custom apps in Siliguri.",
+      "See AuraKode’s starting prices for business websites and online stores, and understand what shapes a custom website quote in Siliguri.",
     eyebrow: "PRICING & BUDGET GUIDE",
     readTime: "6 min read",
     date: "1 December 2026",
     summary:
-      "Compare example budgets for business websites, e-commerce stores, and custom web apps in Siliguri, and see what factors shape an individual quote.",
+      "Compare AuraKode’s starting scopes for business websites and online stores, and see what factors shape an individual quote.",
     intro:
-      "The rupee ranges in this guide are illustrative examples for budget planning only. AuraKode quotes each project individually after clarifying the scope, including the pages, content, features, and integrations you need.",
+      "Use our starting packages to plan your budget. We confirm the pages, content, features, and integrations you need before sending a written quote.",
+    related: [{ label: "AuraKode pricing and packages", href: pricingPath }],
     sections: [
       {
-        heading: "1. Illustrative Budgets for Three Types of Websites",
+        heading: "1. Starting Packages and Custom Builds",
         content:
-          "For planning purposes, here are three examples: a template-based WordPress site at ₹15,000 to ₹35,000, a custom business website or landing pages at ₹35,000 to ₹90,000, and a custom e-commerce or B2B app at ₹90,000 or more. These figures illustrate how budgets can change with scope. A custom app, for example, may include a product catalog, database integrations, UPI or Razorpay checkout, and an admin dashboard.",
+          "A Business Website includes up to five mobile-friendly pages, an enquiry form, WhatsApp, Google Maps, and basic on-page SEO. Store Launch includes up to 30 products, online checkout, and product and order management. We quote custom apps and B2B catalogues after reviewing the search, integrations, and admin workflows they need. See the pricing page for current rates and the full store package comparison.",
       },
       {
         heading: "2. What Factors Actually Influence the Quote?",

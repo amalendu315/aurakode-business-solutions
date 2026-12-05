@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
-import { whatsappUrl } from "@/lib/whatsapp";
+import { PricingLinks } from "@/components/pricing";
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF, whatsappUrl } from "@/lib/whatsapp";
 import { buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -76,7 +77,9 @@ export default function ContactPage() {
             { href: whatsappUrl(), label: "Chat on WhatsApp", newTab: true },
             { href: "mailto:admin@aurakode.in", label: "Email your brief" },
           ]}
-        />
+        >
+          <PricingLinks />
+        </PageHero>
 
         <section className="info-section">
           <div className="site-shell info-contact-grid">
@@ -107,7 +110,7 @@ export default function ContactPage() {
                   your business in Siliguri or anywhere in India? Reach us
                   Monday to Saturday, 10:00 AM – 7:00 PM IST.
                 </p>
-                <a href="tel:+916378281761">+91 63782 81761</a>
+                <a href={BUSINESS_PHONE_HREF}>{BUSINESS_PHONE_DISPLAY}</a>
               </article>
 
               <article>

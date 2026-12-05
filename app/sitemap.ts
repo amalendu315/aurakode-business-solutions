@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { guides } from "@/lib/guides";
 import { locationPages } from "@/lib/locations";
 import { projects } from "@/lib/projects";
+import { pricingPath } from "@/lib/pricing";
 import { canonicalUrl } from "@/lib/seo";
 import { serviceDemos } from "@/lib/service-demos";
 import { servicePages } from "@/lib/service-pages";
@@ -13,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/contact",
     "/services",
+    pricingPath,
     "/projects",
     "/locations",
     "/guides",

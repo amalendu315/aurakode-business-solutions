@@ -120,6 +120,6 @@ The canonical domain, sitemap, robots file and structured data are configured fo
 
 ## Contact
 
-Have a project in mind? [Start a conversation with AuraKode on WhatsApp](https://wa.me/916378281761?text=Hi%20AuraKode%2C%20I%27d%20like%20to%20discuss%20a%20project.).
+Have a project in mind? [Start a conversation with AuraKode on WhatsApp](https://wa.me/917001276283?text=Hi%20AuraKode%2C%20I%27d%20like%20to%20discuss%20a%20project.).
 
 <sub>© AuraKode Business Solutions · Siliguri, West Bengal, India</sub>

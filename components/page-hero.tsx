@@ -13,7 +13,7 @@ type PageHeroProps = {
   title: ReactNode;
   description: ReactNode;
   details?: ReactNode;
-  actions?: (HeroLink & { newTab?: boolean })[];
+  actions?: (HeroLink & { newTab?: boolean; download?: boolean })[];
   image?: { src: string; alt: string; caption: [string, string] };
   compactOnPhone?: boolean;
   children?: ReactNode;
@@ -57,10 +57,12 @@ export function PageHero({
             {details && <div className={styles.details}>{details}</div>}
             {actions && (
               <div className={styles.actions}>
-                {actions.map(({ href, label, newTab }) => (
+                {actions.map(({ href, label, newTab, download }) => (
                   <Link
                     key={href}
                     href={href}
+                    download={download}
+                    prefetch={download ? false : undefined}
                     target={newTab ? "_blank" : undefined}
                     rel={newTab ? "noopener noreferrer" : undefined}
                   >

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
+import { ServicePricing } from "@/components/pricing";
 import { additionalGuides } from "@/lib/guides-additional";
 import { ArrowUpRight, Check, MessageCircle } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -221,6 +222,8 @@ export default async function ServiceDetail({ params }: Props) {
               </ul>
             </div>
           </section>
+
+          <ServicePricing slug={slug} />
 
           {/* Proof / Case Study */}
           <section className="service-section service-proof">

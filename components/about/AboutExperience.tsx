@@ -35,7 +35,7 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { whatsappUrl } from "@/lib/whatsapp";
+import { BUSINESS_PHONE_HREF, whatsappUrl } from "@/lib/whatsapp";
 import {
   cultureValues,
   founderTabs,
@@ -266,7 +266,7 @@ export function AboutExperience() {
                     >
                       <Mail size={16} aria-hidden="true" />
                     </a>
-                    <a href="tel:+916378281761" aria-label="Call AuraKode">
+                    <a href={BUSINESS_PHONE_HREF} aria-label="Call AuraKode">
                       <Phone size={16} aria-hidden="true" />
                     </a>
                     <a

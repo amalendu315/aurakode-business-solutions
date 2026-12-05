@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -13,7 +13,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import { whatsappUrl } from "@/lib/whatsapp";
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF, whatsappUrl } from "@/lib/whatsapp";
 import { projects } from "@/lib/projects";
 import { homeQuestions } from "@/lib/home-faqs";
 import {
@@ -28,7 +28,7 @@ import { GrowthEstimator } from "@/components/homepage/GrowthEstimator";
 import { DeliveryChecksBar } from "@/components/homepage/DeliveryChecksBar";
 import { TechAndTelemetry } from "@/components/homepage/TechAndTelemetry";
 
-export function AgencyHomeCompact() {
+export function AgencyHomeCompact({ pricing }: { pricing: ReactNode }) {
   const [selectedCategory, setSelectedCategory] = useState("All");
 
   const projectCategories = useMemo(() => {
@@ -79,9 +79,9 @@ export function AgencyHomeCompact() {
           <div className="ak-hero-shade" />
           <div className="ak-container ak-hero-layout">
             <div className="ak-hero-copy">
-              <a className="ak-call-pill" href="tel:+916378281761">
+              <a className="ak-call-pill" href={BUSINESS_PHONE_HREF}>
                 <span className="ak-pulse-dot" aria-hidden="true" />
-                CALL · +91 63782 81761 · SILIGURI &amp; NORTH BENGAL
+                CALL · {BUSINESS_PHONE_DISPLAY} · SILIGURI &amp; NORTH BENGAL
               </a>
               <h1>
                 Web Design, Systems &amp; SEO <em>in Siliguri.</em>
@@ -313,6 +313,8 @@ export function AgencyHomeCompact() {
             </div>
           </div>
         </section>
+
+        {pricing}
 
         {/* 3. DARK TRUST METRICS BAR */}
         <DeliveryChecksBar />

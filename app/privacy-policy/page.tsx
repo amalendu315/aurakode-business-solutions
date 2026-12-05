@@ -1,3 +1,4 @@
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF } from "@/lib/whatsapp";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -118,7 +119,7 @@ export default function PrivacyPolicyPage() {
               Bengal, India. For any questions about this policy or information
               you have shared with us, email{" "}
               <a href="mailto:admin@aurakode.in">admin@aurakode.in</a> or call{" "}
-              <a href="tel:+916378281761">+91 63782 81761</a>.
+              <a href={BUSINESS_PHONE_HREF}>{BUSINESS_PHONE_DISPLAY}</a>.
             </p>
           </section>
 

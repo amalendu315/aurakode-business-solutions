@@ -11,7 +11,7 @@ import {
   RotateCcw,
   Sparkles,
 } from "lucide-react";
-import { websiteCostGuide } from "@/lib/project-recommendations";
+import { pricingPath } from "@/lib/pricing";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { briefPresets } from "@/lib/tools";
 
@@ -323,7 +323,7 @@ function ScopePlanner() {
           See how AuraKode can help →
         </Link>
         <p className="workbench-hint">
-          Pricing and timing depend on what you need. <Link href={websiteCostGuide}>See example website budgets.</Link>
+          Pricing and timing depend on what you need. <Link href={pricingPath}>See starting prices and packages.</Link>
         </p>
       </aside>
     </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CatalogGrid } from "@/components/catalog-grid";
 import { PageHero } from "@/components/page-hero";
+import { PricingSummary } from "@/components/pricing";
 import styles from "@/components/catalog.module.css";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 import { servicePages } from "@/lib/service-pages";
@@ -69,6 +70,8 @@ export default function ServicesPage() {
         }
         description="Find the right service for your next project, from launching a website or store to improving search visibility or streamlining how your team works."
       />
+
+      <PricingSummary />
 
       <section
         className={`site-shell ${styles.catalog}`}

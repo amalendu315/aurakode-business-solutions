@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight, FileText, IndianRupee, ListChecks, Play, Scan
 import { ProjectFinder } from "@/components/tools/project-finder";
 import { PageHero } from "@/components/page-hero";
 import { serviceDemoIcons } from "@/components/tools/service-demo-icons";
-import { websiteCostGuide } from "@/lib/project-recommendations";
+import { pricingPath } from "@/lib/pricing";
 import { buildMetadata } from "@/lib/seo";
 import { serviceDemos } from "@/lib/service-demos";
 import { planningTools } from "@/lib/tools";
@@ -29,12 +29,12 @@ export default function ToolsPage() {
         description="Get a first step, try a sample, or make a plan you can keep. Free to use, with no signup."
       />
       <ProjectFinder />
-      <nav className={`site-shell ${shortcuts.grid}`} aria-label="Pricing guide and demos">
-        <Link className={shortcuts.card} href={websiteCostGuide} aria-labelledby="website-cost-shortcut">
+      <nav className={`site-shell ${shortcuts.grid}`} aria-label="Pricing and demos">
+        <Link className={shortcuts.card} href={pricingPath} aria-labelledby="website-cost-shortcut">
           <span className={shortcuts.icon}><IndianRupee size={21} aria-hidden="true" /></span>
           <span className={shortcuts.copy}>
             <strong id="website-cost-shortcut">What might a website cost?</strong>
-            <span>See example budgets and what affects the price.</span>
+            <span>See starting prices and compare store packages.</span>
           </span>
           <ArrowUpRight className={shortcuts.arrow} size={16} aria-hidden="true" />
         </Link>
