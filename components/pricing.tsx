@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Download } from "lucide-react";
-import { brochurePath, coreOffers, pricingPath, servicePricing, startingPrice } from "@/lib/pricing";
+import { brochurePath, coreOffers, marketingPricingPath, marketingPricingSection, pricingPath, servicePricing, startingPrice } from "@/lib/pricing";
 import styles from "./pricing.module.css";
 
 function BrochureLink() {
@@ -36,6 +36,7 @@ export function PricingSummary() {
           ))}
         </ul>
         <p className={styles.note}>Starting fees reflect the listed scope. We agree the final scope and quote in writing.</p>
+        <p className={styles.note}><Link href={marketingPricingPath}>Compare digital marketing and social media packages <ArrowUpRight size={14} aria-hidden="true" /></Link></p>
         <PricingLinks />
       </div>
     </section>
@@ -49,7 +50,7 @@ export function ServicePricing({ slug }: { slug: string }) {
   return (
     <section className={`site-shell ${styles.service}`} aria-labelledby="service-pricing">
       <div className={styles.panel}>
-        <h2 id="service-pricing">Pricing for this service</h2>
+          <h2 id="service-pricing">{pricing.section === marketingPricingSection ? "Packages and starting prices" : "Pricing for this service"}</h2>
         <ul className={styles.rates}>
           {pricing.offers.map((offer) => (
             <li key={offer.name}>
@@ -59,9 +60,7 @@ export function ServicePricing({ slug }: { slug: string }) {
             </li>
           ))}
         </ul>
-        {slug === "seo-siliguri" && (
-          <p className={styles.note}>Google Business Profile itself is free. Our fee covers setup or optimisation.</p>
-        )}
+        {pricing.note && <p className={styles.note}>{pricing.note}</p>}
         <div className={styles.actions}>
           <Link className={`${styles.button} ${styles.primary}`} href={`${pricingPath}#${pricing.section}`}>
             {pricing.section === "online-stores" ? "Compare store packages" : "See pricing and scope"}

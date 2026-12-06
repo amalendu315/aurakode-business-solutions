@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/json-ld";
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF } from "@/lib/whatsapp";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
@@ -54,12 +55,7 @@ const sections = [
 export default function TermsPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(termsJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={termsJsonLd} />
 
       <main className="info-page" id="main-content">
         <PageHero

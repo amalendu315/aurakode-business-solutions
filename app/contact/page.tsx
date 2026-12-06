@@ -1,14 +1,16 @@
+import { JsonLd } from "@/components/json-ld";
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
-import { brochurePath, pricingPath } from "@/lib/pricing";
+import { digitalMarketingPath, paidAdsPath, socialMediaPath } from "@/lib/marketing-services";
+import { brochurePath, marketingPricingPath, pricingPath } from "@/lib/pricing";
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF, whatsappUrl } from "@/lib/whatsapp";
 import { buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Contact Web Design, Branding & SEO Agency in Siliguri",
+  title: "Contact Our Web Design & Digital Marketing Team in Siliguri",
   description:
-    "Contact AuraKode in Siliguri for a website, online store, custom software, branding, or SEO project. Reach us by WhatsApp, phone, or email.",
+    "Contact AuraKode in Siliguri for websites, branding, digital marketing, social media management, local SEO, and paid ads. Reach us by WhatsApp, phone, or email.",
   path: "/contact",
 });
 
@@ -58,19 +60,14 @@ const serviceAreas = [
 export default function ContactPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(contactJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={contactJsonLd} />
 
       <main className="info-page" id="main-content">
         <PageHero
           currentPage="Contact"
           eyebrow="CONTACT AURAKODE · SILIGURI, WEST BENGAL"
           title={
-            <>Start your website, brand or SEO <em>project with us.</em></>
+            <>Start your website, branding or <em>marketing project.</em></>
           }
           description="Tell us what you’re looking to build. We’ll clarify the scope, then share a written quote and timeline before you decide."
           actions={[
@@ -89,7 +86,7 @@ export default function ContactPage() {
                 <h2>Chat on WhatsApp</h2>
                 <p>
                   Fastest way to reach us for website design, custom software,
-                  or SEO enquiries. Opens with a prefilled greeting you can edit
+                  or marketing enquiries. Opens with a prefilled greeting you can edit
                   before sending.
                 </p>
                 <a
@@ -224,6 +221,10 @@ export default function ContactPage() {
                     Technical &amp; Local SEO Services in Siliguri
                   </Link>
                 </li>
+                <li><Link href={digitalMarketingPath}>Digital Marketing Services in Siliguri</Link></li>
+                <li><Link href={socialMediaPath}>Social Media Marketing &amp; Management</Link></li>
+                <li><Link href={paidAdsPath}>Meta &amp; Google Ads Management</Link></li>
+                <li><Link href={marketingPricingPath}>Compare Marketing Packages</Link></li>
                 <li>
                   <Link href="/about">
                     Meet the AuraKode Team &amp; Our Approach

@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/json-ld";
 import Link from "next/link";
 import { CatalogGrid } from "@/components/catalog-grid";
 import { PageHero } from "@/components/page-hero";
@@ -7,10 +8,10 @@ import { buildMetadata, SITE_URL } from "@/lib/seo";
 import { servicePages } from "@/lib/service-pages";
 
 const description =
-  "Explore website design, e-commerce, custom business software, branding, local SEO, and hospitality websites from AuraKode in Siliguri.";
+  "Explore AuraKode’s website design, software, branding, local SEO, digital marketing, social media management, and paid ads services in Siliguri.";
 
 export const metadata = buildMetadata({
-  title: "Web Design, Software, Branding & SEO Services",
+  title: "Website, Software & Marketing Services",
   description,
   path: "/services",
 });
@@ -54,12 +55,7 @@ const servicesJsonLd = {
 export default function ServicesPage() {
   return (
     <main className={styles.page} id="main-content">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(servicesJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={servicesJsonLd} />
       <PageHero
         currentPage="Services"
         eyebrow="AURAKODE SERVICES · SILIGURI & ACROSS INDIA"
@@ -68,7 +64,7 @@ export default function ServicesPage() {
             Digital services for <em>growing businesses.</em>
           </>
         }
-        description="Find the right service for your next project, from launching a website or store to improving search visibility or streamlining how your team works."
+        description="Launch a website or online store, connect your business systems, or grow with local SEO, social media marketing, and Meta or Google Ads."
       />
 
       <PricingSummary />

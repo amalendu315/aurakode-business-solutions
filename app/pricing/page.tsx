@@ -1,22 +1,38 @@
 import Link from "next/link";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown,
-  Globe, MapPin, MessageCircle, PanelsTopLeft, Search, ShoppingBag, Sparkles,
+  Globe, MapPin, Megaphone, MessageCircle, PanelsTopLeft, Search, ShoppingBag, Sparkles,
 } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
-import { brochurePath, coreOffers, formatPrice, pricingPath, startingPrice, storeEnquiryUrl, storePackages, supportOfferGroups } from "@/lib/pricing";
+import { JsonLd } from "@/components/json-ld";
+import { brochurePath, coreOffers, formatPrice, marketingEnquiryUrl, marketingExtras, marketingOfferGroups, marketingPricingSection, paidAdsPlans, pricingPath, startingPrice, storeEnquiryUrl, storePackages, supportOfferGroups } from "@/lib/pricing";
 import { websiteCostGuide } from "@/lib/project-recommendations";
-import { buildMetadata } from "@/lib/seo";
+import { breadcrumbs, buildMetadata, canonicalUrl, SITE_URL } from "@/lib/seo";
 import { StoreFinder } from "./store-finder";
 import styles from "./pricing-page.module.css";
 
-const description = "See what’s included in AuraKode’s website, online store, branding, and SEO pricing. Compare three store packages or download our services brochure.";
+const description = "Compare AuraKode’s pricing for websites, online stores, SEO, social media management, and digital marketing in India. See Meta and Google Ads fees and budget examples.";
 
 export const metadata = buildMetadata({
-  title: "Website, Online Store, Branding & SEO Pricing",
+  title: "Website & Digital Marketing Pricing in Siliguri",
   description,
   path: pricingPath,
 });
+
+const pricingSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      name: "Website & Digital Marketing Pricing in Siliguri",
+      description,
+      url: canonicalUrl(pricingPath),
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#business` },
+    },
+    breadcrumbs([{ name: "Pricing", path: pricingPath }]),
+  ],
+};
 
 const [google, website, store] = coreOffers;
 const coreTiles = [
@@ -29,13 +45,15 @@ const supportIcons = [Sparkles, Search, PanelsTopLeft];
 export default function PricingPage() {
   return (
     <main id="main-content" className={styles.page}>
+      <JsonLd data={pricingSchema} />
       <PageHero
         currentPage="Pricing"
         eyebrow="AURAKODE PRICING · SILIGURI & ACROSS INDIA"
         title={<>Know what you’ll <em>pay.</em></>}
-        description="See starting prices for websites, branding and SEO, or find an online store package that fits your business."
+        description="Compare starting prices for websites, online stores, branding, SEO, social media marketing, and paid ads."
         actions={[
           { href: "#websites-and-google", label: "Explore pricing" },
+          { href: `#${marketingPricingSection}`, label: "See marketing packages" },
           { href: brochurePath, label: "Download brochure (PDF)", download: true },
         ]}
       />
@@ -129,6 +147,51 @@ export default function PricingPage() {
                 <p>Domain and hosting, maintenance, bug fixes, new website features and technical support are included for the first year. We register the domain in the business owner’s name.</p>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section className={styles.section} id={marketingPricingSection} aria-labelledby="marketing-pricing">
+          <header className={styles.sectionHead}>
+            <div>
+              <h2 id="marketing-pricing">Digital marketing packages</h2>
+              <p>Choose a one-time audit, a monthly social media plan, or managed ads with a separate media budget.</p>
+            </div>
+          </header>
+          <div className={styles.grid}>
+            {marketingOfferGroups.map(({ name, href, offers }) => (
+              <article className={`${styles.tile} ${styles.support}`} key={name}>
+                <span className={styles.icon}><Megaphone size={21} aria-hidden="true" /></span>
+                <h3><Link className={styles.textLink} href={href}>{name} <ArrowUpRight size={16} aria-hidden="true" /></Link></h3>
+                <ul>
+                  {offers.map((offer) => (
+                    <li key={offer.name}>
+                      <div>
+                        <strong>{offer.name}</strong>
+                        <b>{startingPrice(offer)}</b>
+                      </div>
+                      <p>{offer.description}</p>
+                      <a className={styles.marketingQuote} href={marketingEnquiryUrl(offer)} target="_blank" rel="noopener noreferrer">
+                        Ask about {offer.name} <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <div className={`${styles.tile} ${styles.terms} ${styles.marketingCosts}`}>
+            <h3>Example monthly ad costs</h3>
+            <p>Each example adds our starting management fee to an illustrative media budget. We agree on your actual budget before launch.</p>
+            <div className={styles.grid}>
+              {paidAdsPlans.map(({ name, amount, exampleBudget }) => (
+                <div className={styles.adExample} key={name}>
+                  <h4>{name}</h4>
+                  <p>{formatPrice(amount)} fee + {formatPrice(exampleBudget)} ad spend</p>
+                  <strong>{formatPrice(amount + exampleBudget)}/mo</strong>
+                </div>
+              ))}
+            </div>
+            <p>{marketingExtras}</p>
           </div>
         </section>
 

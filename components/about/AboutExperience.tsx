@@ -9,6 +9,7 @@ import {
 } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { digitalMarketingPath, socialMediaPath } from "@/lib/marketing-services";
 import {
   ArrowUpRight,
   Award,
@@ -126,7 +127,7 @@ export function AboutExperience() {
           <div className="ab-hero-copy">
             <span className="ab-pill">
               <span className="ab-pulse" aria-hidden="true" />
-              SILIGURI WEB, SOFTWARE &amp; SEO STUDIO · NORTH BENGAL
+              SILIGURI WEB, SOFTWARE &amp; DIGITAL MARKETING STUDIO · NORTH BENGAL
             </span>
             <h1>
               Focused Leadership, Dedicated Builders &amp;{" "}
@@ -135,7 +136,7 @@ export function AboutExperience() {
             <p>
               Meet the 7-specialist crew behind AuraKode Business Solutions. We
               combine Next.js &amp; .NET software engineering, brand identity,
-              and organic Google SEO under one roof in Siliguri.
+              and digital marketing under one roof in Siliguri.
             </p>
           </div>
 
@@ -668,13 +669,17 @@ export function AboutExperience() {
                 </Link>
               </article>
               <article className="ab-glass-link-card">
-                <h3>Technical &amp; Local SEO</h3>
+                <h3>Digital Marketing</h3>
                 <p>
-                  On-page optimization, structured schema, Core Web Vitals, and
-                  Google Business Profile growth for organic leads without ads.
+                  Local SEO, Google Business Profile, Instagram and Facebook
+                  content, and Meta or Google Ads management.
                 </p>
-                <Link href="/services/seo-siliguri">
-                  SEO services in Siliguri{" "}
+                <Link href={digitalMarketingPath}>
+                  Digital marketing in Siliguri{" "}
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
+                <Link href={socialMediaPath}>
+                  Social media marketing{" "}
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </Link>
               </article>
@@ -798,6 +803,40 @@ export function AboutExperience() {
             <Link className="ab-primary-btn" href="/contact">
               Contact AuraKode <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="udyam-registration"
+        className="ab-section-light ab-registration"
+        aria-labelledby="udyam-registration-heading"
+      >
+        <div className="site-shell">
+          <div className="ab-service-areas-strip">
+            <div>
+              <ShieldCheck size={22} aria-hidden="true" />
+              <div>
+                <h2 id="udyam-registration-heading">Udyam-Registered MSME</h2>
+                <p>AuraKode Business Solutions · UDYAM-WB-06-0077082</p>
+              </div>
+            </div>
+            <div className="ab-registration-links">
+              <a
+                href="/certificates/Udyam%20Registration%20Certificate.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View certificate (PDF) <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+              <a
+                href="https://udyamregistration.gov.in/Udyam_Verify.aspx"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Verify on Udyam <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </section>

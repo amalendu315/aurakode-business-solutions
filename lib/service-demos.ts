@@ -14,7 +14,7 @@ export const serviceDemos = [
     serviceSlug: "ecommerce-website-siliguri",
     label: "E-commerce",
     title: "Try a storefront checkout",
-    description: "See what a customer would do when buying from your online shop.",
+    description: "Try an e-commerce checkout. Add a sample product, compare delivery and pickup, and preview what the customer sees before ordering.",
     tryThis: "Add a canvas tote, switch to store pickup, then preview checkout.",
   },
   {
@@ -23,7 +23,7 @@ export const serviceDemos = [
     serviceSlug: "custom-software-west-bengal",
     label: "Custom software",
     title: "Run an order workflow",
-    description: "See how one shared order record can keep a team in sync.",
+    description: "Try an interactive order management demo. Approve an order, mark it as sent, and see the handoff between sales and dispatch.",
     tryThis: "Approve the order, then mark it as sent. Watch who takes over at each step.",
   },
   {
@@ -50,7 +50,7 @@ export const serviceDemos = [
     serviceSlug: "hotel-homestay-website-darjeeling-sikkim",
     label: "Hotel & homestay websites",
     title: "Explore a direct booking flow",
-    description: "See what a guest could check before asking you to book a room.",
+    description: "Try a hotel and homestay booking demo. Choose a room and travel dates, see the stay estimate, and preview a direct booking enquiry.",
     tryThis: "Pick the hill-view suite for three nights and preview the guest’s message.",
   },
 ] as const;

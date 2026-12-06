@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/json-ld";
 import Link from "next/link";
 import { CatalogGrid } from "@/components/catalog-grid";
 import styles from "@/components/catalog.module.css";
@@ -48,12 +49,7 @@ const projectsJsonLd = {
 export default function ProjectsPage() {
   return (
     <main className={styles.page} id="main-content">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(projectsJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={projectsJsonLd} />
       <PageHero
         currentPage="Projects"
         eyebrow="SELECTED WORK"

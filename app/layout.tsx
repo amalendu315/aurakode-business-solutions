@@ -1,4 +1,3 @@
-import { BUSINESS_PHONE } from "@/lib/whatsapp";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
@@ -42,11 +41,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default:
-      "Web Development, Custom Software & SEO Company in Siliguri | AuraKode",
+      "Web Development & Digital Marketing in Siliguri | AuraKode",
     template: "%s | AuraKode",
   },
   description:
-    "AuraKode builds websites, custom software, brand identities, and organic SEO campaigns for businesses in Siliguri and across India.",
+    "AuraKode builds websites and custom software and provides branding, local SEO, social media marketing, and paid ads for businesses in Siliguri and across India.",
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
@@ -59,9 +58,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title:
-      "Web Development, Custom Software & SEO Company in Siliguri | AuraKode",
+      "Web Development & Digital Marketing in Siliguri | AuraKode",
     description:
-      "Fast Next.js websites, custom business software, brand identity, and local SEO for businesses in Siliguri, North Bengal, and India.",
+      "Next.js websites, custom business software, brand identity, local SEO, and social media marketing in Siliguri, North Bengal, and across India.",
     url: SITE_URL,
     siteName: SITE_NAME,
     type: "website",
@@ -77,81 +76,12 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Web Development, Custom Software & SEO in Siliguri | AuraKode",
+    title: "Web Development & Digital Marketing in Siliguri | AuraKode",
     description:
-      "Fast websites, custom business systems, branding, and organic SEO built to generate leads.",
+      "Websites, custom business systems, branding, and digital marketing for businesses in Siliguri and across India.",
     images: [DEFAULT_OG_IMAGE],
   },
-  robots: {
-    googleBot: {
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "ProfessionalService",
-      "@id": `${SITE_URL}/#business`,
-      name: SITE_NAME,
-      alternateName: "AuraKode",
-      url: SITE_URL,
-      logo: `${SITE_URL}/brand/aurakode-icon.png`,
-      image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
-      description:
-        "Siliguri-based website design, custom business software, brand identity, and technical SEO studio serving businesses across North Bengal, India, and international clients.",
-      email: "admin@aurakode.in",
-      telephone: BUSINESS_PHONE,
-      priceRange: "₹₹",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Siliguri",
-        addressRegion: "West Bengal",
-        addressCountry: "IN",
-      },
-      areaServed: [
-        { "@type": "City", name: "Siliguri" },
-        { "@type": "City", name: "Darjeeling" },
-        { "@type": "City", name: "Kalimpong" },
-        { "@type": "City", name: "Gangtok" },
-        { "@type": "State", name: "West Bengal" },
-        { "@type": "Country", name: "India" },
-      ],
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: BUSINESS_PHONE,
-        contactType: "sales",
-        areaServed: "IN",
-        availableLanguage: ["English", "Hindi"],
-      },
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "AuraKode Services",
-        itemListElement: servicePages.map(({ name, slug }) => ({
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            "@id": `${SITE_URL}/services/${slug}#service`,
-            name,
-            url: `${SITE_URL}/services/${slug}`,
-          },
-        })),
-      },
-      sameAs: socialLinks.flatMap(({ label, href }) => href && label !== "GitHub" ? [href] : []),
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/#website`,
-      url: SITE_URL,
-      name: SITE_NAME,
-      publisher: { "@id": `${SITE_URL}/#business` },
-      inLanguage: "en-IN",
-    },
-  ],
+  robots: { "max-image-preview": "large" },
 };
 
 const guideServices = servicePages.map(({ slug, name, summary }) => ({
@@ -169,12 +99,6 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: initializeSiteTheme }} />
       </head>
       <body className={`${display.variable} ${body.variable} ${mono.variable}`}>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
         <SiteHeader />
         {children}
         <SiteFooter profiles={socialLinks} />

@@ -1,3 +1,5 @@
+import { digitalMarketingSlug, marketingServicePages, paidAdsSlug, socialMediaSlug } from "./marketing-services";
+
 export type ServicePage = {
   slug: string;
   name: string;
@@ -13,9 +15,10 @@ export type ServicePage = {
   approach: { title: string; copy: string }[];
   deliverables: string[];
   result: string;
-  proof: { title: string; copy: string; href?: string };
+  proof: { title: string; copy: string; href?: string; label?: string };
   faqs: { question: string; answer: string }[];
   whatsapp: string;
+  relatedSlugs?: string[];
 };
 
 export const b2bCatalogueSlug = "b2b-product-catalogue-development";
@@ -24,6 +27,7 @@ export const b2bCataloguePath = `/services/${b2bCatalogueSlug}`;
 export const servicePages: ServicePage[] = [
   {
     slug: "website-design-siliguri",
+    relatedSlugs: ["seo-siliguri", "branding-siliguri", "ecommerce-website-siliguri", digitalMarketingSlug],
     name: "Website design & development",
     summary: "Build or redesign a fast business website that explains what you offer and makes it easy for customers to enquire.",
     title: "Website design and development in Siliguri.",
@@ -99,6 +103,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "branding-siliguri",
+    relatedSlugs: ["website-design-siliguri", socialMediaSlug, digitalMarketingSlug, "ecommerce-website-siliguri"],
     name: "Brand identity & logo design",
     summary: "Define how your business looks and sounds with a logo system, typography, colour palette, and brand guidelines.",
     title: "Brand identity & logo design agency in Siliguri.",
@@ -170,15 +175,16 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "seo-siliguri",
+    relatedSlugs: ["website-design-siliguri", digitalMarketingSlug, "ecommerce-website-siliguri", paidAdsSlug],
     name: "Technical & local SEO",
     summary: "Help customers find you through Google Search and Maps by improving your site structure, service pages, and local visibility.",
-    title: "Technical & local SEO services in Siliguri — rank without ads.",
-    metaTitle: "SEO Services & Google Ranking Agency in Siliguri | AuraKode",
+    title: "Technical & local SEO services in Siliguri",
+    metaTitle: "Local SEO & Google Business Profile in Siliguri | AuraKode",
     description:
       "Build the organic side of your digital marketing in Siliguri with technical SEO, clearer service pages, and Google Business Profile support.",
     eyebrow: "SEARCH VISIBILITY & ORGANIC SEO",
     intro:
-      "Paid ads stop the moment your budget pauses. AuraKode helps businesses in Siliguri, Darjeeling, Kalimpong, Gangtok, and across India earn lasting organic Google rankings through technical SEO, search-intent service pages, and local Google Business Profile optimization.",
+      "AuraKode helps businesses in Siliguri and across India improve how customers find them in Google Search, Maps, and Bing. We review your pages, crawl and indexing issues, and Google Business Profile, then set priorities based on the enquiries you want.",
     image: "/ui-visuals/growth-path.jpg",
     imageAlt:
       "Glowing points connected along a winding path, illustrating organic search growth",
@@ -199,16 +205,16 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: "Local SEO & Search Console growth",
-        copy: "We align your Google Business Profile, local citations, and Search Console impression data to steadily climb rankings month over month.",
+        copy: "We align your Google Business Profile and local listings, then review search impressions, clicks, and enquiries to decide what to improve next.",
       },
     ],
     deliverables: [
       "Full technical SEO & Core Web Vitals audit",
       "Local keyword research for Siliguri, North Bengal & India",
       "On-page SEO, heading hierarchy & internal linking",
-      "Structured JSON-LD schema (LocalBusiness, Service, FAQ)",
+      "Structured data suited to your business and page content",
       "Google Business Profile & Google Maps optimization",
-      "Google Search Console setup & organic progress tracking",
+      "Google Search Console and Bing Webmaster Tools setup and reporting",
     ],
     result:
       "You get a clean, fast, properly structured website built to capture high-intent organic searches over time. We focus on sustainable, white-hat Google guidelines—never risky shortcuts or fake promises.",
@@ -222,23 +228,23 @@ export const servicePages: ServicePage[] = [
         question:
           "Can my business rank on Google in Siliguri without running Google Ads?",
         answer:
-          "Yes. Local searches in Siliguri and North Bengal are far more winnable organically than national terms. Combining clean technical SEO, location-focused service pages, and an active Google Business Profile generates steady enquiries without paying per click.",
+          "Yes. Local businesses can appear in unpaid search and Maps results. We work on accurate business information, useful service pages, and crawlability, then track the searches and enquiries those changes generate.",
       },
       {
         question: "How long does organic SEO take to show results?",
         answer:
-          "Technical fixes and indexing improvements typically reflect in Google Search Console within 2 to 4 weeks. Meaningful Page 1 rankings for competitive local service keywords generally build over 2 to 4 months depending on competition and domain age.",
+          "Crawl, indexing, and ranking changes happen on different schedules. We review index coverage first, then track non-brand impressions, clicks, and enquiries against your baseline. Timing depends on the site, competition, and search demand.",
       },
       {
         question: "Can any SEO agency guarantee a #1 Google ranking?",
         answer:
-          "No honest agency can guarantee a fixed #1 position because Google controls the algorithm. What we guarantee is clean technical execution, transparent Search Console reporting, and proven on-page and local SEO fundamentals.",
+          "Rankings vary with the search, location, competition, and other factors. We agree on the technical work and reporting in advance so you can see what changed and how the site is performing.",
       },
       {
         question:
           "Do you also optimize Google Business Profile for Google Maps?",
         answer:
-          "Yes. We align your Google Business Profile categories, service areas, business description, and website landing pages so your brand appears in both local Google Maps results and organic search.",
+          "Yes. For eligible businesses, we help with categories, service areas, profile details, and the website link. We also help you read profile insights for calls, directions, and website clicks.",
       },
     ],
     whatsapp:
@@ -246,6 +252,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "ecommerce-website-siliguri",
+    relatedSlugs: ["custom-software-west-bengal", "seo-siliguri", "branding-siliguri", paidAdsSlug],
     name: "E-commerce development",
     summary: "Sell online with a custom storefront, searchable products, UPI or card checkout, and tools to manage orders.",
     title: "Custom e-commerce website development in Siliguri.",
@@ -321,11 +328,12 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "custom-software-west-bengal",
+    relatedSlugs: [b2bCatalogueSlug, "ecommerce-website-siliguri", "website-design-siliguri"],
     name: "Custom business software",
     summary: "Replace manual work with software built around your team, from B2B catalogs and inventory trackers to internal dashboards.",
     title: "Custom business software & web apps in Siliguri & West Bengal.",
     metaTitle:
-      "Custom Software & Web App Development in Siliguri, West Bengal | AuraKode",
+      "Custom Software & Web Apps in Siliguri | AuraKode",
     description:
       "AuraKode builds custom software, B2B catalogues, inventory trackers, and internal dashboards for businesses in West Bengal and across India.",
     eyebrow: "CUSTOM BUSINESS SOFTWARE",
@@ -391,12 +399,13 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "hotel-homestay-website-darjeeling-sikkim",
+    relatedSlugs: ["seo-siliguri", socialMediaSlug, paidAdsSlug, "website-design-siliguri"],
     name: "Hotel, homestay & travel websites",
     summary: "Showcase rooms, amenities, or trips and give guests a clear way to enquire or book directly.",
     title:
       "Direct booking websites for hotels & homestays in Darjeeling & Sikkim.",
     metaTitle:
-      "Hotel & Homestay Website Design in Darjeeling, Kalimpong & Sikkim | AuraKode",
+      "Hotel & Homestay Web Design in Darjeeling & Sikkim | AuraKode",
     description:
       "AuraKode builds direct-booking websites for hotels, homestays, resorts, and travel businesses in Darjeeling, Kalimpong, and Sikkim.",
     eyebrow: "HOSPITALITY & TRAVEL WEBSITES",
@@ -504,6 +513,7 @@ export const servicePages: ServicePage[] = [
     ],
     whatsapp: "Hi AuraKode, I’d like a quote for a B2B product catalogue website for my business.",
   },
+  ...marketingServicePages,
 ];
 
 export function getServicePage(slug: string) {

@@ -112,9 +112,9 @@ public/
 1. Deploy the production build to a host that supports Next.js, connect `aurakode.in`, and enable HTTPS. Redirect `www.aurakode.in` to `https://aurakode.in` so the canonical URL matches the live site. DNS and redirects must be configured with the chosen host and registrar.
 2. Confirm the public WhatsApp number in `lib/whatsapp.ts`, the `admin@aurakode.in` inbox, the business name, operating base, and all business copy. Do not list an unstaffed address or invented opening hours.
 3. Create or claim the Google Business Profile using the same business name and phone number, and configure only the service areas you actually support under Google's current rules. Once the site is live, add `https://aurakode.in/` as the profile's website URL. Complete the profile with accurate categories, services, photos and hours.
-4. Verify `aurakode.in` as a Domain property in Google Search Console, preferably using the DNS record it provides. Submit `https://aurakode.in/sitemap.xml`, and inspect the homepage and three service URLs after deployment.
+4. Use `https://aurakode.in/sitemap.xml` for the verified Google Search Console and Bing Webmaster Tools properties. After deployment, inspect the homepage and the service URLs that changed.
 5. Review the three portfolio links and descriptions when client sites change. Add verified outcomes only when available.
-6. Run `npm run build` and `npm run lint`, then review the shared mobile navigation, project rows, WhatsApp link, service pages, contact map, and legal pages on real devices.
+6. Run `npm run build` and `python3 scripts/check-seo.py` to verify every generated public page, crawl rules, and preview indexing directives. Review the deployed mobile navigation, contact links, service pages, and legal pages on real devices.
 
 The canonical domain, sitemap, robots file and structured data are configured for `https://aurakode.in`. They help search engines understand and crawl the site; they do not guarantee rankings. Run a fresh Lighthouse audit after deployment because scores can change with the design, hosting and real-user conditions.
 

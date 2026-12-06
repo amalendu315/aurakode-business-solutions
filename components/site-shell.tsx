@@ -5,12 +5,14 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Mail, MapPin, Menu, MessageCircle, Moon, Phone, Sun, X } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Menu, MessageCircle, Moon, Phone, ShieldCheck, Sun, X } from "lucide-react";
 import type { SocialLink } from "@/lib/social-links";
 import { currentNavItem } from "@/lib/navigation";
+import { digitalMarketingPath, paidAdsPath, socialMediaPath } from "@/lib/marketing-services";
 import { pricingPath } from "@/lib/pricing";
 import { PricingLinks } from "@/components/pricing";
 import { themeStorageKey } from "@/lib/site-theme";
+import { websiteTemplatesPath } from "@/lib/website-templates";
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF, whatsappUrl } from "@/lib/whatsapp";
 
 const navigation = [
@@ -233,7 +235,7 @@ export function SiteFooter({ profiles }: { profiles: SocialLink[] }) {
             />
           </Link>
           <p>
-            Siliguri-based web design, custom software, branding and organic SEO
+            Siliguri-based web design, custom software, branding and digital marketing
             studio serving North Bengal, West Bengal, India and global clients.
           </p>
           <nav className="site-footer-socials" aria-label="AuraKode social profiles">
@@ -255,6 +257,9 @@ export function SiteFooter({ profiles }: { profiles: SocialLink[] }) {
             Custom software
           </Link>
           <Link href="/services/seo-siliguri">SEO &amp; Google ranking</Link>
+          <Link href={digitalMarketingPath}>Digital marketing services</Link>
+          <Link href={socialMediaPath}>Social media marketing</Link>
+          <Link href={paidAdsPath}>Meta &amp; Google Ads</Link>
           <Link href="/services/branding-siliguri">
             Brand &amp; logo design
           </Link>
@@ -281,6 +286,7 @@ export function SiteFooter({ profiles }: { profiles: SocialLink[] }) {
         <div>
           <strong>Company</strong>
           <Link href="/tools">Free planning tools</Link>
+          <Link href={websiteTemplatesPath}>Website templates</Link>
           <Link href="/guides">Business and website guides</Link>
           <Link href="/projects">All projects</Link>
           <Link href="/about">About us</Link>
@@ -294,6 +300,10 @@ export function SiteFooter({ profiles }: { profiles: SocialLink[] }) {
 
       <div className="site-shell site-footer-bottom">
         <span>© {new Date().getFullYear()} AuraKode Business Solutions</span>
+        <Link className="site-footer-registration" href="/about#udyam-registration">
+          <ShieldCheck size={15} aria-hidden="true" />
+          Udyam-Registered MSME
+        </Link>
         <span>
           Siliguri, West Bengal · Serving North Bengal, India &amp; Global
         </span>

@@ -1,3 +1,5 @@
+import { digitalMarketingPath, paidAdsPath, socialMediaPath } from "./marketing-services";
+
 export interface StackLayer {
   id: "all" | "web" | "seo" | "systems";
   label: string;
@@ -75,7 +77,7 @@ export const flagshipServices = [
     eyebrow: "ORGANIC SEO · NO MANDATORY ADS",
     title: "SEO & Google Ranking",
     summary:
-      "Technical SEO, structured schema, and location-targeted pages that win steady organic leads across North Bengal.",
+      "Technical SEO, useful service pages, and Google Business Profile improvements for businesses across North Bengal.",
     bullets: [
       "Keyword architecture mapped to buyer intent",
       "Google Business Profile & local pack alignment",
@@ -88,6 +90,27 @@ export const flagshipServices = [
 ];
 
 export const specializedServices = [
+  {
+    eyebrow: "MARKETING · SILIGURI",
+    title: "Digital Marketing Services",
+    summary: "Local SEO, Google Business Profile, content strategy, and campaign reporting.",
+    href: digitalMarketingPath,
+    cta: "Explore digital marketing",
+  },
+  {
+    eyebrow: "INSTAGRAM & FACEBOOK",
+    title: "Social Media Marketing",
+    summary: "Content calendars, branded posts, reels, publishing, and monthly reporting.",
+    href: socialMediaPath,
+    cta: "Explore social media packages",
+  },
+  {
+    eyebrow: "PAID CAMPAIGNS",
+    title: "Meta & Google Ads",
+    summary: "Facebook, Instagram, and Google Search campaigns with separate fees and media budgets.",
+    href: paidAdsPath,
+    cta: "Explore paid ads management",
+  },
   {
     eyebrow: "BRANDING · SILIGURI",
     title: "Brand & Logo Design",
@@ -144,7 +167,7 @@ export const growthPillars = [
     tag: "04 · SCALABLE STACK",
     title: "Start Small, Expand Seamlessly",
     summary:
-      "Begin with a high-ranking website and plug in e-commerce, CRM dashboards, or booking engines whenever you scale.",
+      "Start with a website built around your services and add e-commerce, CRM dashboards, or booking as you grow.",
   },
 ];
 
@@ -282,7 +305,7 @@ export const infraFeatures = [
   {
     title: "Server-Rendered SEO Core",
     detail:
-      "Clean HTML delivered on first byte so Googlebot indexes every service and location page.",
+      "Service and location content is readable in the initial HTML so search engines can crawl it.",
   },
   {
     title: "Siliguri-Based Direct Support",

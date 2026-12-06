@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -52,7 +53,7 @@ export default async function ProjectPage({ params }: Props) {
         "@id": `${pageUrl}#case-study`,
         name: `${project.name} — ${project.category}`,
         url: pageUrl,
-        sameAs: project.liveUrl,
+        about: { "@type": "WebSite", name: project.name, url: project.liveUrl },
         image: project.image.startsWith("http")
           ? project.image
           : `${SITE_URL}${project.image}`,
@@ -90,12 +91,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(projectJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={projectJsonLd} />
 
       <main
         className={`project-detail project-detail--${slug}`}

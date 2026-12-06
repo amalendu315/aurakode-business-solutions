@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -75,28 +76,12 @@ export default async function LocationDetailPage({ params }: Props) {
           },
         ],
       },
-      {
-        "@type": "FAQPage",
-        mainEntity: location.faqs.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer,
-          },
-        })),
-      },
     ],
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(locationJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={locationJsonLd} />
 
       <main className="ak-loc" id="main-content">
         {/* 1. SPLIT LIGHT-FROSTED HERO + OBSIDIAN COVERAGE CARD */}

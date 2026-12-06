@@ -1,3 +1,5 @@
+import { digitalMarketingPath, paidAdsPath, socialMediaPath } from "./marketing-services";
+
 export type LocationPage = {
   slug: string;
   region: string;
@@ -67,6 +69,11 @@ export const locationPages: LocationPage[] = [
         label: "Local SEO & Google Maps Ranking",
         href: "/services/seo-siliguri",
         note: "Capture high-intent traveller searches organically.",
+      },
+      {
+        label: "Social media for hospitality and retail",
+        href: socialMediaPath,
+        note: "Plan property tours, guest FAQs, and seasonal offers using photos and clips from your team.",
       },
     ],
     faqs: [
@@ -142,7 +149,12 @@ export const locationPages: LocationPage[] = [
       {
         label: "Technical & Local SEO Services",
         href: "/services/seo-siliguri",
-        note: "Rank for high-intent Sikkim travel and service keywords.",
+        note: "Help travellers discover your business and check trip details.",
+      },
+      {
+        label: "Digital marketing for travel businesses",
+        href: digitalMarketingPath,
+        note: "Plan content around itineraries and travel dates, then track which channels generate booking enquiries.",
       },
     ],
     faqs: [
@@ -219,6 +231,11 @@ export const locationPages: LocationPage[] = [
         href: "/services/seo-siliguri",
         note: "Fix crawlability, Core Web Vitals, and organic visibility.",
       },
+      {
+        label: "Google Search & Meta Ads",
+        href: paidAdsPath,
+        note: "Set a campaign budget for a product launch or service offer, with tracking and reporting.",
+      },
     ],
     faqs: [
       {
@@ -246,17 +263,17 @@ export const locationPages: LocationPage[] = [
     region: "Jalpaiguri, Dooars & Cooch Behar",
     eyebrow: "NORTH BENGAL PLAINS · SERVICE AREA",
     metaTitle:
-      "Website Design & Local SEO for Jalpaiguri, Dooars & Cooch Behar",
+      "Web Design & Local SEO in Jalpaiguri and Cooch Behar",
     description:
       "AuraKode builds business websites, online stores, resort booking sites, and local SEO for Jalpaiguri, Dooars, and Cooch Behar.",
     headline:
       "Business websites & local SEO for Jalpaiguri, Dooars & Cooch Behar.",
     intro:
-      "Businesses across Jalpaiguri, Dooars, Alipurduar, Cooch Behar, and Malda are rapidly shifting from word-of-mouth to Google Search. AuraKode helps regional traders, healthcare clinics, resorts, and educational institutes build credible websites that rank first locally.",
+      "AuraKode works from Siliguri with traders, clinics, resorts, and schools across Jalpaiguri, Dooars, and Cooch Behar. We build websites that make your services, delivery coverage, or booking details easy to find and act on.",
     localContextTitle:
-      "First-mover advantage in North Bengal’s growing digital market.",
+      "Help nearby customers make a decision before they call.",
     localContextCopy:
-      "Unlike saturated metro markets, local Google searches across Jalpaiguri, Cooch Behar, Alipurduar, and Dooars are still highly winnable organically. A fast mobile website paired with an accurate Google Business Profile can position your business ahead of local competitors without ongoing ad spend.",
+      "A Dooars resort can publish room details, directions and a direct booking enquiry. A regional wholesaler can explain delivery areas and minimum order sizes. We pair that content with mobile-friendly pages and an accurate Google Business Profile for eligible businesses.",
     localAreas: [
       "Jalpaiguri",
       "Cooch Behar",
@@ -295,6 +312,11 @@ export const locationPages: LocationPage[] = [
         label: "Brand Identity & Logo Design",
         href: "/services/branding-siliguri",
         note: "Stand out with a cohesive logo, palette, and digital kit.",
+      },
+      {
+        label: "Social media for local businesses",
+        href: socialMediaPath,
+        note: "Give customers clear information on seasonal offers, services, and how to enquire.",
       },
     ],
     faqs: [

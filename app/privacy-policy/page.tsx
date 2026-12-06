@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/json-ld";
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_HREF } from "@/lib/whatsapp";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
@@ -55,12 +56,7 @@ const sections = [
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(privacyJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={privacyJsonLd} />
 
       <main className="info-page" id="main-content">
         <PageHero

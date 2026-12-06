@@ -5,11 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowUpRight, BookOpen, BriefcaseBusiness, Compass, Ellipsis, House,
-  IndianRupee, Layers3, MapPin, MessageCircle, Users, X,
+  IndianRupee, Layers3, LayoutTemplate, MapPin, MessageCircle, Users, X,
 } from "lucide-react";
 import { pricingPath } from "@/lib/pricing";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { currentNavItem } from "@/lib/navigation";
+import { websiteTemplatesPath } from "@/lib/website-templates";
 
 const tabs = [
   { href: "/", label: "Home", icon: House },
@@ -20,6 +21,7 @@ const tabs = [
 
 const moreLinks = [
   { href: pricingPath, label: "Pricing", icon: IndianRupee },
+  { href: websiteTemplatesPath, label: "Website templates", icon: LayoutTemplate },
   { href: "/contact", label: "Start a project", icon: MessageCircle },
   { href: "/guides", label: "Business guides", icon: BookOpen },
   { href: "/locations", label: "Service areas", icon: MapPin },

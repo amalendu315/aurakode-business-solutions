@@ -1,13 +1,17 @@
+import { JsonLd } from "@/components/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { ServicePricing } from "@/components/pricing";
-import { additionalGuides } from "@/lib/guides-additional";
+import { guides } from "@/lib/guides";
 import { ArrowUpRight, Check, MessageCircle } from "lucide-react";
 import { notFound } from "next/navigation";
+import { marketingPricingSection, servicePricing } from "@/lib/pricing";
 import { b2bCatalogueSlug, getServicePage, servicePages } from "@/lib/service-pages";
 import { serviceDemos } from "@/lib/service-demos";
-import { buildMetadata, SITE_URL } from "@/lib/seo";
+import { breadcrumbs, buildMetadata, SITE_URL } from "@/lib/seo";
+import { websiteDesignPath, websiteTemplatesPath } from "@/lib/website-templates";
+import { softwareDesignPath, softwareGalleryPath } from "@/lib/software-templates";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { B2BCataloguePage } from "./b2b-catalogue-page";
 import "./service.css";
@@ -42,11 +46,15 @@ export default async function ServiceDetail({ params }: Props) {
   const isB2BCatalogue = slug === b2bCatalogueSlug;
 
   const demo = serviceDemos.find(({ serviceSlug }) => serviceSlug === slug);
-  const otherServices = servicePages
-    .filter((item) => item.slug !== slug)
-    .slice(0, 4);
-  const serviceName = service.metaTitle.split(" | ")[0];
-  const pageUrl = `${SITE_URL}/services/${slug}`;
+  const otherServices = (service.relatedSlugs ?? []).flatMap((relatedSlug) => {
+    const related = getServicePage(relatedSlug);
+    return related ? [related] : [];
+  });
+  const servicePath = `/services/${slug}`;
+  const pageUrl = `${SITE_URL}${servicePath}`;
+  const relatedGuides = guides.filter((guide) =>
+    guide.ctaHref === servicePath || guide.related?.some(({ href }) => href === servicePath),
+  );
   const isExternalProof = service.proof.href?.startsWith("http") ?? false;
 
   const structuredData = {
@@ -55,8 +63,8 @@ export default async function ServiceDetail({ params }: Props) {
       {
         "@type": "Service",
         "@id": `${pageUrl}#service`,
-        name: serviceName,
-        serviceType: service.eyebrow,
+        name: service.name,
+        serviceType: service.name,
         description: service.description,
         url: pageUrl,
         image: service.image.startsWith("http")
@@ -72,54 +80,12 @@ export default async function ServiceDetail({ params }: Props) {
           { "@type": "Country", name: "India" },
         ],
       },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: SITE_URL,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Services",
-            item: `${SITE_URL}/services`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: service.eyebrow,
-            item: pageUrl,
-          },
-        ],
-      },
-      ...(service.faqs.length > 0
-        ? [
-            {
-              "@type": "FAQPage",
-              mainEntity: service.faqs.map((faq) => ({
-                "@type": "Question",
-                name: faq.question,
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: faq.answer,
-                },
-              })),
-            },
-          ]
-        : []),
+      breadcrumbs([{ name: "Services", path: "/services" }, { name: service.name, path: servicePath }]),
     ],
   };
 
   const serviceJsonLd = (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-      }}
-    />
+    <JsonLd data={structuredData} />
   );
 
   if (isB2BCatalogue) {
@@ -132,7 +98,7 @@ export default async function ServiceDetail({ params }: Props) {
       <div className="service-page">
         <main id="main-content">
           <PageHero
-            currentPage={service.eyebrow}
+            currentPage={service.name}
             parent={{ href: "/services", label: "Services" }}
             eyebrow={`${service.eyebrow} · SILIGURI & ACROSS INDIA`}
             title={service.title}
@@ -143,9 +109,15 @@ export default async function ServiceDetail({ params }: Props) {
                 label: "Discuss your project",
                 newTab: true,
               },
-              demo
-                ? { href: `/tools/${demo.slug}`, label: `Try the ${demo.label.toLowerCase()} demo` }
-                : { href: "#how-we-work", label: "See how we work" },
+              servicePath === websiteDesignPath
+                ? { href: websiteTemplatesPath, label: "Browse website templates" }
+                : servicePath === softwareDesignPath
+                  ? { href: softwareGalleryPath, label: "Try the custom software demos" }
+                  : servicePricing[slug]?.section === marketingPricingSection
+                    ? { href: "#service-pricing", label: "See packages and pricing" }
+                    : demo
+                    ? { href: `/tools/${demo.slug}`, label: `Try the ${demo.label.toLowerCase()} demo` }
+                    : { href: "#how-we-work", label: "See how we work" },
             ]}
             image={{
               src: service.image,
@@ -230,7 +202,7 @@ export default async function ServiceDetail({ params }: Props) {
             <div className="service-shell">
               <div className="service-proof-card">
                 <div>
-                  <span className="service-eyebrow">LIVE PROOF</span>
+                  <span className="service-eyebrow">{service.proof.label ?? "Live proof"}</span>
                   <h2>{service.proof.title}</h2>
                 </div>
                 <div className="service-proof-body">
@@ -311,7 +283,21 @@ export default async function ServiceDetail({ params }: Props) {
             </section>
           )}
 
-          {additionalGuides.some((guide) => guide.related?.some((item) => item.href === `/services/${slug}`)) && <section className="service-section service-reading"><div className="service-shell"><span className="service-eyebrow">PLAN YOUR PROJECT</span><h2>Useful guides before you begin.</h2><ul>{additionalGuides.filter((guide) => guide.related?.some((item) => item.href === `/services/${slug}`)).map((guide) => <li key={guide.slug}><Link href={`/guides/${guide.slug}`}>{guide.title}</Link><p>{guide.summary}</p></li>)}</ul></div></section>}
+          {relatedGuides.length > 0 && (
+            <section className="service-section service-reading" aria-labelledby="service-guides">
+              <div className="service-shell">
+                <h2 id="service-guides">Guides for planning your project</h2>
+                <ul>
+                  {relatedGuides.map((guide) => (
+                    <li key={guide.slug}>
+                      <Link href={`/guides/${guide.slug}`}>{guide.title}</Link>
+                      <p>{guide.summary}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          )}
 
           {/* Closing Conversion CTA */}
           <section className="service-close">

@@ -205,13 +205,25 @@
 }
 .site-footer-bottom {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  align-items: baseline;
   gap: 20px;
   margin-top: 43px;
   padding-top: 18px;
   border-top: 1px solid #a9cfdd45;
   color: #9bb6c5;
   font-size: 12px;
+}
+.site-footer-registration {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #a6f5ef;
+}
+.site-footer-registration:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 @media (max-width: 1150px) {
   .site-header-cta,

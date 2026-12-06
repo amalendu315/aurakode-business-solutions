@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -10,8 +11,8 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
-import { getGuide, guides } from "@/lib/guides";
-import { buildMetadata, SITE_URL } from "@/lib/seo";
+import { formatGuideDate, getGuide, guides } from "@/lib/guides";
+import { breadcrumbs, buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { serviceDemos } from "@/lib/service-demos";
 import { planningTools } from "@/lib/tools";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -40,6 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: guide.metaTitle,
     description: guide.description,
     path: `/guides/${slug}`,
+    type: "article",
   });
 }
 
@@ -54,7 +56,10 @@ export default async function GuideDetailPage({ params }: Props) {
   );
   const tool = planner ?? demo;
   const toolLabel = planner ? planner.name : demo ? `${demo.label} demo` : "";
-  const moreGuides = guides.filter((g) => g.slug !== slug).slice(0, 3);
+  const relatedPaths = new Set(guide.related?.map(({ href }) => href));
+  const otherGuides = guides.filter((item) => item.slug !== slug && !relatedPaths.has(`/guides/${item.slug}`));
+  const sameTopic = otherGuides.filter(({ ctaHref }) => ctaHref === guide.ctaHref);
+  const moreGuides = [...new Set([...sameTopic, ...otherGuides])].slice(0, 3);
   const pageUrl = `${SITE_URL}/guides/${slug}`;
 
   const guideJsonLd = {
@@ -66,46 +71,24 @@ export default async function GuideDetailPage({ params }: Props) {
         headline: guide.title,
         description: guide.description,
         url: pageUrl,
-        datePublished: "2026-12-01",
-        dateModified: "2026-12-01",
-        author: { "@id": `${SITE_URL}/#business` },
+        datePublished: guide.publishedOn,
+        ...(guide.updatedOn && { dateModified: guide.updatedOn }),
+        author: { "@type": "Organization", "@id": `${SITE_URL}/#business`, name: SITE_NAME, url: `${SITE_URL}/about` },
         publisher: { "@id": `${SITE_URL}/#business` },
         mainEntityOfPage: pageUrl,
         inLanguage: "en-IN",
       },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Guides",
-            item: `${SITE_URL}/guides`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: guide.eyebrow,
-            item: pageUrl,
-          },
-        ],
-      },
+      breadcrumbs([{ name: "Guides", path: "/guides" }, { name: guide.title, path: `/guides/${slug}` }]),
     ],
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(guideJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={guideJsonLd} />
 
       <main className="ak-guides" id="main-content">
         <PageHero
-          currentPage={guide.eyebrow}
+          currentPage={guide.title}
           parent={{ href: "/guides", label: "Guides" }}
           eyebrow={guide.eyebrow}
           title={guide.title}
@@ -113,7 +96,8 @@ export default async function GuideDetailPage({ params }: Props) {
           details={
             <>
               <span>
-                <Calendar size={14} aria-hidden="true" /> {guide.date}
+                <Calendar size={14} aria-hidden="true" /> {guide.updatedOn ? "Updated " : "Published "}
+                <time dateTime={guide.updatedOn ?? guide.publishedOn}>{formatGuideDate(guide.updatedOn ?? guide.publishedOn)}</time>
               </span>
               <span>
                 <Clock size={14} aria-hidden="true" /> {guide.readTime}
@@ -258,7 +242,9 @@ export default async function GuideDetailPage({ params }: Props) {
                       <h3>{item.title}</h3>
                       <p>{item.summary}</p>
                       <div className="gd-card-footer">
-                        <span className="gd-card-date">{item.date}</span>
+                        <time className="gd-card-date" dateTime={item.updatedOn ?? item.publishedOn}>
+                          {formatGuideDate(item.updatedOn ?? item.publishedOn)}
+                        </time>
                         <Link
                           className="gd-card-link"
                           href={`/guides/${item.slug}`}

@@ -1,4 +1,5 @@
 import { additionalGuides } from "./guides-additional";
+import { marketingGuides } from "./guides-marketing";
 import { pricingPath } from "./pricing";
 import { b2bCataloguePath } from "./service-pages";
 
@@ -11,7 +12,8 @@ export type Guide = {
   readTime: string;
   sources?: { label: string; href: string }[];
   related?: { label: string; href: string }[];
-  date: string;
+  publishedOn: string;
+  updatedOn?: string;
   summary: string;
   intro: string;
   sections: { heading: string; content: string }[];
@@ -20,6 +22,15 @@ export type Guide = {
   ctaHref: string;
   ctaLabel: string;
 };
+
+const guideDate = new Intl.DateTimeFormat("en-IN", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
+
+export function formatGuideDate(date: string) {
+  return guideDate.format(new Date(date));
+}
 
 const originalGuides: Guide[] = [
   {
@@ -32,7 +43,7 @@ const originalGuides: Guide[] = [
       "See AuraKode’s starting prices for business websites and online stores, and understand what shapes a custom website quote in Siliguri.",
     eyebrow: "PRICING & BUDGET GUIDE",
     readTime: "6 min read",
-    date: "1 December 2026",
+    publishedOn: "2026-12-01",
     summary:
       "Compare AuraKode’s starting scopes for business websites and online stores, and see what factors shape an individual quote.",
     intro:
@@ -76,33 +87,39 @@ const originalGuides: Guide[] = [
       "Learn how Siliguri businesses can improve organic Google visibility with stronger service pages, technical SEO, and local search.",
     eyebrow: "ORGANIC SEO PLAYBOOK",
     readTime: "7 min read",
-    date: "1 December 2026",
+    publishedOn: "2026-12-01",
+    updatedOn: "2026-12-06",
     summary:
       "Paid ads stop the moment your budget pauses. Discover how technical SEO, search-intent service pages, and Google Business Profile optimization build lasting organic visibility.",
     intro:
-      "If your business website only appears on Google when someone types your exact company name, you are missing out on thousands of potential customers searching for your services every month. Paid Google Ads are great for quick testing, but relying on them permanently drains your margins. Here is how local businesses in Siliguri build sustainable organic search traffic.",
+      "Start by checking which services already appear in Search Console and which can only be found by searching your business name. Use the pages and enquiries you have today as a baseline before changing the site.",
     sections: [
       {
         heading: "1. Stop Relying on a Single Homepage",
         content:
-          "Google ranks specific pages, not entire websites. If your site only has a homepage listing all your services in one paragraph, you cannot rank for specific buyer searches like 'e-commerce website development Siliguri' or 'spare parts catalog design'. You need dedicated service pages for each core offering.",
+          "Give distinct services their own useful pages. A local hardware store might have one page for plywood delivery and another for bulk orders, each with its own scope, service area and enquiry steps. Link to those pages from related pages and the service directory.",
       },
       {
         heading: "2. Fix Technical Foundations & Core Web Vitals",
         content:
-          "Google prioritizes fast, mobile-friendly websites. Heavy WordPress themes loaded with plugins often fail mobile speed tests. Clean Next.js architecture, fast image compression (WebP), proper canonical tags, and structured JSON-LD schema ensure search bots can crawl and index your site without friction.",
+          "Pick a representative page and confirm it returns a successful response, is linked in the site, and has its preferred URL in the canonical tag and sitemap. Then test it on a phone and address heavy images, layout shifts and slow interactions. Check index status separately in Search Console.",
       },
       {
         heading: "3. Optimize Your Google Business Profile for Google Maps",
         content:
-          "For local searches in Siliguri, Darjeeling, and Gangtok, the Google Maps 3-pack appears above standard organic results. Claim and verify your Google Business Profile, select accurate categories ('Website Designer', 'Software Company'), upload real work photos, and gather consistent client reviews mentioning your specific services.",
+          "Claim or verify your eligible Google Business Profile, choose accurate categories, and keep your hours, contact details and website up to date. Add recent photos and invite customers to share honest feedback. Google describes relevance, distance and prominence as the main factors in local results.",
       },
       {
         heading: "4. Answer Real Customer Objections in FAQs",
         content:
-          "Modern search engines reward topical depth. Adding structured FAQ sections answering local pricing, timelines, and scope questions captures long-tail search queries and earns valuable FAQ rich results directly on Google search pages.",
+          "Use enquiries, calls and conversations to identify questions your pages leave unanswered. Explain common price factors, service areas and what happens after a customer contacts you. Review non-brand search queries and actual enquiries over time to see which pages need more work.",
       },
     ],
+    sources: [
+      { label: "Google Search Central: technical SEO", href: "https://developers.google.com/search/docs/fundamentals/get-started" },
+      { label: "Google Business Profile: local ranking", href: "https://support.google.com/business/answer/7091" },
+    ],
+    related: [{ label: "Google Business Profile checklist", href: "/guides/google-business-profile-checklist-north-bengal" }],
     ctaTitle: "Want to audit your site's organic search potential?",
     ctaDescription:
       "Let's review your current website structure, technical speed, and local keyword opportunities together.",
@@ -119,36 +136,37 @@ const originalGuides: Guide[] = [
       "Compare Next.js and WordPress for an Indian business website, including performance, editing, maintenance, and SEO trade-offs.",
     eyebrow: "TECHNICAL ARCHITECTURE",
     readTime: "8 min read",
-    date: "1 December 2026",
+    publishedOn: "2026-12-01",
+    updatedOn: "2026-12-06",
     summary:
-      "An engineering comparison of Next.js and WordPress covering mobile loading speeds on Indian networks, security vulnerabilities, maintenance headaches, and Google rankings.",
+      "Compare how Next.js and WordPress handle mobile performance, content editing, SEO, and ongoing maintenance.",
     intro:
-      "For over two decades, WordPress has been the default choice for building business websites. However, as web standards evolve and Indian mobile users demand instant loading speeds across 4G and 5G networks, traditional CMS platforms often fall short. Here is why forward-thinking businesses are switching to custom Next.js web applications.",
+      "Choose a platform based on who updates the website and what customers need to do. A school that posts frequent notices has different requirements from a supplier that needs part-number search, a dealer portal, and quote requests.",
     sections: [
       {
-        heading: "1. The Mobile Speed Problem with WordPress",
+        heading: "1. Compare the pages your visitors actually use",
         content:
-          "WordPress relies on server-side PHP execution and dozens of third-party plugins for forms, caching, security, and SEO. On Indian mobile connections, this plugin bloat frequently causes slow Time to First Byte (TTFB) and layout shifts, hurting your Core Web Vitals scores and Google rankings.",
+          "Ask for a working example of a homepage and a service or product page. Try both on a phone, then compare loading, layout stability, and interactions. Images, scripts, themes, caching, and hosting can matter more than the name of the framework.",
       },
       {
-        heading: "2. Why Next.js Wins on Performance & SEO",
+        heading: "2. Review the SEO controls on your shortlist",
         content:
-          "Next.js (built on React) pre-renders pages into lightning-fast static HTML or serves them instantly via edge caching. Because there is no heavy database querying on every page view, pages load almost instantly on mobile devices, giving your site an immediate edge in Google search rankings.",
+          "Ask how each build will handle real HTML for public pages, crawlable navigation, editable titles, canonical URLs, sitemaps, and redirects. Next.js can pre-render public content and support custom workflows. WordPress can deliver the same crawl signals when the theme and site configuration support them.",
       },
       {
-        heading: "3. Security & Maintenance Headaches",
+        heading: "3. Budget for ownership and maintenance",
         content:
-          "WordPress sites require constant weekly plugin and core updates to prevent malicious hacking and malware injections. Next.js eliminates database-injection vulnerabilities and complex plugin update cycles, resulting in a robust, maintenance-free production build.",
+          "Both options need maintenance. For WordPress, ask who owns core, theme, and plugin updates. For Next.js, ask who updates the framework and dependencies and maintains hosting and integrations. Confirm who holds the domain and source access, how backups work, and what support costs after launch.",
       },
       {
-        heading: "4. When Is WordPress Still Useful?",
+        heading: "4. Match the platform to your team’s workflow",
         content:
-          "WordPress remains viable for heavy content-publishing blogs or large editorial magazines with multi-author workflows. But for business websites, e-commerce storefronts, B2B catalogs, and custom web apps where conversion speed and SEO matter most, Next.js is vastly superior.",
+          "WordPress is worth evaluating when editors need familiar publishing workflows with modest custom development. Next.js is worth evaluating when the project centres on a bespoke catalogue, booking flow, or business integration. If staff will edit the site frequently, include the editing interface in the scope whichever platform you choose.",
       },
     ],
-    ctaTitle: "Experience the speed of a custom Next.js build.",
+    ctaTitle: "Compare options for your business website",
     ctaDescription:
-      "See how our high-performance web architecture gives your business an unfair advantage on mobile search.",
+      "Tell us what your customers need to do on the site and who will maintain it. We’ll explain what the scope needs to cover.",
     ctaHref: "/services/website-design-siliguri",
     ctaLabel: "Explore website development",
   },
@@ -162,7 +180,7 @@ const originalGuides: Guide[] = [
       "Stop losing 20% to OTAs. Learn how hotels, resorts, and homestays in Darjeeling, Kalimpong, and Sikkim can drive direct WhatsApp and online bookings.",
     eyebrow: "HOSPITALITY GROWTH",
     readTime: "6 min read",
-    date: "1 December 2026",
+    publishedOn: "2026-12-01",
     summary:
       "Actionable strategies for North Bengal and Sikkim property owners to protect their brand name on Google, build fast mobile booking sites, and eliminate heavy commission fees.",
     intro:
@@ -205,33 +223,35 @@ const originalGuides: Guide[] = [
       "Use this local SEO checklist to improve your Google Business Profile in Siliguri, Darjeeling, Jalpaiguri, and North Bengal.",
     eyebrow: "LOCAL SEO GUIDE",
     readTime: "5 min read",
-    date: "1 December 2026",
+    publishedOn: "2026-12-01",
+    updatedOn: "2026-12-06",
     summary:
-      "Step-by-step instructions to verify your Google Business Profile, select the right local categories, upload geotagged work photos, and collect high-converting client reviews.",
+      "Check business eligibility, ownership, categories, hours, photos, and how your Google profile connects to your website.",
     intro:
-      "For local service businesses in Siliguri, Jalpaiguri, and North Bengal—whether you run a software agency, design studio, medical clinic, or hardware store—your Google Business Profile (formerly Google My Business) is often your most valuable digital asset. Here is how to ensure your profile dominates local Google Maps searches.",
+      "Search Google Maps for your name and phone number before creating a listing. If your business already has a profile, claim it or request access. Keep the business owner in control of the account and use Google’s verification instructions for the options available to that profile.",
     sections: [
       {
         heading: "1. Choose Primary & Secondary Categories Correctly",
         content:
-          "Your primary category is the single strongest ranking signal on Google Maps. If you are a web design agency, select 'Website Designer' as primary, and add 'Software Company' or 'Graphic Designer' as secondary categories rather than vague labels.",
+          "Choose the most specific category that describes your main business. Add secondary categories when they describe services you actually provide. Use the real business name and follow Google’s address and service-area rules.",
       },
       {
-        heading: "2. Write a Keyword-Rich Business Description",
+        heading: "2. Check Your Details and Website",
         content:
-          "Incorporate your city and core services naturally into your 750-character business description (e.g., 'Siliguri-based web development, custom software, and SEO studio serving North Bengal and India').",
+          "Use a plain description of what you do and the areas you serve. Check your phone number, regular and holiday hours, and the website link. If the profile serves one location, link to the page where a customer can confirm the location and take the next step.",
       },
       {
         heading: "3. Upload Real Work & Behind-the-Scenes Photos",
         content:
-          "Profiles with active photo updates get significantly more direction requests and website clicks. Regularly upload project screenshots, team worktables, and completed deliverables.",
+          "Use recent, accurate photos so customers know what to expect. A shop can show the storefront and popular products. A service business can use approved work photos that illustrate what it delivers.",
       },
       {
         heading: "4. Systematize Client Reviews",
         content:
-          "Reviews with text carry immense weight. Whenever you complete a successful project, send your clients a direct review link and kindly ask them to mention the specific service you provided ('built our e-commerce store', 'optimized our SEO').",
+          "Share your review link with customers and invite them to describe their own experience. Reply professionally, and check profile interactions such as calls, directions and website clicks alongside the enquiries your team recorded.",
       },
     ],
+    sources: [{ label: "Google Business Profile: guidelines for representing your business", href: "https://support.google.com/business/answer/3038177" }],
     ctaTitle: "Need help optimizing your local search presence?",
     ctaDescription:
       "We help businesses across Siliguri and India align their Google Business Profile and website for maximum local visibility.",
@@ -248,7 +268,7 @@ const originalGuides: Guide[] = [
       "Learn how Indian parts dealers and industrial suppliers can build a searchable B2B catalogue with part numbers and product-specific enquiries.",
     eyebrow: "B2B E-COMMERCE",
     readTime: "7 min read",
-    date: "1 December 2026",
+    publishedOn: "2026-12-01",
     summary:
       "Discover how searchable part-number databases, structured category filters, and context-rich enquiry workflows transform static industrial websites into 24/7 sales engines.",
     intro:
@@ -278,7 +298,7 @@ const originalGuides: Guide[] = [
   },
 ];
 
-export const guides: Guide[] = [...originalGuides, ...additionalGuides].map((guide) => {
+export const guides: Guide[] = [...originalGuides, ...additionalGuides, ...marketingGuides].map((guide) => {
   const words = [guide.title, guide.summary, guide.intro, ...guide.sections.flatMap((section) => [section.heading, section.content])].join(" ").trim().split(/\s+/).length;
   return { ...guide, readTime: `${Math.max(1, Math.ceil(words / 200))} min read` };
 });

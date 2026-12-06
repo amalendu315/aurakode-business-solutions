@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/json-ld";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -8,16 +9,16 @@ import {
   Zap,
 } from "lucide-react";
 import { buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
-import { guides } from "@/lib/guides";
+import { formatGuideDate, guides } from "@/lib/guides";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { PageHero } from "@/components/page-hero";
 import { GuidesExplorer } from "@/components/guides/GuidesExplorer";
 import "./guides.css";
 
 export const metadata = buildMetadata({
-  title: "Siliguri Web Design & SEO Guides | AuraKode",
+  title: "Web Design, SEO & Digital Marketing Guides",
   description:
-    "Read AuraKode’s practical guides to website costs, organic SEO, direct bookings, e-commerce, and B2B catalogue websites.",
+    "Read AuraKode’s guides to website costs, local SEO, social media content, Meta and Google Ads, e-commerce, and B2B catalogue websites.",
   path: "/guides",
 });
 
@@ -50,31 +51,26 @@ const guidesHubJsonLd = {
 
 export default function GuidesHubPage() {
   const guideCards = guides.map(
-    ({ slug, eyebrow, title, summary, date, readTime }) => ({
+    ({ slug, eyebrow, title, summary, publishedOn, updatedOn, readTime }) => ({
       slug,
       eyebrow,
       title,
       summary,
-      date,
+      date: formatGuideDate(updatedOn ?? publishedOn),
       readTime,
     }),
   );
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(guidesHubJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={guidesHubJsonLd} />
 
       <main className="ak-guides" id="main-content">
         <PageHero
           currentPage="Guides"
           eyebrow="EXPERT INSIGHTS & BUYER GUIDES · SILIGURI & INDIA"
           title={<>Practical guides on web design, <em>SEO &amp; digital growth.</em></>}
-          description="Straightforward, in-depth breakdowns on website pricing, organic Google rankings, Next.js performance, and digital systems for businesses in Siliguri and across India."
+          description="Plan your website, improve local search visibility, build a social media calendar, or budget for your first ad campaign."
         >
           <div className="gd-kpi-grid">
             <div className="gd-kpi-card">

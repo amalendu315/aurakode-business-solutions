@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://aurakode.in";
 export const SITE_NAME = "AuraKode Business Solutions";
+export const SITEMAP_URL = `${SITE_URL}/sitemap.xml`;
 export const DEFAULT_OG_IMAGE = "/og-image.png";
 
 export function canonicalUrl(path: string) {
@@ -13,7 +14,7 @@ interface PageSeoInput {
   description: string;
   path: string;
   ogImage?: string;
-  noIndex?: boolean;
+  type?: "website" | "article";
 }
 
 export function buildMetadata({
@@ -21,12 +22,13 @@ export function buildMetadata({
   description,
   path,
   ogImage = DEFAULT_OG_IMAGE,
-  noIndex = false,
+  type = "website",
 }: PageSeoInput): Metadata {
   const canonical = canonicalUrl(path);
+  const searchTitle = title.endsWith(" | AuraKode") ? title : `${title} | AuraKode`;
 
   return {
-    title: { absolute: title.includes("AuraKode") ? title : `${title} | AuraKode` },
+    title: { absolute: searchTitle },
     description,
     alternates: {
       canonical,
@@ -37,7 +39,7 @@ export function buildMetadata({
       url: canonical,
       siteName: SITE_NAME,
       locale: "en_IN",
-      type: "website",
+      type,
       images: [
         {
           url: ogImage,
@@ -52,8 +54,17 @@ export function buildMetadata({
       description,
       images: [ogImage],
     },
-    ...(noIndex && {
-      robots: { index: false, follow: false },
-    }),
+  };
+}
+
+export function breadcrumbs(items: { name: string; path: string }[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "Home", path: "/" }, ...items].map(({ name, path }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      item: canonicalUrl(path),
+    })),
   };
 }

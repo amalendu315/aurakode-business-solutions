@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, FileText, IndianRupee, ListChecks, Play, ScanLine } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileText, IndianRupee, ListChecks, Megaphone, Play, ScanLine } from "lucide-react";
 import { ProjectFinder } from "@/components/tools/project-finder";
+import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { serviceDemoIcons } from "@/components/tools/service-demo-icons";
-import { pricingPath } from "@/lib/pricing";
-import { buildMetadata } from "@/lib/seo";
+import { marketingPricingPath, pricingPath } from "@/lib/pricing";
+import { breadcrumbs, buildMetadata, canonicalUrl, SITE_URL } from "@/lib/seo";
 import { serviceDemos } from "@/lib/service-demos";
 import { planningTools } from "@/lib/tools";
 import shortcuts from "./shortcuts.module.css";
@@ -17,10 +18,32 @@ export const metadata = buildMetadata({
 });
 
 const planningIcons = [ScanLine, ListChecks, FileText];
+const toolsSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      url: canonicalUrl("/tools"),
+      name: "Free Business Planning Tools & Service Demos",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: [...planningTools, ...serviceDemos].map((tool, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: "name" in tool ? tool.name : tool.title,
+          url: canonicalUrl(`/tools/${tool.slug}`),
+        })),
+      },
+    },
+    breadcrumbs([{ name: "Tools", path: "/tools" }]),
+  ],
+};
 
 export default function ToolsPage() {
   return (
     <main className="tools-page" id="main-content">
+      <JsonLd data={toolsSchema} />
       <PageHero
         compactOnPhone
         currentPage="Tools"
@@ -45,6 +68,14 @@ export default function ToolsPage() {
             <span>See how a website, shop, or booking flow works.</span>
           </span>
           <ArrowRight className={shortcuts.arrow} size={16} aria-hidden="true" />
+        </Link>
+        <Link className={shortcuts.card} href={marketingPricingPath} aria-labelledby="marketing-cost-shortcut">
+          <span className={shortcuts.icon}><Megaphone size={21} aria-hidden="true" /></span>
+          <span className={shortcuts.copy}>
+            <strong id="marketing-cost-shortcut">Plan your marketing budget</strong>
+            <span>Compare social media packages, ad management fees, and example ad spend.</span>
+          </span>
+          <ArrowUpRight className={shortcuts.arrow} size={16} aria-hidden="true" />
         </Link>
       </nav>
       <section className="tools-collection site-shell" id="project-planners" aria-labelledby="planner-heading">

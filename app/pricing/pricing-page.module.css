@@ -11,6 +11,44 @@
   text-underline-offset: 3px;
 }
 
+.marketingQuote {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  font-size: .83rem;
+}
+
+.marketingCosts {
+  margin-top: 14px;
+}
+
+.marketingCosts > .grid {
+  margin-block: 16px;
+}
+
+.adExample {
+  grid-column: span 4;
+  padding: 12px;
+  border: 1px solid var(--pricing-border);
+  border-radius: 11px;
+}
+
+.adExample h4,
+.adExample p {
+  margin: 0 0 4px;
+}
+
+.adExample strong {
+  color: var(--pricing-cyan);
+}
+
+@media (max-width: 640px) {
+  .adExample {
+    grid-column: 1 / -1;
+  }
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));

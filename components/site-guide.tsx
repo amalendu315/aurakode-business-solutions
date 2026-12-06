@@ -140,12 +140,12 @@ export function SiteGuide({
             )}
 
             <div className={styles.reply}>
-              <h3 ref={reply} tabIndex={-1} aria-describedby="aura-guide-reply">
+              <h3 ref={reply} tabIndex={-1} aria-describedby={`${id}-reply`}>
                 {view.screen === "home" && "Hi! What would you like to know?"}
                 {view.screen === "services" && "Choose what you’re working on"}
                 {view.screen === "answer" && "Here’s what to know"}
               </h3>
-              <p id="aura-guide-reply">
+              <p id={`${id}-reply`}>
                 {view.screen === "home" &&
                   "Pick a question about our services, past work, or getting started."}
                 {view.screen === "services" &&

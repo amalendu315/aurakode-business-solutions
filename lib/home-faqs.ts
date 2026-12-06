@@ -7,7 +7,7 @@ export const homeQuestions = [
   {
     question: "Does AuraKode work as a digital marketing agency in Siliguri?",
     answer:
-      "Our digital marketing work in Siliguri focuses on organic search. We help with technical SEO, Google Business Profile, and service pages that answer buyers’ questions. Our web design in Siliguri also includes clear enquiry paths so visitors can act when they find you.",
+      "Yes. We offer local SEO, Google Business Profile setup, Instagram and Facebook management, content creation, and Meta and Google Ads management. You can choose one service or combine search and social media in a monthly plan.",
   },
   {
     question:

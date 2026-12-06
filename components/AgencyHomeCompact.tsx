@@ -84,12 +84,12 @@ export function AgencyHomeCompact({ pricing }: { pricing: ReactNode }) {
                 CALL · {BUSINESS_PHONE_DISPLAY} · SILIGURI &amp; NORTH BENGAL
               </a>
               <h1>
-                Web Design, Systems &amp; SEO <em>in Siliguri.</em>
+                Web Design &amp; Digital Marketing <em>in Siliguri.</em>
               </h1>
               <p>
                 We help businesses in Siliguri, Darjeeling, Sikkim, and across
                 India grow faster with fast Next.js websites, custom software,
-                brand identity, and organic SEO built to turn searches into real
+                brand identity, and digital marketing built to turn interest into real
                 enquiries.
               </p>
               <Link className="ak-phone-finder" href="/tools#project-finder">
@@ -130,7 +130,7 @@ export function AgencyHomeCompact({ pricing }: { pricing: ReactNode }) {
           </div>
 
           <div className="ak-hero-bottom ak-container">
-            <span>WEBSITES · BRANDING · CUSTOM SYSTEMS · ORGANIC SEO</span>
+            <span>WEBSITES · BRANDING · CUSTOM SYSTEMS · DIGITAL MARKETING</span>
             <a href="#real-work" aria-label="Scroll to selected work">
               <ArrowDown size={18} />
             </a>
@@ -214,7 +214,7 @@ export function AgencyHomeCompact({ pricing }: { pricing: ReactNode }) {
           </div>
         </section>
 
-        {/* 2. CORE SOLUTIONS (3 VISUAL FLAGSHIP CARDS + 3 SPECIALIZED LINKS) */}
+        {/* Core services */}
         <section className="ak-services ak-section" id="services">
           <div className="ak-container">
             <div className="ak-section-head ak-center-head" data-reveal>
@@ -224,7 +224,7 @@ export function AgencyHomeCompact({ pricing }: { pricing: ReactNode }) {
               </h2>
               <p>
                 Start with one focused deliverable or connect your website,
-                brand identity, software, and SEO under one engineering team.
+                brand identity, software, and digital marketing with one team.
               </p>
             </div>
 
@@ -437,7 +437,7 @@ export function AgencyHomeCompact({ pricing }: { pricing: ReactNode }) {
           <div className="ak-container ak-faq-layout">
             <div data-reveal>
               <span className="ak-eyebrow">GOOD TO KNOW</span>
-              <h2>Website &amp; SEO FAQs.</h2>
+              <h2>Website &amp; marketing FAQs.</h2>
             </div>
             <div className="ak-faq-list" data-reveal>
               {homeQuestions.map((item) => (
@@ -459,7 +459,7 @@ export function AgencyHomeCompact({ pricing }: { pricing: ReactNode }) {
                 <span className="ak-eyebrow ak-eyebrow-light">
                   START A CONVERSATION
                 </span>
-                <h2>Need a website, system, or SEO?</h2>
+                <h2>Need a website, business system, or marketing plan?</h2>
                 <p>
                   A rough brief is enough. Tell us what you want to build or
                   rank and we’ll map a clear first step.

@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/json-ld";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -15,9 +16,9 @@ import { whatsappUrl } from "@/lib/whatsapp";
 import "./locations.css";
 
 export const metadata = buildMetadata({
-  title: "Service Areas Across Siliguri, North Bengal, Sikkim & West Bengal",
+  title: "Service Areas in North Bengal, Sikkim & Kolkata",
   description:
-    "Explore AuraKode’s web design, software, branding, and SEO services in Siliguri, North Bengal, Sikkim, and across India.",
+    "See where AuraKode delivers website design, custom software, and digital marketing from Siliguri, including North Bengal, Sikkim, and Kolkata.",
   path: "/locations",
 });
 
@@ -96,12 +97,7 @@ const coreServiceLinks = [
 export default function LocationsHubPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(locationsHubJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={locationsHubJsonLd} />
 
       <main className="ak-loc" id="main-content">
         {/* 1. LIGHT FROSTED HERO */}

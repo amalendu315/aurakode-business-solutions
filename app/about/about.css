@@ -1245,6 +1245,31 @@
   color: light-dark(#355468, #bdcfdd);
 }
 
+.ab-registration {
+  padding-bottom: clamp(34px, 5vw, 60px);
+}
+.ab-registration .ab-service-areas-strip {
+  margin-top: 0;
+}
+.ab-registration h2 {
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+}
+.ab-registration .ab-registration-links {
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+.ab-registration-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  color: light-dark(#156c8d, #8ee6ed);
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* === BIO MODAL === */
 body:has(.ab-modal[open]) {
   overflow: hidden;

@@ -1,11 +1,12 @@
+import { JsonLd } from "@/components/json-ld";
 import { buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { AboutExperience } from "@/components/about/AboutExperience";
 import "./about.css";
 
 export const metadata = buildMetadata({
-  title: "About Our Web Design, Branding & SEO Team in Siliguri",
+  title: "About Our Web Design & Digital Marketing Team in Siliguri",
   description:
-    "Meet AuraKode, a website design company in Siliguri building websites, custom software, and brand identities for businesses across India.",
+    "Meet AuraKode’s Siliguri team for web design, custom software, branding, local SEO, and social media marketing across India.",
   path: "/about",
 });
 
@@ -44,12 +45,7 @@ const aboutJsonLd = {
 export default function AboutPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(aboutJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={aboutJsonLd} />
       <AboutExperience />
     </>
   );

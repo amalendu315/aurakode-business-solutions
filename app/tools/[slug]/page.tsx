@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/json-ld";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -5,7 +6,7 @@ import { PageHero } from "@/components/page-hero";
 import { PlanningWorkbench } from "@/components/tools/planning-workbench";
 import { ServiceDemoPanel } from "@/components/tools/service-demo-lab";
 import { recommendationHref, recommendations } from "@/lib/project-recommendations";
-import { buildMetadata, SITE_URL } from "@/lib/seo";
+import { breadcrumbs, buildMetadata, canonicalUrl, SITE_URL } from "@/lib/seo";
 import { serviceDemos } from "@/lib/service-demos";
 import { planningTools } from "@/lib/tools";
 
@@ -44,22 +45,27 @@ export default async function ToolPage({ params }: Props) {
   if (!tool) notFound();
 
   const { name, demo } = tool;
-  const breadcrumbs = {
+  const path = `/tools/${slug}`;
+  const url = canonicalUrl(path);
+  const schema = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name: "Tools", item: `${SITE_URL}/tools` },
-      { "@type": "ListItem", position: 3, name, item: `${SITE_URL}/tools/${slug}` },
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": `${url}#tool`,
+        name,
+        description: tool.description,
+        url,
+        isAccessibleForFree: true,
+        provider: { "@id": `${SITE_URL}/#business` },
+      },
+      breadcrumbs([{ name: "Tools", path: "/tools" }, { name, path }]),
     ],
   };
 
   return (
     <main className="tools-page" id="main-content">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={schema} />
       <PageHero
         currentPage={name}
         parent={{ href: "/tools", label: "Tools" }}
