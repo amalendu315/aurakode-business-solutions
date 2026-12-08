@@ -73,6 +73,7 @@
 }
 
 .cover[data-template="willow-dental"] { --stage: #44867d; --canvas: #e3efec; --canvas-ink: #163d3b; }
+.cover[data-template="kesar-mithai"] { --stage: #803644; --canvas: #351319; }
 .cover[data-template="forma-interiors"] { --stage: #9b7659; --canvas: #eee3d3; --canvas-ink: #31291f; }
 .cover[data-template="steadfast-home"] { --stage: #577587; --canvas: #e0e8eb; --canvas-ink: #233541; }
 .cover[data-template="meridian-engineering"] { --stage: #44689c; --canvas: #deebfb; --canvas-ink: #142641; }
@@ -137,6 +138,8 @@
 .mockSite strong { font: 600 clamp(1.02rem, 2.1vw, 1.9rem)/.98 Georgia, serif; }
 .mockImage { position: relative; }
 .mockImage img { object-fit: cover; }
+.siteCapture { position: relative; height: calc(100% - 21px); }
+.siteCapture img { object-fit: cover; object-position: center top; }
 
 .cardBody { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: clamp(16px, 2.4vw, 23px); }
 .category { color: var(--site-link); font-size: .79rem; font-weight: 750; }

@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props) {
     title: `${template.name} · ${"kind" in template ? template.category : template.collection.label + " Website Demo"}`,
     description: `Explore the ${template.name} ${"kind" in template ? "software demo" : "website template"} by AuraKode. ${template.description}`,
     path: `${websiteTemplatesPath}/${slug}`,
-    ogImage: "kind" in template ? undefined : `/template-sites/${slug}.webp`,
+    ogImage: "kind" in template ? undefined : template.previewImage ?? `/template-sites/${slug}.webp`,
   });
 }
 

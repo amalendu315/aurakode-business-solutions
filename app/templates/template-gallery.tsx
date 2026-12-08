@@ -33,6 +33,10 @@ function TemplateCard({ template }: { template: Template }) {
                   <div className={styles.mockRecords}><i /><i /><i /></div>
                 </div>
               </div>
+            ) : template.previewImage ? (
+              <div className={styles.siteCapture}>
+                <Image src={template.previewImage} alt="" fill unoptimized />
+              </div>
             ) : (
               <div className={styles.mockSite}>
                 <div><span>{template.category}</span><strong>{template.headline}</strong></div>

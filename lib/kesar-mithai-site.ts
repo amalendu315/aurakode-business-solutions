@@ -1,6 +1,10 @@
 import { formatPrice } from "./pricing";
 import { escape as html } from "./template-site-html";
-import { templateSitePath, websiteTemplatesPath, type WebsiteTemplate } from "./website-templates";
+import {
+  templateSitePath,
+  websiteTemplatesPath,
+  type WebsiteTemplate,
+} from "./website-templates";
 
 export const kesarSlug = "kesar-mithai";
 const root = templateSitePath(kesarSlug);
@@ -28,7 +32,7 @@ function productCard(item: Sweet) {
         <strong>${price(item)}</strong>
       </div>
       <p class="product-description">${html(item.summary)}</p>
-      <span class="text-link">View sweet <span aria-hidden="true">↗</span></span>
+      <span class="product-arrow" aria-hidden="true">↗</span>
     </a>
   </article>`;
 }
@@ -37,39 +41,44 @@ function locationPanel() {
   return `<section class="visit-strip wrap">
     <div><p class="overline">Visit the shop</p><h2>Palampur, Himachal Pradesh</h2></div>
     <dl><dt>Opening hours</dt><dd>Daily, 10 am to 8 pm</dd><dt>Pickup</dt><dd>Choose a time window in your request</dd></dl>
-    <a class="button button-outline" href="${root}/about">Shop hours &amp; directions <span aria-hidden="true">↗</span></a>
+    <a class="text-link" href="${root}/about">Shop hours &amp; directions <span aria-hidden="true">↗</span></a>
   </section>`;
 }
 
 function home(items: Sweet[]) {
-  return `<section class="hero">
+  const gift = items.find(isGift)!;
+  return `<section class="hero" aria-labelledby="hero-heading">
+    <picture class="hero-media">
+      <source media="(max-width: 640px)" srcset="${art}/hero-mobile.webp">
+      <img src="${art}/hero.webp" width="1440" height="960" fetchpriority="high" alt="An open burgundy box filled with laddoos, kaju katli, peda and pista barfi">
+    </picture>
     <div class="hero-inner wrap">
       <div class="hero-copy">
-        <p class="overline">Palampur, Himachal Pradesh</p>
-        <h1>Mithai to take home or give away.</h1>
-        <p>Come by for a box of motichoor or kaju katli. If you’re bringing sweets to a wedding or a family visit, choose your boxes ahead of time.</p>
+        <p class="overline">The mithai counter · Palampur</p>
+        <h1 id="hero-heading">A little box of <em>celebration.</em></h1>
+        <p>From saffron peda to silver-leaf kaju katli, choose a box to take home or bring to someone’s door.</p>
         <div class="buttons">
-          <a class="button button-primary" href="#favourites">See the sweet menu</a>
-          <a class="text-link hero-gift" href="${root}/gifting">Plan a gift <span aria-hidden="true">↗</span></a>
+          <a class="button button-gold" href="${root}/menu">Explore the menu <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="${root}/gifting">Find a gift <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <figure class="hero-media"><img src="${art}/hero-mobile.webp" width="720" height="720" fetchpriority="high" alt="An open burgundy box filled with assorted Indian sweets"><figcaption>Assorted mithai for gifting</figcaption></figure>
     </div>
   </section>
-  <div class="service-strip"><div class="wrap"><span>Sweets by the box</span><span>Celebration &amp; bulk gifting</span><span>Local pickup in Palampur</span></div></div>
-  <section class="section wrap" id="favourites" data-reveal aria-labelledby="favourites-heading">
+  <div class="service-strip"><div class="wrap"><span>Palampur, Himachal Pradesh</span><span>Open daily · 10 am–8 pm</span><a href="${root}/pickup">Arrange counter pickup <span aria-hidden="true">↗</span></a></div></div>
+  <section class="section wrap" id="favourites" aria-labelledby="favourites-heading">
     <div class="section-heading">
-      <div><h2 id="favourites-heading">From the mithai counter</h2></div>
-      <a class="text-link" href="${root}/menu">Browse all sweets <span aria-hidden="true">↗</span></a>
+      <h2 id="favourites-heading">Counter favourites</h2>
+      <a class="text-link" href="${root}/menu">See the full menu <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="product-grid">${items.slice(0, 3).map(productCard).join("")}</div>
+    <div class="product-grid">${items.filter((item) => !isGift(item)).slice(0, 3).map(productCard).join("")}</div>
   </section>
-  <section class="gift-section wrap" data-reveal>
-    <div class="gift-visual">${productImage(items.find(isGift)!, true)}</div>
+  <section class="gift-section wrap">
+    <div class="gift-visual">${productImage(gift, true)}</div>
     <div class="gift-copy">
-      <h2>Gift boxes for visits and celebrations</h2>
-      <p>Pick an assortment and tell us how many boxes you need. You can see the estimated total before choosing a pickup time.</p>
-      <a class="button button-gold" href="${root}/gifting">Plan your gift boxes <span aria-hidden="true">↗</span></a>
+      <p class="overline">Celebration gifting</p>
+      <h2>Something sweet to bring along.</h2>
+      <p>Bring an assortment on your next visit, or plan boxes for everyone at the wedding.</p>
+      <a class="button button-gold" href="${root}/gifting">Explore gifting <span aria-hidden="true">↗</span></a>
     </div>
   </section>
   ${locationPanel()}`;
@@ -124,8 +133,10 @@ function detail(item: Sweet) {
         <p>${html(item.details)}</p>
         <form class="detail-order" method="get" action="${root}/pickup" data-order>
           <input type="hidden" name="item" value="${item.slug}">
+          <input type="hidden" name="boxes" data-carry-boxes>
+          <input type="hidden" name="occasion" data-carry-occasion>
           ${quantity()}
-          ${orderSummary(item, "Choose pickup time")}
+          ${orderSummary(item, "Add to pickup bag")}
         </form>
         <details><summary>Pack size &amp; ingredients</summary><ul>${item.facts.map((fact) => `<li>${html(fact)}</li>`).join("")}</ul><p>Sweets may be prepared in a shared kitchen. Confirm dietary requirements with the shop.</p></details>
       </div>
@@ -140,34 +151,45 @@ function gifting(items: Sweet[]) {
     <div class="gift-builder">
       <figure class="detail-media">${productImage(gift)}</figure>
       <form action="${root}/pickup" method="get" class="builder-form" data-order>
+        <input type="hidden" name="boxes" data-carry-boxes>
         <fieldset>
           <legend>What’s the occasion?</legend>
           <div class="occasion-options">${occasions.map((occasion, index) => `<label><input type="radio" name="occasion" value="${html(occasion)}" ${index === 0 ? "checked" : ""}> ${html(occasion)}</label>`).join("")}</div>
         </fieldset>
         <label>Choose a box<select name="item">${[gift, ...items.filter((item) => item !== gift)].map((item) => `<option value="${item.slug}">${html(item.title)} · ${price(item)}</option>`).join("")}</select></label>
         ${quantity()}
-        ${orderSummary(gift, "Continue to pickup")}
+        ${orderSummary(gift, "Add to pickup bag")}
       </form>
     </div>
   </section>`;
 }
 
 function pickup(items: Sweet[]) {
-  const initial = items[0];
-  return `<section class="section wrap">
-    ${heading("Local pickup", "Tell us when you’ll come by.", "Review your boxes and a preferred time window. This demo creates a request summary in your browser.")}
-    <form class="pickup-grid" method="dialog" data-order data-pickup>
-      <div class="pickup-options">
-        <label>Sweet or gift box<select name="item" required>${items.map((item) => `<option value="${item.slug}">${html(item.title)} · ${price(item)}</option>`).join("")}</select></label>
-        ${quantity()}
+  return `<section class="section wrap pickup-page">
+    ${heading("Palampur counter", "Your pickup bag.", "Choose your boxes, then pick a date and time to collect them.")}
+    <noscript><p>Enable JavaScript to edit your pickup bag and preview a request.</p></noscript>
+    <div class="pickup-grid" data-pickup hidden>
+      <section class="bag-panel" aria-labelledby="bag-heading">
+        <div class="bag-heading"><h2 id="bag-heading">Your boxes</h2><a class="text-link" href="${root}/menu">Back to the menu ↗</a></div>
+        <p class="bag-empty" data-bag-empty>Your bag is empty. Choose a box to get started.</p>
+        <ul class="bag-lines" data-bag-lines></ul>
+        <form class="bag-add" data-bag-add>
+          <label>Add a box<select name="item">${items.map((item) => `<option value="${item.slug}">${html(item.title)} · ${price(item)}</option>`).join("")}</select></label>
+          <button class="button button-outline" type="submit">Add to bag</button>
+        </form>
+        <p class="visually-hidden" data-bag-status role="status"></p>
+      </section>
+      <form class="order-summary pickup-options" data-pickup-form>
+        <h2>Pickup details</h2>
         <div class="pickup-times">
           <label>Pickup date<input type="date" name="date" required></label>
           <label>Time window<select name="time" required><option value="">Choose a window</option>${timeSlots.map((time) => `<option>${time}</option>`).join("")}</select></label>
         </div>
-        <label>Occasion <span class="optional">(optional)</span><select name="occasion"><option value="">Select an occasion</option>${occasions.map((occasion) => `<option>${html(occasion)}</option>`).join("")}</select></label>
-      </div>
-      ${orderSummary(initial, "Preview pickup request")}
-    </form>
+        <label>Occasion (optional)<select name="occasion"><option value="">Select an occasion</option>${occasions.map((occasion) => `<option>${html(occasion)}</option>`).join("")}</select></label>
+        <div class="estimate"><span>Estimated subtotal</span><output data-bag-total></output></div>
+        <button class="button button-primary" type="submit" disabled>Review pickup request <span aria-hidden="true">↗</span></button>
+      </form>
+    </div>
     <section class="pickup-confirmation" data-confirmation hidden aria-labelledby="confirmation-title">
       <p class="overline">Request preview</p><h2 id="confirmation-title">Your pickup details</h2>
       <dl data-request-details></dl>
@@ -190,7 +212,10 @@ function visit() {
   </section>`;
 }
 
-export function kesarMithaiDocument(template: WebsiteTemplate, pages: string[]) {
+export function kesarMithaiDocument(
+  template: WebsiteTemplate,
+  pages: string[],
+) {
   const items = template.collection.items;
   const [section, productSlug] = pages;
   let content: string;
@@ -220,8 +245,14 @@ export function kesarMithaiDocument(template: WebsiteTemplate, pages: string[]) 
     return null;
   }
 
-  const navigation = [["menu", "Sweet menu"], ["gifting", "Gifting"], ["about", "Visit us"]];
-  const data = JSON.stringify(items.map(({ slug, title, price }) => ({ slug, title, price }))).replaceAll("<", "\\u003c");
+  const navigation = [
+    ["menu", "Sweet menu"],
+    ["gifting", "Gifting"],
+    ["about", "Visit us"],
+  ];
+  const data = JSON.stringify(
+    items.map(({ slug, title, price }) => ({ slug, title, price })),
+  ).replaceAll("<", "\\u003c");
 
   return `<!doctype html>
 <html lang="en-IN"><head>
@@ -232,12 +263,12 @@ export function kesarMithaiDocument(template: WebsiteTemplate, pages: string[]) 
 <link rel="stylesheet" href="${art}/shop.css">
 <script defer src="${art}/shop.js"></script>
 </head>
-<body>
+<body data-page="${section ?? "home"}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap site-header-inner">
   <a class="brand" href="${root}" aria-label="Kesar Mithai home"><span aria-hidden="true" class="brand-mark">✦</span><span>Kesar <span>Mithai</span></span></a>
   <nav aria-label="Main navigation">${navigation.map(([slug, label]) => `<a href="${root}/${slug}"${section === slug ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav>
-  <a class="button header-pickup" href="${root}/pickup">${section === "pickup" ? "Pickup request" : "Plan a pickup"} <span aria-hidden="true">↗</span></a>
+  <a class="button header-pickup" href="${root}/pickup"${section === "pickup" ? ' aria-current="page"' : ""}>Pickup bag <span class="bag-count" data-bag-count hidden></span><span aria-hidden="true">↗</span></a>
 </div></header>
 <main id="main">${content}</main>
 <footer class="footer"><div class="wrap footer-inner"><div><a class="brand" href="${root}"><span aria-hidden="true" class="brand-mark">✦</span><span>Kesar <span>Mithai</span></span></a><p>Indian sweets &amp; celebration gifting · Palampur</p></div>

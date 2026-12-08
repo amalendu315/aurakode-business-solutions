@@ -23,6 +23,7 @@ export type WebsiteTemplate = {
   headline: string;
   description: string;
   imageAlt: string;
+  previewImage?: string;
   features: string[];
   collection: { slug: string; label: string; intro: string; items: Listing[] };
   about: { title: string; paragraphs: string[]; facts: string[] };
@@ -32,9 +33,11 @@ export type WebsiteTemplate = {
 export const websiteTemplates: WebsiteTemplate[] = [
   {
     slug: "kesar-mithai", name: "Kesar Mithai", group: "Business & services", category: "Restaurant, café & sweets shop",
-    headline: "Mithai to take home or give away.",
-    description: "A Palampur mithai shop with a browsable menu, celebration gifting and a timed pickup enquiry.",
-    imageAlt: "An open box of assorted Indian sweets on oxblood cloth", features: ["Sweet catalogue", "Gifting planner", "Pickup requests"],
+    headline: "A little box of celebration.",
+    description: "A Palampur mithai storefront with a searchable menu, celebration gifting and a pickup bag.",
+    imageAlt: "An open box of assorted Indian sweets on oxblood cloth",
+    previewImage: "/template-sites/kesar/storefront-preview.webp",
+    features: ["Searchable sweet menu", "Celebration gifting", "Multi-item pickup bag"],
     collection: { slug: "menu", label: "Sweet menu", intro: "Browse classics, pick a box, and see what’s available for pickup.", items: [
       { slug: "motichoor", title: "Motichoor laddoo", category: "Sweets", summary: "Fine boondi with pistachio and cardamom.", details: "Small boondi pearls are shaped into laddoos and finished with chopped pistachio. Choose a 500 g box for pickup.", facts: ["500 g box", "Contains dairy and nuts"], price: 320 },
       { slug: "kaju-katli", title: "Kaju katli", category: "Sweets", summary: "Thin pieces of cashew and sugar.", details: "A smooth cashew sweet cut into diamonds. Ask about larger boxes for family events.", facts: ["500 g box", "Contains cashew"], price: 480 },
